@@ -6,6 +6,7 @@ import '../../controllers/app_provider.dart';
 import '../../core/theme.dart';
 import '../../core/cover_helper.dart';
 import '../../services/download_service.dart';
+import '../widgets/glass_box.dart';
 import 'player_screen.dart';
 
 class DownloadsScreen extends StatefulWidget {
@@ -40,8 +41,6 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: AppTheme.cardColor,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
         title: Text(
           'Supprimer le téléchargement ?',
           style: GoogleFonts.cormorantGaramond(
@@ -82,7 +81,6 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('${item.surahName} supprimée.'),
-          backgroundColor: Colors.green,
         ),
       );
     }
@@ -93,12 +91,10 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
     if (provider.surahs.isEmpty) return;
 
     final surah = provider.surahs.firstWhere(
-          (s) => s.id == item.surahId,
+      (s) => s.id == item.surahId,
       orElse: () => provider.surahs.first,
     );
 
-    // Limite actuelle : le récitateur n'est pas changé si celui du
-    // téléchargement diffère du récitateur sélectionné.
     await provider.playSurah(surah);
     if (mounted) {
       Navigator.push(
@@ -112,29 +108,65 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppTheme.background,
-      appBar: AppBar(
-        leading: IconButton(
-          icon: const Icon(LucideIcons.chevronLeft),
-          onPressed: () => Navigator.pop(context),
-        ),
-        centerTitle: false,
-        titleSpacing: 0,
-        title: Text(
-          'Hors-ligne',
-          style: GoogleFonts.cormorantGaramond(
-            fontSize: 30,
-            fontWeight: FontWeight.w700,
-            color: AppTheme.goldAccent,
+      body: AmbientBackground(
+        child: SafeArea(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(8, 12, 24, 8),
+                child: Row(
+                  children: [
+                    IconButton(
+                      icon: const Icon(LucideIcons.chevronLeft,
+                          color: AppTheme.textPrimary),
+                      onPressed: () => Navigator.pop(context),
+                    ),
+                    Expanded(
+                      child: Text(
+                        'Hors-ligne',
+                        style: GoogleFonts.cormorantGaramond(
+                          fontSize: 32,
+                          fontWeight: FontWeight.w700,
+                          color: AppTheme.goldAccent,
+                        ),
+                      ),
+                    ),
+                    if (!_isLoading && _downloads.isNotEmpty)
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 5),
+                        decoration: BoxDecoration(
+                          color: AppTheme.cardColor,
+                          borderRadius: BorderRadius.circular(14),
+                          border: Border.all(color: AppTheme.borderSubtle),
+                        ),
+                        child: Text(
+                          '${_downloads.length}',
+                          style: const TextStyle(
+                            color: AppTheme.goldAccent,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: _isLoading
+                    ? const Center(
+                        child: CircularProgressIndicator(
+                            color: AppTheme.goldAccent),
+                      )
+                    : _downloads.isEmpty
+                        ? _buildEmptyState()
+                        : _buildList(),
+              ),
+            ],
           ),
         ),
       ),
-      body: _isLoading
-          ? const Center(
-        child: CircularProgressIndicator(color: AppTheme.goldAccent),
-      )
-          : _downloads.isEmpty
-          ? _buildEmptyState()
-          : _buildList(),
     );
   }
 
@@ -146,13 +178,18 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
           mainAxisSize: MainAxisSize.min,
           children: [
             Container(
-              width: 88,
-              height: 88,
+              width: 92,
+              height: 92,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                border: Border.all(
-                  color: AppTheme.goldAccent.withValues(alpha: 0.3),
-                ),
+                color: AppTheme.cardColor,
+                border: Border.all(color: AppTheme.goldBorder),
+                boxShadow: [
+                  BoxShadow(
+                    color: AppTheme.goldAccent.withValues(alpha: 0.12),
+                    blurRadius: 28,
+                  ),
+                ],
               ),
               child: const Icon(LucideIcons.downloadCloud,
                   size: 36, color: AppTheme.goldAccent),
@@ -184,110 +221,91 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
   }
 
   Widget _buildList() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(24, 4, 24, 8),
-          child: Text(
-            _downloads.length == 1
-                ? '1 sourate disponible hors ligne'
-                : '${_downloads.length} sourates disponibles hors ligne',
-            style: const TextStyle(
-              color: AppTheme.textSecondary,
-              fontSize: 13,
-            ),
-          ),
-        ),
-        Expanded(
-          child: ListView.builder(
-            physics: const BouncingScrollPhysics(),
-            padding: const EdgeInsets.fromLTRB(12, 4, 12, 24),
-            itemCount: _downloads.length,
-            itemBuilder: (context, index) => _buildRow(_downloads[index]),
-          ),
-        ),
-      ],
+    return ListView.separated(
+      physics: const BouncingScrollPhysics(),
+      padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+      itemCount: _downloads.length,
+      separatorBuilder: (_, _) => const SizedBox(height: 10),
+      itemBuilder: (context, index) => _buildRow(_downloads[index]),
     );
   }
 
   Widget _buildRow(DownloadItem item) {
-    final cover = CoverHelper.getCoverForSurah(item.surahId) ??
-        'assets/images/fond.png';
+    final cover =
+        CoverHelper.getCoverForSurah(item.surahId) ?? 'assets/images/fond.png';
 
-    return InkWell(
-      borderRadius: BorderRadius.circular(20),
+    return GlassBox(
+      borderRadius: 22,
+      padding: const EdgeInsets.all(12),
       onTap: () => _play(item),
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Row(
-          children: [
-            Container(
-              width: 60,
-              height: 60,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(16),
-                image: DecorationImage(
-                  image: AssetImage(cover),
-                  fit: BoxFit.cover,
-                ),
+      child: Row(
+        children: [
+          Container(
+            width: 58,
+            height: 58,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: AppTheme.borderSubtle),
+              image: DecorationImage(
+                image: AssetImage(cover),
+                fit: BoxFit.cover,
               ),
             ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    item.surahName,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: AppTheme.textPrimary,
-                      fontWeight: FontWeight.w700,
-                      fontSize: 16,
-                    ),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  item.surahName,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: AppTheme.textPrimary,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 16,
                   ),
-                  const SizedBox(height: 3),
-                  Row(
-                    children: [
-                      const Icon(LucideIcons.checkCircle,
-                          size: 13, color: AppTheme.goldAccent),
-                      const SizedBox(width: 6),
-                      Expanded(
-                        child: Text(
-                          item.reciterName,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            color: AppTheme.textSecondary,
-                            fontSize: 13,
-                          ),
+                ),
+                const SizedBox(height: 4),
+                Row(
+                  children: [
+                    const Icon(LucideIcons.checkCircle,
+                        size: 13, color: AppTheme.goldAccent),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(
+                        item.reciterName,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: AppTheme.textSecondary,
+                          fontSize: 12,
                         ),
                       ),
-                    ],
-                  ),
-                ],
-              ),
+                    ),
+                  ],
+                ),
+              ],
             ),
-            IconButton(
-              tooltip: 'Supprimer',
-              icon: const Icon(LucideIcons.trash2,
-                  color: AppTheme.textSecondary, size: 20),
-              onPressed: () => _confirmDelete(item),
+          ),
+          IconButton(
+            tooltip: 'Supprimer',
+            icon: const Icon(LucideIcons.trash2,
+                color: AppTheme.textSecondary, size: 19),
+            onPressed: () => _confirmDelete(item),
+          ),
+          Container(
+            width: 38,
+            height: 38,
+            decoration: const BoxDecoration(
+              gradient: AppTheme.goldGradient,
+              shape: BoxShape.circle,
             ),
-            Container(
-              width: 38,
-              height: 38,
-              decoration: const BoxDecoration(
-                color: AppTheme.goldAccent,
-                shape: BoxShape.circle,
-              ),
-              child: const Icon(LucideIcons.play,
-                  color: AppTheme.background, size: 18),
-            ),
-          ],
-        ),
+            child: const Icon(LucideIcons.play,
+                color: AppTheme.background, size: 17),
+          ),
+        ],
       ),
     );
   }

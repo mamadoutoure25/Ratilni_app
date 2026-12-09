@@ -1,0 +1,954 @@
+[
+  {
+    "id": 1,
+    "name": "Alif",
+    "arabic_name": "أَلِف",
+    "phonetic": "a / ā",
+    "non_connector": true,
+    "forms": {
+      "isolated": "ا",
+      "initial": "ا",
+      "medial": "ـا",
+      "final": "ـا"
+    },
+    "vowels": {
+      "fatha": "أَ",
+      "kasra": "إِ",
+      "damma": "أُ",
+      "sukun": "أْ"
+    },
+    "madd": {
+      "alif": "آ",
+      "ya": "إِي",
+      "waw": "أُو"
+    },
+    "tanween": {
+      "fathatan": "أً",
+      "kasratan": "إٍ",
+      "dammatan": "أٌ"
+    },
+    "shadda": {
+      "fatha": "أَّ",
+      "kasra": "إِّ",
+      "damma": "أُّ"
+    }
+  },
+  {
+    "id": 2,
+    "name": "Ba",
+    "arabic_name": "بَاء",
+    "phonetic": "b",
+    "non_connector": false,
+    "forms": {
+      "isolated": "ب",
+      "initial": "بـ",
+      "medial": "ـبـ",
+      "final": "ـب"
+    },
+    "vowels": {
+      "fatha": "بَ",
+      "kasra": "بِ",
+      "damma": "بُ",
+      "sukun": "بْ"
+    },
+    "madd": {
+      "alif": "بَا",
+      "ya": "بِي",
+      "waw": "بُو"
+    },
+    "tanween": {
+      "fathatan": "بً",
+      "kasratan": "بٍ",
+      "dammatan": "بٌ"
+    },
+    "shadda": {
+      "fatha": "بَّ",
+      "kasra": "بِّ",
+      "damma": "بُّ"
+    }
+  },
+  {
+    "id": 3,
+    "name": "Ta",
+    "arabic_name": "تَاء",
+    "phonetic": "t",
+    "non_connector": false,
+    "forms": {
+      "isolated": "ت",
+      "initial": "تـ",
+      "medial": "ـتـ",
+      "final": "ـت"
+    },
+    "vowels": {
+      "fatha": "تَ",
+      "kasra": "تِ",
+      "damma": "تُ",
+      "sukun": "تْ"
+    },
+    "madd": {
+      "alif": "تَا",
+      "ya": "تِي",
+      "waw": "تُو"
+    },
+    "tanween": {
+      "fathatan": "تً",
+      "kasratan": "تٍ",
+      "dammatan": "تٌ"
+    },
+    "shadda": {
+      "fatha": "تَّ",
+      "kasra": "تِّ",
+      "damma": "تُّ"
+    }
+  },
+  {
+    "id": 4,
+    "name": "Tha",
+    "arabic_name": "ثَاء",
+    "phonetic": "th (anglais 'think')",
+    "non_connector": false,
+    "forms": {
+      "isolated": "ث",
+      "initial": "ثـ",
+      "medial": "ـثـ",
+      "final": "ـث"
+    },
+    "vowels": {
+      "fatha": "ثَ",
+      "kasra": "ثِ",
+      "damma": "ثُ",
+      "sukun": "ثْ"
+    },
+    "madd": {
+      "alif": "ثَا",
+      "ya": "ثِي",
+      "waw": "ثُو"
+    },
+    "tanween": {
+      "fathatan": "ثً",
+      "kasratan": "ثٍ",
+      "dammatan": "ثٌ"
+    },
+    "shadda": {
+      "fatha": "ثَّ",
+      "kasra": "ثِّ",
+      "damma": "ثُّ"
+    }
+  },
+  {
+    "id": 5,
+    "name": "Jim",
+    "arabic_name": "جِيم",
+    "phonetic": "dj",
+    "non_connector": false,
+    "forms": {
+      "isolated": "ج",
+      "initial": "جـ",
+      "medial": "ـجـ",
+      "final": "ـج"
+    },
+    "vowels": {
+      "fatha": "جَ",
+      "kasra": "جِ",
+      "damma": "جُ",
+      "sukun": "جْ"
+    },
+    "madd": {
+      "alif": "جَا",
+      "ya": "جِي",
+      "waw": "جُو"
+    },
+    "tanween": {
+      "fathatan": "جً",
+      "kasratan": "جٍ",
+      "dammatan": "جٌ"
+    },
+    "shadda": {
+      "fatha": "جَّ",
+      "kasra": "جِّ",
+      "damma": "جُّ"
+    }
+  },
+  {
+    "id": 6,
+    "name": "Ha",
+    "arabic_name": "حَاء",
+    "phonetic": "ḥ (expiré)",
+    "non_connector": false,
+    "forms": {
+      "isolated": "ح",
+      "initial": "حـ",
+      "medial": "ـحـ",
+      "final": "ـح"
+    },
+    "vowels": {
+      "fatha": "حَ",
+      "kasra": "حِ",
+      "damma": "حُ",
+      "sukun": "حْ"
+    },
+    "madd": {
+      "alif": "حَا",
+      "ya": "حِي",
+      "waw": "حُو"
+    },
+    "tanween": {
+      "fathatan": "حً",
+      "kasratan": "حٍ",
+      "dammatan": "حٌ"
+    },
+    "shadda": {
+      "fatha": "حَّ",
+      "kasra": "حِّ",
+      "damma": "حُّ"
+    }
+  },
+  {
+    "id": 7,
+    "name": "Kha",
+    "arabic_name": "خَاء",
+    "phonetic": "kh (râpeux)",
+    "non_connector": false,
+    "forms": {
+      "isolated": "خ",
+      "initial": "خـ",
+      "medial": "ـخـ",
+      "final": "ـخ"
+    },
+    "vowels": {
+      "fatha": "خَ",
+      "kasra": "خِ",
+      "damma": "خُ",
+      "sukun": "خْ"
+    },
+    "madd": {
+      "alif": "خَا",
+      "ya": "خِي",
+      "waw": "خُو"
+    },
+    "tanween": {
+      "fathatan": "خً",
+      "kasratan": "خٍ",
+      "dammatan": "خٌ"
+    },
+    "shadda": {
+      "fatha": "خَّ",
+      "kasra": "خِّ",
+      "damma": "خُّ"
+    }
+  },
+  {
+    "id": 8,
+    "name": "Dal",
+    "arabic_name": "دَال",
+    "phonetic": "d",
+    "non_connector": true,
+    "forms": {
+      "isolated": "د",
+      "initial": "د",
+      "medial": "ـد",
+      "final": "ـد"
+    },
+    "vowels": {
+      "fatha": "دَ",
+      "kasra": "دِ",
+      "damma": "دُ",
+      "sukun": "دْ"
+    },
+    "madd": {
+      "alif": "دَا",
+      "ya": "دِي",
+      "waw": "دُو"
+    },
+    "tanween": {
+      "fathatan": "دً",
+      "kasratan": "دٍ",
+      "dammatan": "دٌ"
+    },
+    "shadda": {
+      "fatha": "دَّ",
+      "kasra": "دِّ",
+      "damma": "دُّ"
+    }
+  },
+  {
+    "id": 9,
+    "name": "Dhal",
+    "arabic_name": "ذَال",
+    "phonetic": "dh (anglais 'this')",
+    "non_connector": true,
+    "forms": {
+      "isolated": "ذ",
+      "initial": "ذ",
+      "medial": "ـذ",
+      "final": "ـذ"
+    },
+    "vowels": {
+      "fatha": "ذَ",
+      "kasra": "ذِ",
+      "damma": "ذُ",
+      "sukun": "ذْ"
+    },
+    "madd": {
+      "alif": "ذَا",
+      "ya": "ذِي",
+      "waw": "ذُو"
+    },
+    "tanween": {
+      "fathatan": "ذً",
+      "kasratan": "ذٍ",
+      "dammatan": "ذٌ"
+    },
+    "shadda": {
+      "fatha": "ذَّ",
+      "kasra": "ذِّ",
+      "damma": "ذُّ"
+    }
+  },
+  {
+    "id": 10,
+    "name": "Ra",
+    "arabic_name": "رَاء",
+    "phonetic": "r (roulé)",
+    "non_connector": true,
+    "forms": {
+      "isolated": "ر",
+      "initial": "ر",
+      "medial": "ـر",
+      "final": "ـر"
+    },
+    "vowels": {
+      "fatha": "رَ",
+      "kasra": "رِ",
+      "damma": "رُ",
+      "sukun": "رْ"
+    },
+    "madd": {
+      "alif": "رَا",
+      "ya": "رِي",
+      "waw": "رُو"
+    },
+    "tanween": {
+      "fathatan": "رً",
+      "kasratan": "رٍ",
+      "dammatan": "رٌ"
+    },
+    "shadda": {
+      "fatha": "رَّ",
+      "kasra": "رِّ",
+      "damma": "رُّ"
+    }
+  },
+  {
+    "id": 11,
+    "name": "Zay",
+    "arabic_name": "زَاي",
+    "phonetic": "z",
+    "non_connector": true,
+    "forms": {
+      "isolated": "ز",
+      "initial": "ز",
+      "medial": "ـز",
+      "final": "ـز"
+    },
+    "vowels": {
+      "fatha": "زَ",
+      "kasra": "زِ",
+      "damma": "زُ",
+      "sukun": "زْ"
+    },
+    "madd": {
+      "alif": "زَا",
+      "ya": "زِي",
+      "waw": "زُو"
+    },
+    "tanween": {
+      "fathatan": "زً",
+      "kasratan": "زٍ",
+      "dammatan": "زٌ"
+    },
+    "shadda": {
+      "fatha": "زَّ",
+      "kasra": "زِّ",
+      "damma": "زُّ"
+    }
+  },
+  {
+    "id": 12,
+    "name": "Sin",
+    "arabic_name": "سِين",
+    "phonetic": "s",
+    "non_connector": false,
+    "forms": {
+      "isolated": "س",
+      "initial": "سـ",
+      "medial": "ـسـ",
+      "final": "ـس"
+    },
+    "vowels": {
+      "fatha": "سَ",
+      "kasra": "سِ",
+      "damma": "سُ",
+      "sukun": "سْ"
+    },
+    "madd": {
+      "alif": "سَا",
+      "ya": "سِي",
+      "waw": "سُو"
+    },
+    "tanween": {
+      "fathatan": "سً",
+      "kasratan": "سٍ",
+      "dammatan": "سٌ"
+    },
+    "shadda": {
+      "fatha": "سَّ",
+      "kasra": "سِّ",
+      "damma": "سُّ"
+    }
+  },
+  {
+    "id": 13,
+    "name": "Shin",
+    "arabic_name": "شِين",
+    "phonetic": "ch",
+    "non_connector": false,
+    "forms": {
+      "isolated": "ش",
+      "initial": "شـ",
+      "medial": "ـشـ",
+      "final": "ـش"
+    },
+    "vowels": {
+      "fatha": "شَ",
+      "kasra": "شِ",
+      "damma": "شُ",
+      "sukun": "شْ"
+    },
+    "madd": {
+      "alif": "شَا",
+      "ya": "شِي",
+      "waw": "شُو"
+    },
+    "tanween": {
+      "fathatan": "شً",
+      "kasratan": "شٍ",
+      "dammatan": "شٌ"
+    },
+    "shadda": {
+      "fatha": "شَّ",
+      "kasra": "شِّ",
+      "damma": "شُّ"
+    }
+  },
+  {
+    "id": 14,
+    "name": "Sad",
+    "arabic_name": "صَاد",
+    "phonetic": "ṣ (emphatique)",
+    "non_connector": false,
+    "forms": {
+      "isolated": "ص",
+      "initial": "صـ",
+      "medial": "ـصـ",
+      "final": "ـص"
+    },
+    "vowels": {
+      "fatha": "صَ",
+      "kasra": "صِ",
+      "damma": "صُ",
+      "sukun": "صْ"
+    },
+    "madd": {
+      "alif": "صَا",
+      "ya": "صِي",
+      "waw": "صُو"
+    },
+    "tanween": {
+      "fathatan": "صً",
+      "kasratan": "صٍ",
+      "dammatan": "صٌ"
+    },
+    "shadda": {
+      "fatha": "صَّ",
+      "kasra": "صِّ",
+      "damma": "صُّ"
+    }
+  },
+  {
+    "id": 15,
+    "name": "Dad",
+    "arabic_name": "ضَاد",
+    "phonetic": "ḍ (emphatique)",
+    "non_connector": false,
+    "forms": {
+      "isolated": "ض",
+      "initial": "ضـ",
+      "medial": "ـضـ",
+      "final": "ـض"
+    },
+    "vowels": {
+      "fatha": "ضَ",
+      "kasra": "ضِ",
+      "damma": "ضُ",
+      "sukun": "ضْ"
+    },
+    "madd": {
+      "alif": "ضَا",
+      "ya": "ضِي",
+      "waw": "ضُو"
+    },
+    "tanween": {
+      "fathatan": "ضً",
+      "kasratan": "ضٍ",
+      "dammatan": "ضٌ"
+    },
+    "shadda": {
+      "fatha": "ضَّ",
+      "kasra": "ضِّ",
+      "damma": "ضُّ"
+    }
+  },
+  {
+    "id": 16,
+    "name": "Ta (emph.)",
+    "arabic_name": "طَاء",
+    "phonetic": "ṭ (emphatique)",
+    "non_connector": false,
+    "forms": {
+      "isolated": "ط",
+      "initial": "طـ",
+      "medial": "ـطـ",
+      "final": "ـط"
+    },
+    "vowels": {
+      "fatha": "طَ",
+      "kasra": "طِ",
+      "damma": "طُ",
+      "sukun": "طْ"
+    },
+    "madd": {
+      "alif": "طَا",
+      "ya": "طِي",
+      "waw": "طُو"
+    },
+    "tanween": {
+      "fathatan": "طً",
+      "kasratan": "طٍ",
+      "dammatan": "طٌ"
+    },
+    "shadda": {
+      "fatha": "طَّ",
+      "kasra": "طِّ",
+      "damma": "طُّ"
+    }
+  },
+  {
+    "id": 17,
+    "name": "Dha (emph.)",
+    "arabic_name": "ظَاء",
+    "phonetic": "ẓ (emphatique)",
+    "non_connector": false,
+    "forms": {
+      "isolated": "ظ",
+      "initial": "ظـ",
+      "medial": "ـظـ",
+      "final": "ـظ"
+    },
+    "vowels": {
+      "fatha": "ظَ",
+      "kasra": "ظِ",
+      "damma": "ظُ",
+      "sukun": "ظْ"
+    },
+    "madd": {
+      "alif": "ظَا",
+      "ya": "ظِي",
+      "waw": "ظُو"
+    },
+    "tanween": {
+      "fathatan": "ظً",
+      "kasratan": "ظٍ",
+      "dammatan": "ظٌ"
+    },
+    "shadda": {
+      "fatha": "ظَّ",
+      "kasra": "ظِّ",
+      "damma": "ظُّ"
+    }
+  },
+  {
+    "id": 18,
+    "name": "Ayn",
+    "arabic_name": "عَيْن",
+    "phonetic": "‘ (guttural)",
+    "non_connector": false,
+    "forms": {
+      "isolated": "ع",
+      "initial": "عـ",
+      "medial": "ـعـ",
+      "final": "ـع"
+    },
+    "vowels": {
+      "fatha": "عَ",
+      "kasra": "عِ",
+      "damma": "عُ",
+      "sukun": "عْ"
+    },
+    "madd": {
+      "alif": "عَا",
+      "ya": "عِي",
+      "waw": "عُو"
+    },
+    "tanween": {
+      "fathatan": "عً",
+      "kasratan": "عٍ",
+      "dammatan": "عٌ"
+    },
+    "shadda": {
+      "fatha": "عَّ",
+      "kasra": "عِّ",
+      "damma": "عُّ"
+    }
+  },
+  {
+    "id": 19,
+    "name": "Ghayn",
+    "arabic_name": "غَيْن",
+    "phonetic": "gh (r français)",
+    "non_connector": false,
+    "forms": {
+      "isolated": "غ",
+      "initial": "غـ",
+      "medial": "ـغـ",
+      "final": "ـغ"
+    },
+    "vowels": {
+      "fatha": "غَ",
+      "kasra": "غِ",
+      "damma": "غُ",
+      "sukun": "غْ"
+    },
+    "madd": {
+      "alif": "غَا",
+      "ya": "غِي",
+      "waw": "غُو"
+    },
+    "tanween": {
+      "fathatan": "غً",
+      "kasratan": "غٍ",
+      "dammatan": "غٌ"
+    },
+    "shadda": {
+      "fatha": "غَّ",
+      "kasra": "غِّ",
+      "damma": "غُّ"
+    }
+  },
+  {
+    "id": 20,
+    "name": "Fa",
+    "arabic_name": "فَاء",
+    "phonetic": "f",
+    "non_connector": false,
+    "forms": {
+      "isolated": "ف",
+      "initial": "فـ",
+      "medial": "ـفـ",
+      "final": "ـف"
+    },
+    "vowels": {
+      "fatha": "فَ",
+      "kasra": "فِ",
+      "damma": "فُ",
+      "sukun": "فْ"
+    },
+    "madd": {
+      "alif": "فَا",
+      "ya": "فِي",
+      "waw": "فُو"
+    },
+    "tanween": {
+      "fathatan": "فً",
+      "kasratan": "فٍ",
+      "dammatan": "فٌ"
+    },
+    "shadda": {
+      "fatha": "فَّ",
+      "kasra": "فِّ",
+      "damma": "فُّ"
+    }
+  },
+  {
+    "id": 21,
+    "name": "Qaf",
+    "arabic_name": "قَاف",
+    "phonetic": "q (profond)",
+    "non_connector": false,
+    "forms": {
+      "isolated": "ق",
+      "initial": "قـ",
+      "medial": "ـقـ",
+      "final": "ـق"
+    },
+    "vowels": {
+      "fatha": "قَ",
+      "kasra": "قِ",
+      "damma": "قُ",
+      "sukun": "قْ"
+    },
+    "madd": {
+      "alif": "قَا",
+      "ya": "قِي",
+      "waw": "قُو"
+    },
+    "tanween": {
+      "fathatan": "قً",
+      "kasratan": "قٍ",
+      "dammatan": "قٌ"
+    },
+    "shadda": {
+      "fatha": "قَّ",
+      "kasra": "قِّ",
+      "damma": "قُّ"
+    }
+  },
+  {
+    "id": 22,
+    "name": "Kaf",
+    "arabic_name": "كَاف",
+    "phonetic": "k",
+    "non_connector": false,
+    "forms": {
+      "isolated": "ك",
+      "initial": "كـ",
+      "medial": "ـكـ",
+      "final": "ـك"
+    },
+    "vowels": {
+      "fatha": "كَ",
+      "kasra": "كِ",
+      "damma": "كُ",
+      "sukun": "كْ"
+    },
+    "madd": {
+      "alif": "كَا",
+      "ya": "كِي",
+      "waw": "كُو"
+    },
+    "tanween": {
+      "fathatan": "كً",
+      "kasratan": "كٍ",
+      "dammatan": "كٌ"
+    },
+    "shadda": {
+      "fatha": "كَّ",
+      "kasra": "كِّ",
+      "damma": "كُّ"
+    }
+  },
+  {
+    "id": 23,
+    "name": "Lam",
+    "arabic_name": "لَام",
+    "phonetic": "l",
+    "non_connector": false,
+    "forms": {
+      "isolated": "ل",
+      "initial": "لـ",
+      "medial": "ـلـ",
+      "final": "ـل"
+    },
+    "vowels": {
+      "fatha": "لَ",
+      "kasra": "لِ",
+      "damma": "لُ",
+      "sukun": "لْ"
+    },
+    "madd": {
+      "alif": "لَا",
+      "ya": "لِي",
+      "waw": "لُو"
+    },
+    "tanween": {
+      "fathatan": "لً",
+      "kasratan": "لٍ",
+      "dammatan": "لٌ"
+    },
+    "shadda": {
+      "fatha": "لَّ",
+      "kasra": "لِّ",
+      "damma": "لُّ"
+    }
+  },
+  {
+    "id": 24,
+    "name": "Mim",
+    "arabic_name": "مِيم",
+    "phonetic": "m",
+    "non_connector": false,
+    "forms": {
+      "isolated": "م",
+      "initial": "مـ",
+      "medial": "ـمـ",
+      "final": "ـم"
+    },
+    "vowels": {
+      "fatha": "مَ",
+      "kasra": "مِ",
+      "damma": "مُ",
+      "sukun": "مْ"
+    },
+    "madd": {
+      "alif": "مَا",
+      "ya": "مِي",
+      "waw": "مُو"
+    },
+    "tanween": {
+      "fathatan": "مً",
+      "kasratan": "مٍ",
+      "dammatan": "مٌ"
+    },
+    "shadda": {
+      "fatha": "مَّ",
+      "kasra": "مِّ",
+      "damma": "مُّ"
+    }
+  },
+  {
+    "id": 25,
+    "name": "Nun",
+    "arabic_name": "نُون",
+    "phonetic": "n",
+    "non_connector": false,
+    "forms": {
+      "isolated": "ن",
+      "initial": "نـ",
+      "medial": "ـنـ",
+      "final": "ـن"
+    },
+    "vowels": {
+      "fatha": "نَ",
+      "kasra": "نِ",
+      "damma": "نُ",
+      "sukun": "نْ"
+    },
+    "madd": {
+      "alif": "نَا",
+      "ya": "نِي",
+      "waw": "نُو"
+    },
+    "tanween": {
+      "fathatan": "نً",
+      "kasratan": "نٍ",
+      "dammatan": "نٌ"
+    },
+    "shadda": {
+      "fatha": "نَّ",
+      "kasra": "نِّ",
+      "damma": "نُّ"
+    }
+  },
+  {
+    "id": 26,
+    "name": "Ha (doux)",
+    "arabic_name": "هَاء",
+    "phonetic": "h",
+    "non_connector": false,
+    "forms": {
+      "isolated": "ه",
+      "initial": "هـ",
+      "medial": "ـهـ",
+      "final": "ـه"
+    },
+    "vowels": {
+      "fatha": "هَ",
+      "kasra": "هِ",
+      "damma": "هُ",
+      "sukun": "هْ"
+    },
+    "madd": {
+      "alif": "هَا",
+      "ya": "هِي",
+      "waw": "هُو"
+    },
+    "tanween": {
+      "fathatan": "هً",
+      "kasratan": "هٍ",
+      "dammatan": "هٌ"
+    },
+    "shadda": {
+      "fatha": "هَّ",
+      "kasra": "هِّ",
+      "damma": "هُّ"
+    }
+  },
+  {
+    "id": 27,
+    "name": "Waw",
+    "arabic_name": "وَاو",
+    "phonetic": "w / ū",
+    "non_connector": true,
+    "forms": {
+      "isolated": "و",
+      "initial": "و",
+      "medial": "ـو",
+      "final": "ـو"
+    },
+    "vowels": {
+      "fatha": "وَ",
+      "kasra": "وِ",
+      "damma": "وُ",
+      "sukun": "وْ"
+    },
+    "madd": {
+      "alif": "وَا",
+      "ya": "وِي",
+      "waw": "وُو"
+    },
+    "tanween": {
+      "fathatan": "وً",
+      "kasratan": "وٍ",
+      "dammatan": "وٌ"
+    },
+    "shadda": {
+      "fatha": "وَّ",
+      "kasra": "وِّ",
+      "damma": "وُّ"
+    }
+  },
+  {
+    "id": 28,
+    "name": "Ya",
+    "arabic_name": "يَاء",
+    "phonetic": "y / ī",
+    "non_connector": false,
+    "forms": {
+      "isolated": "ي",
+      "initial": "يـ",
+      "medial": "ـيـ",
+      "final": "ـي"
+    },
+    "vowels": {
+      "fatha": "يَ",
+      "kasra": "يِ",
+      "damma": "يُ",
+      "sukun": "يْ"
+    },
+    "madd": {
+      "alif": "يَا",
+      "ya": "يِي",
+      "waw": "يُو"
+    },
+    "tanween": {
+      "fathatan": "يً",
+      "kasratan": "يٍ",
+      "dammatan": "يٌ"
+    },
+    "shadda": {
+      "fatha": "يَّ",
+      "kasra": "يِّ",
+      "damma": "يُّ"
+    }
+  }
+]

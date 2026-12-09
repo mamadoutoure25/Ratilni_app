@@ -248,8 +248,9 @@ class _PlayerScreenState extends State<PlayerScreen> {
       child: Container(
         padding: const EdgeInsets.all(4),
         decoration: BoxDecoration(
-          color: AppTheme.cardColor.withValues(alpha: 0.8),
+          color: AppTheme.surfaceElevated.withValues(alpha: 0.78),
           borderRadius: BorderRadius.circular(24),
+          border: Border.all(color: AppTheme.borderSubtle),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -274,10 +275,11 @@ class _PlayerScreenState extends State<PlayerScreen> {
         child: Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(32),
+            border: Border.all(color: AppTheme.goldBorder, width: 1),
             boxShadow: [
               BoxShadow(
-                color: AppTheme.goldAccent.withValues(alpha: 0.18),
-                blurRadius: 40,
+                color: AppTheme.goldAccent.withValues(alpha: 0.22),
+                blurRadius: 42,
                 spreadRadius: 2,
                 offset: const Offset(0, 20),
               ),
@@ -434,7 +436,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
               width: 80,
               height: 80,
               decoration: BoxDecoration(
-                color: AppTheme.goldAccent,
+                gradient: AppTheme.goldGradient,
                 shape: BoxShape.circle,
                 boxShadow: [
                   BoxShadow(

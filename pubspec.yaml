@@ -19,7 +19,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.12.2
+  sdk: ^3.9.0
 
 # Dependencies specify other packages that your package needs in order to work.
 # To automatically upgrade your package dependencies to the latest versions
@@ -40,12 +40,13 @@ dependencies:
   just_audio: ^0.10.6
   provider: ^6.1.5+1
   shared_preferences: ^2.5.5
-  google_fonts: ^8.2.1
+  google_fonts: ^8.1.0
   lucide_icons_flutter: ^3.1.22
   just_audio_background: ^0.0.1-beta.17
-  path_provider: ^2.1.6
+  path_provider: ^2.1.5
   dio: ^5.11.1
   audiotags: ^1.4.5
+  flutter_tts: ^4.2.5
 
 dev_dependencies:
   flutter_test:
@@ -57,6 +58,9 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
+
+dependency_overrides:
+  audio_session: 0.2.3
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -73,6 +77,8 @@ flutter:
   assets:
     - assets/images/
     - assets/images/cover_sourate/
+    - assets/data/
+    - assets/audio/arabic/
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see
