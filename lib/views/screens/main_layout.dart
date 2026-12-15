@@ -52,40 +52,48 @@ class _MainLayoutState extends State<MainLayout> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
       extendBody: true,
-      backgroundColor: AppTheme.background,
+      backgroundColor: colors.background,
       body: IndexedStack(
         index: _currentIndex,
         children: _screens,
       ),
-      bottomNavigationBar: SafeArea(
-        top: false,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const FloatingMiniPlayer(),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(30),
-                child: BackdropFilter(
-                  filter: ImageFilter.blur(sigmaX: 22, sigmaY: 22),
-                  child: Container(
-                    height: 68,
-                    padding: const EdgeInsets.symmetric(horizontal: 8),
-                    decoration: BoxDecoration(
-                      color: AppTheme.surfaceElevated.withValues(alpha: 0.88),
-                      borderRadius: BorderRadius.circular(30),
-                      border: Border.all(color: AppTheme.borderSubtle),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.45),
-                          blurRadius: 24,
-                          offset: const Offset(0, 10),
-                        ),
-                      ],
-                    ),
+      bottomNavigationBar: ClipRRect(
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 26, sigmaY: 26),
+          child: Container(
+            decoration: BoxDecoration(
+              color: colors.surfaceElevated.withValues(alpha: isDark ? 0.90 : 0.94),
+              borderRadius:
+                  const BorderRadius.vertical(top: Radius.circular(28)),
+              border: Border(
+                top: BorderSide(
+                  color: isDark
+                      ? colors.cardBorderHighlight
+                      : colors.borderSubtle,
+                ),
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: isDark ? 0.45 : 0.07),
+                  blurRadius: 24,
+                  offset: const Offset(0, -6),
+                ),
+              ],
+            ),
+            child: SafeArea(
+              top: false,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const FloatingMiniPlayer(),
+                  Container(
+                    height: 62,
+                    padding: const EdgeInsets.symmetric(horizontal: 10),
                     child: Row(
                       children: [
                         _NavItem(
@@ -104,25 +112,25 @@ class _MainLayoutState extends State<MainLayout> {
                         GestureDetector(
                           onTap: _openPlayer,
                           child: Container(
-                            width: 48,
-                            height: 48,
+                            width: 44,
+                            height: 44,
                             margin: const EdgeInsets.symmetric(horizontal: 4),
                             decoration: BoxDecoration(
-                              gradient: AppTheme.goldGradient,
+                              gradient: colors.goldGradient,
                               shape: BoxShape.circle,
                               boxShadow: [
                                 BoxShadow(
-                                  color: AppTheme.goldAccent
-                                      .withValues(alpha: 0.35),
-                                  blurRadius: 14,
-                                  offset: const Offset(0, 4),
+                                  color:
+                                      colors.goldAccent.withValues(alpha: 0.30),
+                                  blurRadius: 12,
+                                  offset: const Offset(0, 3),
                                 ),
                               ],
                             ),
-                            child: const Icon(
+                            child: Icon(
                               LucideIcons.audioLines,
-                              color: AppTheme.background,
-                              size: 22,
+                              color: colors.background,
+                              size: 20,
                             ),
                           ),
                         ),
@@ -147,10 +155,10 @@ class _MainLayoutState extends State<MainLayout> {
                       ],
                     ),
                   ),
-                ),
+                ],
               ),
             ),
-          ],
+          ),
         ),
       ),
     );
@@ -172,6 +180,7 @@ class _NavItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
     return Expanded(
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
@@ -179,23 +188,12 @@ class _NavItem extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            AnimatedContainer(
-              duration: const Duration(milliseconds: 220),
-              curve: Curves.easeOutCubic,
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-              decoration: BoxDecoration(
-                color: selected
-                    ? AppTheme.goldAccent.withValues(alpha: 0.14)
-                    : Colors.transparent,
-                borderRadius: BorderRadius.circular(14),
-              ),
-              child: Icon(
-                icon,
-                size: 20,
-                color: selected ? AppTheme.goldAccent : AppTheme.textSecondary,
-              ),
+            Icon(
+              icon,
+              size: 20,
+              color: selected ? colors.goldAccent : colors.textSecondary,
             ),
-            const SizedBox(height: 2),
+            const SizedBox(height: 3),
             Text(
               label,
               maxLines: 1,
@@ -203,7 +201,18 @@ class _NavItem extends StatelessWidget {
               style: TextStyle(
                 fontSize: 10,
                 fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                color: selected ? AppTheme.goldAccent : AppTheme.textSecondary,
+                color: selected ? colors.goldAccent : colors.textSecondary,
+              ),
+            ),
+            const SizedBox(height: 2),
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 220),
+              curve: Curves.easeOutCubic,
+              width: selected ? 14 : 0,
+              height: 2.5,
+              decoration: BoxDecoration(
+                color: colors.goldAccent,
+                borderRadius: BorderRadius.circular(2),
               ),
             ),
           ],

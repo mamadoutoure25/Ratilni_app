@@ -159,4 +159,51 @@ class ApiClient {
       throw Exception('Impossible de charger les détails des Hadiths');
     }
   }
+
+  static final Map<String, Map<int, String>> _tafsirCache = {};
+
+  /// Récupère le Tafsir d'une sourate (numéro de verset -> texte) via spa5k/tafsir_api.
+  Future<Map<int, String>> getSurahTafsir(
+    int surahId, {
+    String editionSlug = 'french-mokhtasar',
+  }) async {
+    final cacheKey = '$editionSlug:$surahId';
+    if (_tafsirCache.containsKey(cacheKey)) {
+      return _tafsirCache[cacheKey]!;
+    }
+
+    final url = Uri.parse(
+      'https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/$editionSlug/$surahId.json',
+    );
+    final response = await http.get(url);
+
+    if (response.statusCode != 200) {
+      throw Exception('Impossible de charger le Tafsir');
+    }
+
+    final decoded = jsonDecode(utf8.decode(response.bodyBytes));
+    final List items = decoded is List
+        ? decoded
+        : (decoded is Map && decoded['ayahs'] is List)
+            ? decoded['ayahs'] as List
+            : const [];
+
+    final htmlTags = RegExp(r'<[^>]*>');
+    final Map<int, String> result = {};
+    for (final item in items) {
+      if (item is Map) {
+        final ayah = item['ayah'] is int
+            ? item['ayah'] as int
+            : int.tryParse(item['ayah']?.toString() ?? '');
+        final rawText = (item['text'] ?? '').toString();
+        final cleanText = rawText.replaceAll(htmlTags, '').trim();
+        if (ayah != null && cleanText.isNotEmpty) {
+          result[ayah] = cleanText;
+        }
+      }
+    }
+
+    _tafsirCache[cacheKey] = result;
+    return result;
+  }
 }

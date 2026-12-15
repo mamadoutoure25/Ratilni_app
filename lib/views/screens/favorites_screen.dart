@@ -6,6 +6,7 @@ import '../../controllers/app_provider.dart';
 import '../../core/theme.dart';
 import '../../core/cover_helper.dart';
 import '../widgets/glass_box.dart';
+import '../widgets/modern_cards.dart';
 import 'player_screen.dart';
 
 class FavoritesScreen extends StatelessWidget {
@@ -14,11 +15,12 @@ class FavoritesScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<AppProvider>();
+    final colors = context.appColors;
     final favoriteSurahs =
         provider.surahs.where((s) => provider.isFavorite(s.id)).toList();
 
     return Scaffold(
-      backgroundColor: AppTheme.background,
+      backgroundColor: colors.background,
       body: AmbientBackground(
         child: SafeArea(
           bottom: false,
@@ -35,7 +37,7 @@ class FavoritesScreen extends StatelessWidget {
                         style: GoogleFonts.cormorantGaramond(
                           fontSize: 34,
                           fontWeight: FontWeight.w700,
-                          color: AppTheme.goldAccent,
+                          color: colors.goldAccent,
                         ),
                       ),
                     ),
@@ -44,14 +46,14 @@ class FavoritesScreen extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 10, vertical: 5),
                         decoration: BoxDecoration(
-                          color: AppTheme.cardColor,
+                          color: colors.cardColor,
                           borderRadius: BorderRadius.circular(14),
-                          border: Border.all(color: AppTheme.borderSubtle),
+                          border: Border.all(color: colors.borderSubtle),
                         ),
                         child: Text(
                           '${favoriteSurahs.length}',
-                          style: const TextStyle(
-                            color: AppTheme.goldAccent,
+                          style: TextStyle(
+                            color: colors.goldAccent,
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
                           ),
@@ -62,25 +64,113 @@ class FavoritesScreen extends StatelessWidget {
               ),
               Expanded(
                 child: provider.isLoading
-                    ? const Center(
+                    ? Center(
                         child: CircularProgressIndicator(
-                            color: AppTheme.goldAccent),
+                            color: colors.goldAccent),
                       )
                     : favoriteSurahs.isEmpty
-                        ? _buildEmpty()
-                        : ListView.separated(
-                            physics: const BouncingScrollPhysics(),
-                            itemCount: favoriteSurahs.length,
-                            padding: EdgeInsets.fromLTRB(
-                              20,
-                              8,
-                              20,
-                              provider.currentSurah != null ? 185 : 115,
-                            ),
-                            separatorBuilder: (_, _) =>
-                                const SizedBox(height: 10),
-                            itemBuilder: (context, index) => _buildRow(
-                                context, provider, favoriteSurahs[index]),
+                        ? _buildEmpty(context)
+                        : Column(
+                            children: [
+                              Padding(
+                                padding:
+                                    const EdgeInsets.fromLTRB(20, 4, 20, 12),
+                                child: SurfaceCard(
+                                  borderRadius: 20,
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 16,
+                                    vertical: 12,
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      Icon(
+                                        Icons.favorite,
+                                        color: colors.goldAccent,
+                                        size: 18,
+                                      ),
+                                      const SizedBox(width: 10),
+                                      Expanded(
+                                        child: Text(
+                                          '${favoriteSurahs.length} sourate${favoriteSurahs.length > 1 ? 's' : ''} enregistrée${favoriteSurahs.length > 1 ? 's' : ''}',
+                                          style: TextStyle(
+                                            color: colors.textSecondary,
+                                            fontSize: 13,
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                        ),
+                                      ),
+                                      GestureDetector(
+                                        onTap: () {
+                                          provider
+                                              .playSurah(favoriteSurahs.first);
+                                          Navigator.push(
+                                            context,
+                                            MaterialPageRoute(
+                                              builder: (_) =>
+                                                  const PlayerScreen(),
+                                            ),
+                                          );
+                                        },
+                                        child: Container(
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 14,
+                                            vertical: 7,
+                                          ),
+                                          decoration: BoxDecoration(
+                                            gradient: colors.goldGradient,
+                                            borderRadius:
+                                                BorderRadius.circular(14),
+                                          ),
+                                          child: Row(
+                                            mainAxisSize: MainAxisSize.min,
+                                            children: [
+                                              Icon(
+                                                LucideIcons.play,
+                                                color: colors.background,
+                                                size: 13,
+                                              ),
+                                              const SizedBox(width: 6),
+                                              Text(
+                                                'Écouter',
+                                                style: TextStyle(
+                                                  color: colors.background,
+                                                  fontSize: 12,
+                                                  fontWeight: FontWeight.w700,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                              Expanded(
+                                child: GridView.builder(
+                                  physics: const BouncingScrollPhysics(),
+                                  padding: EdgeInsets.fromLTRB(
+                                    20,
+                                    0,
+                                    20,
+                                    provider.currentSurah != null ? 175 : 110,
+                                  ),
+                                  gridDelegate:
+                                      const SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: 2,
+                                    crossAxisSpacing: 14,
+                                    mainAxisSpacing: 14,
+                                    childAspectRatio: 0.78,
+                                  ),
+                                  itemCount: favoriteSurahs.length,
+                                  itemBuilder: (context, index) => _buildCard(
+                                    context,
+                                    provider,
+                                    favoriteSurahs[index],
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
               ),
             ],
@@ -90,7 +180,8 @@ class FavoritesScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildEmpty() {
+  Widget _buildEmpty(BuildContext context) {
+    final colors = context.appColors;
     return Center(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 40),
@@ -102,17 +193,17 @@ class FavoritesScreen extends StatelessWidget {
               height: 92,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: AppTheme.cardColor,
-                border: Border.all(color: AppTheme.goldBorder),
+                color: colors.cardColor,
+                border: Border.all(color: colors.goldBorder),
                 boxShadow: [
                   BoxShadow(
-                    color: AppTheme.goldAccent.withValues(alpha: 0.12),
+                    color: colors.goldAccent.withValues(alpha: 0.12),
                     blurRadius: 28,
                   ),
                 ],
               ),
-              child: const Icon(LucideIcons.heart,
-                  size: 36, color: AppTheme.goldAccent),
+              child: Icon(LucideIcons.heart,
+                  size: 36, color: colors.goldAccent),
             ),
             const SizedBox(height: 24),
             Text(
@@ -121,15 +212,15 @@ class FavoritesScreen extends StatelessWidget {
               style: GoogleFonts.cormorantGaramond(
                 fontSize: 26,
                 fontWeight: FontWeight.w700,
-                color: AppTheme.textPrimary,
+                color: colors.textPrimary,
               ),
             ),
             const SizedBox(height: 8),
-            const Text(
+            Text(
               'Appuyez sur le cœur dans le lecteur pour retrouver ici vos sourates préférées.',
               textAlign: TextAlign.center,
               style: TextStyle(
-                color: AppTheme.textSecondary,
+                color: colors.textSecondary,
                 fontSize: 14,
                 height: 1.5,
               ),
@@ -140,14 +231,26 @@ class FavoritesScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildRow(BuildContext context, AppProvider provider, dynamic surah) {
+  Widget _buildCard(
+      BuildContext context, AppProvider provider, dynamic surah) {
+    final colors = context.appColors;
     final place = surah.isMakki ? 'Mekkoise' : 'Médinoise';
+    final badgeColor = surah.isMakki ? colors.goldAccent : colors.emeraldAccent;
     final cover =
         CoverHelper.getCoverForSurah(surah.id) ?? 'assets/images/fond.png';
+    final isCurrent = provider.currentSurah?.id == surah.id;
 
-    return GlassBox(
-      borderRadius: 22,
-      padding: const EdgeInsets.all(12),
+    return SurahGridCard(
+      surahId: surah.id,
+      title: surah.name,
+      subtitle: 'p.${surah.startPage}',
+      badgeText: place,
+      badgeColor: badgeColor,
+      coverAsset: cover,
+      isPlaying: isCurrent,
+      actionIcon: Icons.favorite,
+      actionColor: colors.goldBright,
+      onActionTap: () => provider.toggleFavorite(surah.id),
       onTap: () {
         provider.playSurah(surah);
         Navigator.push(
@@ -155,66 +258,6 @@ class FavoritesScreen extends StatelessWidget {
           MaterialPageRoute(builder: (_) => const PlayerScreen()),
         );
       },
-      child: Row(
-        children: [
-          Container(
-            width: 58,
-            height: 58,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: AppTheme.borderSubtle),
-              image: DecorationImage(
-                image: AssetImage(cover),
-                fit: BoxFit.cover,
-              ),
-            ),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  surah.name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: AppTheme.textPrimary,
-                    fontWeight: FontWeight.w700,
-                    fontSize: 16,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  'Sourate ${surah.id} · $place · Page ${surah.startPage}',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: AppTheme.textSecondary,
-                    fontSize: 12,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          IconButton(
-            tooltip: 'Retirer des favoris',
-            icon: const Icon(Icons.favorite,
-                color: AppTheme.goldAccent, size: 20),
-            onPressed: () => provider.toggleFavorite(surah.id),
-          ),
-          Container(
-            width: 38,
-            height: 38,
-            decoration: const BoxDecoration(
-              gradient: AppTheme.goldGradient,
-              shape: BoxShape.circle,
-            ),
-            child: const Icon(LucideIcons.play,
-                color: AppTheme.background, size: 17),
-          ),
-        ],
-      ),
     );
   }
 }

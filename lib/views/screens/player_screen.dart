@@ -119,6 +119,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<AppProvider>();
+    final colors = context.appColors;
     final surah = provider.currentSurah;
     final reciter = provider.currentReciter;
     final audioService = provider.audioService;
@@ -126,7 +127,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
     _isLooping = audioService.player.loopMode == LoopMode.one;
 
     return Scaffold(
-      backgroundColor: AppTheme.background,
+      backgroundColor: colors.background,
       body: Stack(
         fit: StackFit.expand,
         children: [
@@ -135,7 +136,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
           BackdropFilter(
             filter: ui.ImageFilter.blur(sigmaX: 40, sigmaY: 40),
             child: Container(
-              color: AppTheme.background.withValues(alpha: 0.72),
+              color: colors.background.withValues(alpha: 0.78),
             ),
           ),
           SafeArea(
@@ -180,23 +181,24 @@ class _PlayerScreenState extends State<PlayerScreen> {
   // ───────────────────────── Haut de l'écran ─────────────────────────
 
   Widget _buildTopBar(String? surahName) {
+    final colors = context.appColors;
     return Padding(
       padding: const EdgeInsets.fromLTRB(8, 4, 8, 0),
       child: Row(
         children: [
           IconButton(
-            icon: const Icon(LucideIcons.chevronDown,
-                color: AppTheme.textPrimary, size: 28),
+            icon: Icon(LucideIcons.chevronDown,
+                color: colors.textPrimary, size: 28),
             onPressed: () => Navigator.pop(context),
           ),
           Expanded(
             child: Column(
               children: [
-                const Text(
+                Text(
                   'En lecture',
                   style: TextStyle(
                     fontSize: 12,
-                    color: AppTheme.textSecondary,
+                    color: colors.textSecondary,
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -207,7 +209,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
                   style: GoogleFonts.cormorantGaramond(
                     fontSize: 22,
                     fontWeight: FontWeight.w700,
-                    color: AppTheme.goldAccent,
+                    color: colors.goldAccent,
                   ),
                 ),
               ],
@@ -221,6 +223,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
   }
 
   Widget _buildModeSwitch() {
+    final colors = context.appColors;
     Widget item(String label, bool selected, VoidCallback onTap) {
       return GestureDetector(
         onTap: onTap,
@@ -228,7 +231,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
           duration: const Duration(milliseconds: 200),
           padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 8),
           decoration: BoxDecoration(
-            color: selected ? AppTheme.goldAccent : Colors.transparent,
+            color: selected ? colors.goldAccent : Colors.transparent,
             borderRadius: BorderRadius.circular(20),
           ),
           child: Text(
@@ -236,7 +239,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
             style: TextStyle(
               fontSize: 14,
               fontWeight: selected ? FontWeight.bold : FontWeight.normal,
-              color: selected ? AppTheme.background : AppTheme.textSecondary,
+              color: selected ? colors.background : colors.textSecondary,
             ),
           ),
         ),
@@ -248,9 +251,9 @@ class _PlayerScreenState extends State<PlayerScreen> {
       child: Container(
         padding: const EdgeInsets.all(4),
         decoration: BoxDecoration(
-          color: AppTheme.surfaceElevated.withValues(alpha: 0.78),
+          color: colors.surfaceElevated.withValues(alpha: 0.78),
           borderRadius: BorderRadius.circular(24),
-          border: Border.all(color: AppTheme.borderSubtle),
+          border: Border.all(color: colors.borderSubtle),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -266,6 +269,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
   }
 
   Widget _buildCover(int? surahId) {
+    final colors = context.appColors;
     return AnimatedScale(
       scale: _isPlaying ? 1.0 : 0.92,
       duration: const Duration(milliseconds: 350),
@@ -275,10 +279,10 @@ class _PlayerScreenState extends State<PlayerScreen> {
         child: Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(32),
-            border: Border.all(color: AppTheme.goldBorder, width: 1),
+            border: Border.all(color: colors.goldBorder, width: 1),
             boxShadow: [
               BoxShadow(
-                color: AppTheme.goldAccent.withValues(alpha: 0.22),
+                color: colors.goldAccent.withValues(alpha: 0.22),
                 blurRadius: 42,
                 spreadRadius: 2,
                 offset: const Offset(0, 20),
@@ -297,6 +301,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
   // ───────────────────────── Infos, progression, contrôles ─────────────────────────
 
   Widget _buildTrackInfo(AppProvider provider, dynamic surah, dynamic reciter) {
+    final colors = context.appColors;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 28),
       child: Row(
@@ -314,7 +319,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
                     fontSize: 34,
                     height: 1.05,
                     fontWeight: FontWeight.w700,
-                    color: AppTheme.textPrimary,
+                    color: colors.textPrimary,
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -322,9 +327,9 @@ class _PlayerScreenState extends State<PlayerScreen> {
                   reciter?.name ?? 'Sélectionnez un récitateur',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 15,
-                    color: AppTheme.textSecondary,
+                    color: colors.textSecondary,
                   ),
                 ),
               ],
@@ -337,8 +342,8 @@ class _PlayerScreenState extends State<PlayerScreen> {
                     ? Icons.favorite
                     : Icons.favorite_border,
                 color: provider.isFavorite(surah.id)
-                    ? AppTheme.goldAccent
-                    : AppTheme.textPrimary,
+                    ? colors.goldAccent
+                    : colors.textPrimary,
                 size: 28,
               ),
               onPressed: () => provider.toggleFavorite(surah.id),
@@ -349,6 +354,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
   }
 
   Widget _buildProgress(dynamic audioService) {
+    final colors = context.appColors;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: StreamBuilder<Duration>(
@@ -363,10 +369,10 @@ class _PlayerScreenState extends State<PlayerScreen> {
             children: [
               SliderTheme(
                 data: SliderTheme.of(context).copyWith(
-                  activeTrackColor: AppTheme.goldAccent,
+                  activeTrackColor: colors.goldAccent,
                   inactiveTrackColor:
-                  AppTheme.textSecondary.withValues(alpha: 0.25),
-                  thumbColor: AppTheme.goldAccent,
+                  colors.textSecondary.withValues(alpha: 0.25),
+                  thumbColor: colors.goldAccent,
                   trackHeight: 4,
                   thumbShape:
                   const RoundSliderThumbShape(enabledThumbRadius: 6),
@@ -388,11 +394,11 @@ class _PlayerScreenState extends State<PlayerScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(_formatDuration(position),
-                        style: const TextStyle(
-                            color: AppTheme.textSecondary, fontSize: 12)),
+                        style: TextStyle(
+                            color: colors.textSecondary, fontSize: 12)),
                     Text(_formatDuration(total),
-                        style: const TextStyle(
-                            color: AppTheme.textSecondary, fontSize: 12)),
+                        style: TextStyle(
+                            color: colors.textSecondary, fontSize: 12)),
                   ],
                 ),
               ),
@@ -404,6 +410,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
   }
 
   Widget _buildControls(AppProvider provider, dynamic audioService) {
+    final colors = context.appColors;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Row(
@@ -413,14 +420,14 @@ class _PlayerScreenState extends State<PlayerScreen> {
             icon: Icon(
               LucideIcons.shuffle,
               color: provider.isShuffleMode
-                  ? AppTheme.goldAccent
-                  : AppTheme.textSecondary,
+                  ? colors.goldAccent
+                  : colors.textSecondary,
             ),
             onPressed: () => provider.toggleShuffle(),
           ),
           IconButton(
-            icon: const Icon(LucideIcons.skipBack,
-                color: AppTheme.textPrimary, size: 34),
+            icon: Icon(LucideIcons.skipBack,
+                color: colors.textPrimary, size: 34),
             onPressed: () => provider.previousSurah(),
           ),
           GestureDetector(
@@ -436,11 +443,11 @@ class _PlayerScreenState extends State<PlayerScreen> {
               width: 80,
               height: 80,
               decoration: BoxDecoration(
-                gradient: AppTheme.goldGradient,
+                gradient: colors.goldGradient,
                 shape: BoxShape.circle,
                 boxShadow: [
                   BoxShadow(
-                    color: AppTheme.goldAccent.withValues(alpha: 0.35),
+                    color: colors.goldAccent.withValues(alpha: 0.35),
                     blurRadius: 24,
                     offset: const Offset(0, 8),
                   ),
@@ -448,30 +455,29 @@ class _PlayerScreenState extends State<PlayerScreen> {
               ),
               child: Center(
                 child: _isBuffering
-                    ? const SizedBox(
+                    ? SizedBox(
                   width: 32,
                   height: 32,
                   child: CircularProgressIndicator(
-                      color: AppTheme.background, strokeWidth: 3),
+                      color: colors.background, strokeWidth: 3),
                 )
                     : Icon(
                   _isPlaying ? LucideIcons.pause : LucideIcons.play,
-                  color: AppTheme.background,
+                  color: colors.background,
                   size: 34,
                 ),
               ),
             ),
           ),
           IconButton(
-            icon: const Icon(LucideIcons.skipForward,
-                color: AppTheme.textPrimary, size: 34),
+            icon: Icon(LucideIcons.skipForward,
+                color: colors.textPrimary, size: 34),
             onPressed: () => provider.nextSurah(),
           ),
           IconButton(
             icon: Icon(
               LucideIcons.repeat,
-              color:
-              _isLooping ? AppTheme.goldAccent : AppTheme.textSecondary,
+              color: _isLooping ? colors.goldAccent : colors.textSecondary,
             ),
             onPressed: () {
               setState(() {
@@ -543,10 +549,14 @@ class _PlayerScreenState extends State<PlayerScreen> {
   }
 
   void _showComingSoon(BuildContext context, String feature) {
+    final colors = context.appColors;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('$feature sera disponible prochainement.'),
-        backgroundColor: AppTheme.goldAccent,
+        content: Text(
+          '$feature sera disponible prochainement.',
+          style: TextStyle(color: colors.background),
+        ),
+        backgroundColor: colors.goldAccent,
         duration: const Duration(seconds: 2),
       ),
     );
@@ -558,6 +568,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
         VoidCallback? onTap,
         bool highlighted = false,
       }) {
+    final colors = context.appColors;
     return GestureDetector(
       onTap: onTap,
       child: SizedBox(
@@ -569,14 +580,13 @@ class _PlayerScreenState extends State<PlayerScreen> {
               height: 48,
               decoration: BoxDecoration(
                 color: highlighted
-                    ? AppTheme.goldAccent.withValues(alpha: 0.18)
-                    : AppTheme.cardColor.withValues(alpha: 0.8),
+                    ? colors.goldAccent.withValues(alpha: 0.18)
+                    : colors.cardColor.withValues(alpha: 0.8),
                 shape: BoxShape.circle,
               ),
               child: Icon(
                 icon,
-                color:
-                highlighted ? AppTheme.goldAccent : AppTheme.textPrimary,
+                color: highlighted ? colors.goldAccent : colors.textPrimary,
                 size: 22,
               ),
             ),
@@ -586,8 +596,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
               textAlign: TextAlign.center,
               maxLines: 2,
               style: TextStyle(
-                color:
-                highlighted ? AppTheme.goldAccent : AppTheme.textSecondary,
+                color: highlighted ? colors.goldAccent : colors.textSecondary,
                 fontSize: 11,
               ),
             ),
@@ -598,6 +607,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
   }
 
   Widget _buildDownloadButton(BuildContext context, AppProvider provider) {
+    final colors = context.appColors;
     final surah = provider.currentSurah;
     final reciter = provider.currentReciter;
 
@@ -623,19 +633,19 @@ class _PlayerScreenState extends State<PlayerScreen> {
                   CircularProgressIndicator(
                     value: progress,
                     strokeWidth: 3,
-                    color: AppTheme.goldAccent,
+                    color: colors.goldAccent,
                     backgroundColor:
-                    AppTheme.textSecondary.withValues(alpha: 0.25),
+                    colors.textSecondary.withValues(alpha: 0.25),
                   ),
-                  const Icon(LucideIcons.download,
-                      color: AppTheme.goldAccent, size: 18),
+                  Icon(LucideIcons.download,
+                      color: colors.goldAccent, size: 18),
                 ],
               ),
             ),
             const SizedBox(height: 8),
             Text(
               '${(progress * 100).toInt()} %',
-              style: const TextStyle(color: AppTheme.goldAccent, fontSize: 11),
+              style: TextStyle(color: colors.goldAccent, fontSize: 11),
             ),
           ],
         ),
@@ -670,6 +680,8 @@ class LyricsModal extends StatefulWidget {
 
 class _LyricsModalState extends State<LyricsModal> {
   List<Map<String, String>> _verses = [];
+  Map<int, String> _tafsirMap = {};
+  bool _showTafsir = false;
   bool _isLoading = true;
 
   @override
@@ -682,9 +694,14 @@ class _LyricsModalState extends State<LyricsModal> {
     try {
       final client = ApiClient();
       final verses = await client.getSurahLyrics(widget.surahId);
+      Map<int, String> tafsir = {};
+      try {
+        tafsir = await client.getSurahTafsir(widget.surahId);
+      } catch (_) {}
       if (mounted) {
         setState(() {
           _verses = verses;
+          _tafsirMap = tafsir;
           _isLoading = false;
         });
       }
@@ -695,11 +712,12 @@ class _LyricsModalState extends State<LyricsModal> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
     return Container(
       height: MediaQuery.of(context).size.height * 0.75,
-      decoration: const BoxDecoration(
-        color: AppTheme.background,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+      decoration: BoxDecoration(
+        color: colors.background,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
       ),
       child: Column(
         children: [
@@ -708,54 +726,134 @@ class _LyricsModalState extends State<LyricsModal> {
             width: 40,
             height: 4,
             decoration: BoxDecoration(
-              color: AppTheme.textSecondary.withValues(alpha: 0.4),
+              color: colors.textSecondary.withValues(alpha: 0.4),
               borderRadius: BorderRadius.circular(2),
             ),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(24, 18, 24, 6),
-            child: Align(
-              alignment: Alignment.centerLeft,
-              child: Text(
-                'Texte et traduction',
-                style: GoogleFonts.cormorantGaramond(
-                  fontSize: 26,
-                  fontWeight: FontWeight.w700,
-                  color: AppTheme.goldAccent,
+            child: Row(
+              children: [
+                Text(
+                  'Texte et traduction',
+                  style: GoogleFonts.cormorantGaramond(
+                    fontSize: 26,
+                    fontWeight: FontWeight.w700,
+                    color: colors.goldAccent,
+                  ),
                 ),
-              ),
+                const Spacer(),
+                if (!_isLoading && _verses.isNotEmpty) ...[
+                  if (_tafsirMap.isNotEmpty)
+                    GestureDetector(
+                      onTap: () => setState(() => _showTafsir = !_showTafsir),
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 200),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 11,
+                          vertical: 5,
+                        ),
+                        decoration: BoxDecoration(
+                          gradient: _showTafsir ? colors.goldGradient : null,
+                          color: _showTafsir ? null : colors.cardColor,
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(
+                            color: _showTafsir
+                                ? Colors.transparent
+                                : colors.goldBorder,
+                          ),
+                        ),
+                        child: Text(
+                          'Tafsir',
+                          style: TextStyle(
+                            color: _showTafsir
+                                ? colors.background
+                                : colors.goldAccent,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ),
+                  const SizedBox(width: 8),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 5,
+                    ),
+                    decoration: BoxDecoration(
+                      color: colors.goldAccent.withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Text(
+                      '${_verses.length} v.',
+                      style: TextStyle(
+                        color: colors.goldAccent,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ],
+              ],
             ),
           ),
           Expanded(
             child: _isLoading
-                ? const Center(
+                ? Center(
                 child:
-                CircularProgressIndicator(color: AppTheme.goldAccent))
+                CircularProgressIndicator(color: colors.goldAccent))
                 : _verses.isEmpty
-                ? const Center(
+                ? Center(
               child: Text(
                 'Textes non disponibles',
-                style: TextStyle(color: AppTheme.textSecondary),
+                style: TextStyle(color: colors.textSecondary),
               ),
             )
                 : ListView.separated(
               padding: const EdgeInsets.fromLTRB(24, 12, 24, 32),
               itemCount: _verses.length,
               separatorBuilder: (context, index) => Divider(
-                color: AppTheme.goldAccent.withValues(alpha: 0.15),
+                color: colors.goldAccent.withValues(alpha: 0.15),
                 height: 36,
               ),
               itemBuilder: (context, index) {
                 final verse = _verses[index];
+                final verseNum = index + 1;
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: colors.goldAccent.withValues(alpha: 0.12),
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(
+                            color: colors.goldAccent.withValues(alpha: 0.25),
+                          ),
+                        ),
+                        child: Text(
+                          'Verset $verseNum',
+                          style: TextStyle(
+                            color: colors.goldAccent,
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 10),
                     Text(
                       verse['ar'] ?? '',
                       textDirection: TextDirection.rtl,
                       textAlign: TextAlign.right,
                       style: GoogleFonts.amiri(
-                        color: AppTheme.goldAccent,
+                        color: colors.goldAccent,
                         fontSize: 26,
                         height: 1.7,
                       ),
@@ -763,12 +861,48 @@ class _LyricsModalState extends State<LyricsModal> {
                     const SizedBox(height: 10),
                     Text(
                       verse['fr'] ?? '',
-                      style: const TextStyle(
-                        color: AppTheme.textPrimary,
+                      style: TextStyle(
+                        color: colors.textPrimary,
                         fontSize: 15,
                         height: 1.5,
                       ),
                     ),
+                    if (_showTafsir && _tafsirMap[verseNum] != null) ...[
+                      const SizedBox(height: 12),
+                      Container(
+                        padding: const EdgeInsets.all(14),
+                        decoration: BoxDecoration(
+                          color: colors.emeraldAccent.withValues(alpha: 0.08),
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(
+                            color: colors.emeraldAccent.withValues(alpha: 0.22),
+                          ),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'TAFSIR · AL-MUKHTASAR',
+                              style: TextStyle(
+                                color: colors.emeraldAccent,
+                                fontSize: 10.5,
+                                letterSpacing: 1.0,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              _tafsirMap[verseNum]!,
+                              style: TextStyle(
+                                color: colors.textSecondary,
+                                fontSize: 13.5,
+                                height: 1.55,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                   ],
                 );
               },
@@ -900,15 +1034,16 @@ class _PlayerCenterLyricsState extends State<PlayerCenterLyrics> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
     if (_isLoading) {
-      return const Center(
-          child: CircularProgressIndicator(color: AppTheme.goldAccent));
+      return Center(
+          child: CircularProgressIndicator(color: colors.goldAccent));
     }
 
     if (_verses.isEmpty) {
-      return const Center(
+      return Center(
         child: Text('Textes non disponibles',
-            style: TextStyle(color: AppTheme.textSecondary)),
+            style: TextStyle(color: colors.textSecondary)),
       );
     }
 
@@ -952,7 +1087,7 @@ class _PlayerCenterLyricsState extends State<PlayerCenterLyrics> {
                           textAlign: TextAlign.center,
                           style: GoogleFonts.amiri(
                             fontSize: 30,
-                            color: AppTheme.goldAccent,
+                            color: colors.goldAccent,
                             height: 1.7,
                           ),
                         ),
@@ -964,7 +1099,7 @@ class _PlayerCenterLyricsState extends State<PlayerCenterLyrics> {
                           textAlign: TextAlign.center,
                           style: GoogleFonts.cormorantGaramond(
                             fontSize: 21,
-                            color: AppTheme.textPrimary,
+                            color: colors.textPrimary,
                             fontStyle: FontStyle.italic,
                             fontWeight: FontWeight.w600,
                             height: 1.35,
@@ -976,9 +1111,9 @@ class _PlayerCenterLyricsState extends State<PlayerCenterLyrics> {
                         Text(
                           verse['fr']!,
                           textAlign: TextAlign.center,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 15,
-                            color: AppTheme.textSecondary,
+                            color: colors.textSecondary,
                             height: 1.5,
                           ),
                         ),
@@ -988,8 +1123,7 @@ class _PlayerCenterLyricsState extends State<PlayerCenterLyrics> {
                         'Verset ${index + 1} sur ${_verses.length}',
                         style: TextStyle(
                           fontSize: 12,
-                          color:
-                          AppTheme.textSecondary.withValues(alpha: 0.7),
+                          color: colors.textSecondary.withValues(alpha: 0.7),
                         ),
                       ),
                     ],
@@ -1005,25 +1139,26 @@ class _PlayerCenterLyricsState extends State<PlayerCenterLyrics> {
 
   Widget _buildLangToggle(
       String label, bool isSelected, ValueChanged<bool> onChanged) {
+    final colors = context.appColors;
     return GestureDetector(
       onTap: () => onChanged(!isSelected),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
         decoration: BoxDecoration(
           color: isSelected
-              ? AppTheme.goldAccent.withValues(alpha: 0.18)
+              ? colors.goldAccent.withValues(alpha: 0.18)
               : Colors.transparent,
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
             color: isSelected
-                ? AppTheme.goldAccent
-                : AppTheme.textSecondary.withValues(alpha: 0.3),
+                ? colors.goldAccent
+                : colors.textSecondary.withValues(alpha: 0.3),
           ),
         ),
         child: Text(
           label,
           style: TextStyle(
-            color: isSelected ? AppTheme.goldAccent : AppTheme.textSecondary,
+            color: isSelected ? colors.goldAccent : colors.textSecondary,
             fontSize: 12.5,
             fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
           ),

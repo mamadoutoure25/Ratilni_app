@@ -5,6 +5,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../controllers/app_provider.dart';
 import '../../core/theme.dart';
 import '../widgets/glass_box.dart';
+import '../widgets/modern_cards.dart';
 
 enum FilterType { surah, rewaya, language }
 
@@ -28,6 +29,7 @@ class _RecitersScreenState extends State<RecitersScreen> {
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<AppProvider>();
+    final colors = context.appColors;
     final query = _searchQuery.trim().toLowerCase();
     final reciters = provider.reciters
         .where((r) => r.name.toLowerCase().contains(query))
@@ -38,7 +40,7 @@ class _RecitersScreenState extends State<RecitersScreen> {
         provider.selectedLanguageFilter != null;
 
     return Scaffold(
-      backgroundColor: AppTheme.background,
+      backgroundColor: colors.background,
       body: AmbientBackground(
         child: SafeArea(
           child: Column(
@@ -49,8 +51,8 @@ class _RecitersScreenState extends State<RecitersScreen> {
                 child: Row(
                   children: [
                     IconButton(
-                      icon: const Icon(LucideIcons.chevronLeft,
-                          color: AppTheme.textPrimary),
+                      icon: Icon(LucideIcons.chevronLeft,
+                          color: colors.textPrimary),
                       onPressed: () => Navigator.pop(context),
                     ),
                     Expanded(
@@ -59,7 +61,7 @@ class _RecitersScreenState extends State<RecitersScreen> {
                         style: GoogleFonts.cormorantGaramond(
                           fontSize: 32,
                           fontWeight: FontWeight.w700,
-                          color: AppTheme.goldAccent,
+                          color: colors.goldAccent,
                         ),
                       ),
                     ),
@@ -68,14 +70,14 @@ class _RecitersScreenState extends State<RecitersScreen> {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 10, vertical: 5),
                         decoration: BoxDecoration(
-                          color: AppTheme.cardColor,
+                          color: colors.cardColor,
                           borderRadius: BorderRadius.circular(14),
-                          border: Border.all(color: AppTheme.borderSubtle),
+                          border: Border.all(color: colors.borderSubtle),
                         ),
                         child: Text(
                           '${reciters.length}',
-                          style: const TextStyle(
-                            color: AppTheme.goldAccent,
+                          style: TextStyle(
+                            color: colors.goldAccent,
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
                           ),
@@ -89,18 +91,23 @@ class _RecitersScreenState extends State<RecitersScreen> {
               const SizedBox(height: 8),
               Expanded(
                 child: provider.isLoading
-                    ? const Center(
+                    ? Center(
                         child: CircularProgressIndicator(
-                            color: AppTheme.goldAccent),
+                            color: colors.goldAccent),
                       )
                     : reciters.isEmpty
                         ? _buildEmpty(hasFilters, provider)
-                        : ListView.separated(
+                        : GridView.builder(
                             physics: const BouncingScrollPhysics(),
                             itemCount: reciters.length,
                             padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
-                            separatorBuilder: (_, _) =>
-                                const SizedBox(height: 10),
+                            gridDelegate:
+                                const SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: 2,
+                              crossAxisSpacing: 12,
+                              mainAxisSpacing: 12,
+                              childAspectRatio: 1.05,
+                            ),
                             itemBuilder: (context, index) =>
                                 _buildRow(provider, reciters[index]),
                           ),
@@ -113,27 +120,26 @@ class _RecitersScreenState extends State<RecitersScreen> {
   }
 
   Widget _buildSearch() {
+    final colors = context.appColors;
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
-      child: GlassBox(
+      child: SurfaceCard(
         borderRadius: 20,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
         child: Row(
           children: [
-            const Icon(LucideIcons.search,
-                color: AppTheme.goldAccent, size: 19),
+            Icon(LucideIcons.search, color: colors.goldAccent, size: 19),
             const SizedBox(width: 12),
             Expanded(
               child: TextField(
                 controller: _searchController,
                 onChanged: (v) => setState(() => _searchQuery = v),
-                style:
-                    const TextStyle(color: AppTheme.textPrimary, fontSize: 15),
-                cursorColor: AppTheme.goldAccent,
+                style: TextStyle(color: colors.textPrimary, fontSize: 15),
+                cursorColor: colors.goldAccent,
                 decoration: InputDecoration(
                   hintText: 'Rechercher un récitateur',
                   hintStyle: TextStyle(
-                    color: AppTheme.textSecondary.withValues(alpha: 0.8),
+                    color: colors.textSecondary.withValues(alpha: 0.8),
                     fontSize: 14,
                   ),
                   border: InputBorder.none,
@@ -142,8 +148,8 @@ class _RecitersScreenState extends State<RecitersScreen> {
             ),
             if (_searchQuery.isNotEmpty)
               IconButton(
-                icon: const Icon(LucideIcons.x,
-                    color: AppTheme.textSecondary, size: 18),
+                icon: Icon(LucideIcons.x,
+                    color: colors.textSecondary, size: 18),
                 onPressed: () {
                   _searchController.clear();
                   setState(() => _searchQuery = '');
@@ -224,18 +230,19 @@ class _RecitersScreenState extends State<RecitersScreen> {
     required bool isActive,
     required VoidCallback onTap,
   }) {
-    final color = isActive ? AppTheme.background : AppTheme.textSecondary;
+    final colors = context.appColors;
+    final color = isActive ? colors.background : colors.textSecondary;
     return GestureDetector(
       onTap: onTap,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
         decoration: BoxDecoration(
-          gradient: isActive ? AppTheme.goldGradient : null,
-          color: isActive ? null : AppTheme.cardColor,
+          gradient: isActive ? colors.goldGradient : null,
+          color: isActive ? null : colors.cardColor,
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: isActive ? Colors.transparent : AppTheme.borderSubtle,
+            color: isActive ? Colors.transparent : colors.borderSubtle,
           ),
         ),
         child: Row(
@@ -259,6 +266,7 @@ class _RecitersScreenState extends State<RecitersScreen> {
   }
 
   Widget _buildEmpty(bool hasFilters, AppProvider provider) {
+    final colors = context.appColors;
     return Center(
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -268,17 +276,17 @@ class _RecitersScreenState extends State<RecitersScreen> {
             height: 72,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: AppTheme.cardColor,
-              border: Border.all(color: AppTheme.borderSubtle),
+              color: colors.cardColor,
+              border: Border.all(color: colors.borderSubtle),
             ),
             child: Icon(LucideIcons.searchX,
-                size: 30, color: AppTheme.textSecondary.withValues(alpha: 0.7)),
+                size: 30, color: colors.textSecondary.withValues(alpha: 0.7)),
           ),
           const SizedBox(height: 16),
-          const Text(
+          Text(
             'Aucun récitateur trouvé',
             style: TextStyle(
-              color: AppTheme.textPrimary,
+              color: colors.textPrimary,
               fontSize: 16,
               fontWeight: FontWeight.w600,
             ),
@@ -287,9 +295,9 @@ class _RecitersScreenState extends State<RecitersScreen> {
             const SizedBox(height: 12),
             TextButton(
               onPressed: () => provider.setReciterFilters(clear: true),
-              child: const Text(
+              child: Text(
                 'Effacer les filtres',
-                style: TextStyle(color: AppTheme.goldAccent),
+                style: TextStyle(color: colors.goldAccent),
               ),
             ),
           ],
@@ -303,82 +311,17 @@ class _RecitersScreenState extends State<RecitersScreen> {
     final total =
         reciter.moshaf.isNotEmpty ? reciter.moshaf.first.surahTotal : 114;
 
-    return GlassBox(
-      borderRadius: 22,
-      padding: const EdgeInsets.all(14),
-      color: isSelected
-          ? AppTheme.cardColorLight.withValues(alpha: 0.85)
-          : AppTheme.cardColor.withValues(alpha: 0.65),
-      borderColor: isSelected ? AppTheme.goldBorder : AppTheme.borderSubtle,
+    return ReciterGridCard(
+      name: reciter.name,
+      surahTotal: total,
+      isSelected: isSelected,
       onTap: () => provider.setReciter(reciter),
-      child: Row(
-        children: [
-          Container(
-            width: 50,
-            height: 50,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              gradient: isSelected ? AppTheme.goldGradient : null,
-              color: isSelected ? null : AppTheme.surfaceElevated,
-              borderRadius: BorderRadius.circular(16),
-              border: isSelected
-                  ? null
-                  : Border.all(color: AppTheme.goldAccent.withValues(alpha: 0.25)),
-            ),
-            child: Text(
-              reciter.name.isNotEmpty ? reciter.name[0].toUpperCase() : 'R',
-              style: GoogleFonts.cormorantGaramond(
-                color: isSelected ? AppTheme.background : AppTheme.goldAccent,
-                fontWeight: FontWeight.w700,
-                fontSize: 24,
-              ),
-            ),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  reciter.name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color:
-                        isSelected ? AppTheme.goldBright : AppTheme.textPrimary,
-                    fontWeight: FontWeight.w700,
-                    fontSize: 16,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  '$total sourates disponibles',
-                  style: const TextStyle(
-                    color: AppTheme.textSecondary,
-                    fontSize: 12,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          if (isSelected)
-            Container(
-              width: 32,
-              height: 32,
-              decoration: const BoxDecoration(
-                gradient: AppTheme.goldGradient,
-                shape: BoxShape.circle,
-              ),
-              child: const Icon(LucideIcons.check,
-                  color: AppTheme.background, size: 17),
-            ),
-        ],
-      ),
     );
   }
 
   void _showFilterSheet(
       BuildContext context, FilterType type, AppProvider provider) {
+    final colors = context.appColors;
     List items = [];
     String title = '';
 
@@ -404,10 +347,10 @@ class _RecitersScreenState extends State<RecitersScreen> {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: AppTheme.surfaceElevated,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-        side: BorderSide(color: AppTheme.borderSubtle),
+      backgroundColor: colors.surfaceElevated,
+      shape: RoundedRectangleBorder(
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+        side: BorderSide(color: colors.borderSubtle),
       ),
       builder: (context) {
         return SizedBox(
@@ -419,7 +362,7 @@ class _RecitersScreenState extends State<RecitersScreen> {
                 width: 40,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: AppTheme.textSecondary.withValues(alpha: 0.4),
+                  color: colors.textSecondary.withValues(alpha: 0.4),
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -430,7 +373,7 @@ class _RecitersScreenState extends State<RecitersScreen> {
                   child: Text(
                     title,
                     style: GoogleFonts.cormorantGaramond(
-                      color: AppTheme.goldAccent,
+                      color: colors.goldAccent,
                       fontSize: 26,
                       fontWeight: FontWeight.w700,
                     ),
@@ -466,15 +409,14 @@ class _RecitersScreenState extends State<RecitersScreen> {
                         name,
                         style: TextStyle(
                           color: isSelected
-                              ? AppTheme.goldAccent
-                              : AppTheme.textPrimary,
+                              ? colors.goldAccent
+                              : colors.textPrimary,
                           fontWeight:
                               isSelected ? FontWeight.bold : FontWeight.normal,
                         ),
                       ),
                       trailing: isSelected
-                          ? const Icon(LucideIcons.check,
-                              color: AppTheme.goldAccent)
+                          ? Icon(LucideIcons.check, color: colors.goldAccent)
                           : null,
                       onTap: () {
                         Navigator.pop(context);

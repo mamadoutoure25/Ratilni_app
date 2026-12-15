@@ -7,6 +7,7 @@ import '../../core/theme.dart';
 import '../../core/cover_helper.dart';
 import '../../services/download_service.dart';
 import '../widgets/glass_box.dart';
+import '../widgets/modern_cards.dart';
 import 'player_screen.dart';
 
 class DownloadsScreen extends StatefulWidget {
@@ -38,6 +39,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
   }
 
   Future<void> _confirmDelete(DownloadItem item) async {
+    final colors = context.appColors;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -46,18 +48,18 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
           style: GoogleFonts.cormorantGaramond(
             fontSize: 24,
             fontWeight: FontWeight.w700,
-            color: AppTheme.textPrimary,
+            color: colors.textPrimary,
           ),
         ),
         content: Text(
           '${item.surahName} (${item.reciterName}) ne sera plus disponible hors ligne.',
-          style: const TextStyle(color: AppTheme.textSecondary, height: 1.4),
+          style: TextStyle(color: colors.textSecondary, height: 1.4),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Annuler',
-                style: TextStyle(color: AppTheme.textSecondary)),
+            child: Text('Annuler',
+                style: TextStyle(color: colors.textSecondary)),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
@@ -106,8 +108,9 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
     return Scaffold(
-      backgroundColor: AppTheme.background,
+      backgroundColor: colors.background,
       body: AmbientBackground(
         child: SafeArea(
           child: Column(
@@ -118,8 +121,8 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
                 child: Row(
                   children: [
                     IconButton(
-                      icon: const Icon(LucideIcons.chevronLeft,
-                          color: AppTheme.textPrimary),
+                      icon: Icon(LucideIcons.chevronLeft,
+                          color: colors.textPrimary),
                       onPressed: () => Navigator.pop(context),
                     ),
                     Expanded(
@@ -128,7 +131,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
                         style: GoogleFonts.cormorantGaramond(
                           fontSize: 32,
                           fontWeight: FontWeight.w700,
-                          color: AppTheme.goldAccent,
+                          color: colors.goldAccent,
                         ),
                       ),
                     ),
@@ -137,14 +140,14 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 10, vertical: 5),
                         decoration: BoxDecoration(
-                          color: AppTheme.cardColor,
+                          color: colors.cardColor,
                           borderRadius: BorderRadius.circular(14),
-                          border: Border.all(color: AppTheme.borderSubtle),
+                          border: Border.all(color: colors.borderSubtle),
                         ),
                         child: Text(
                           '${_downloads.length}',
-                          style: const TextStyle(
-                            color: AppTheme.goldAccent,
+                          style: TextStyle(
+                            color: colors.goldAccent,
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
                           ),
@@ -155,9 +158,9 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
               ),
               Expanded(
                 child: _isLoading
-                    ? const Center(
+                    ? Center(
                         child: CircularProgressIndicator(
-                            color: AppTheme.goldAccent),
+                            color: colors.goldAccent),
                       )
                     : _downloads.isEmpty
                         ? _buildEmptyState()
@@ -171,6 +174,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
   }
 
   Widget _buildEmptyState() {
+    final colors = context.appColors;
     return Center(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 40),
@@ -182,17 +186,17 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
               height: 92,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: AppTheme.cardColor,
-                border: Border.all(color: AppTheme.goldBorder),
+                color: colors.cardColor,
+                border: Border.all(color: colors.goldBorder),
                 boxShadow: [
                   BoxShadow(
-                    color: AppTheme.goldAccent.withValues(alpha: 0.12),
+                    color: colors.goldAccent.withValues(alpha: 0.12),
                     blurRadius: 28,
                   ),
                 ],
               ),
-              child: const Icon(LucideIcons.downloadCloud,
-                  size: 36, color: AppTheme.goldAccent),
+              child: Icon(LucideIcons.downloadCloud,
+                  size: 36, color: colors.goldAccent),
             ),
             const SizedBox(height: 24),
             Text(
@@ -201,15 +205,15 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
               style: GoogleFonts.cormorantGaramond(
                 fontSize: 26,
                 fontWeight: FontWeight.w700,
-                color: AppTheme.textPrimary,
+                color: colors.textPrimary,
               ),
             ),
             const SizedBox(height: 8),
-            const Text(
+            Text(
               'Téléchargez des sourates depuis le lecteur pour les écouter sans connexion.',
               textAlign: TextAlign.center,
               style: TextStyle(
-                color: AppTheme.textSecondary,
+                color: colors.textSecondary,
                 fontSize: 14,
                 height: 1.5,
               ),
@@ -221,92 +225,39 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
   }
 
   Widget _buildList() {
-    return ListView.separated(
+    return GridView.builder(
       physics: const BouncingScrollPhysics(),
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        crossAxisSpacing: 14,
+        mainAxisSpacing: 14,
+        childAspectRatio: 0.78,
+      ),
       itemCount: _downloads.length,
-      separatorBuilder: (_, _) => const SizedBox(height: 10),
-      itemBuilder: (context, index) => _buildRow(_downloads[index]),
+      itemBuilder: (context, index) => _buildCard(_downloads[index]),
     );
   }
 
-  Widget _buildRow(DownloadItem item) {
+  Widget _buildCard(DownloadItem item) {
+    final colors = context.appColors;
     final cover =
         CoverHelper.getCoverForSurah(item.surahId) ?? 'assets/images/fond.png';
+    final isCurrent =
+        context.watch<AppProvider>().currentSurah?.id == item.surahId;
 
-    return GlassBox(
-      borderRadius: 22,
-      padding: const EdgeInsets.all(12),
+    return SurahGridCard(
+      surahId: item.surahId,
+      title: item.surahName,
+      subtitle: item.reciterName,
+      badgeText: 'Hors-ligne',
+      badgeColor: colors.emeraldAccent,
+      coverAsset: cover,
+      isPlaying: isCurrent,
+      actionIcon: LucideIcons.trash2,
+      actionColor: Colors.white,
+      onActionTap: () => _confirmDelete(item),
       onTap: () => _play(item),
-      child: Row(
-        children: [
-          Container(
-            width: 58,
-            height: 58,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: AppTheme.borderSubtle),
-              image: DecorationImage(
-                image: AssetImage(cover),
-                fit: BoxFit.cover,
-              ),
-            ),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  item.surahName,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: AppTheme.textPrimary,
-                    fontWeight: FontWeight.w700,
-                    fontSize: 16,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Row(
-                  children: [
-                    const Icon(LucideIcons.checkCircle,
-                        size: 13, color: AppTheme.goldAccent),
-                    const SizedBox(width: 6),
-                    Expanded(
-                      child: Text(
-                        item.reciterName,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          color: AppTheme.textSecondary,
-                          fontSize: 12,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-          IconButton(
-            tooltip: 'Supprimer',
-            icon: const Icon(LucideIcons.trash2,
-                color: AppTheme.textSecondary, size: 19),
-            onPressed: () => _confirmDelete(item),
-          ),
-          Container(
-            width: 38,
-            height: 38,
-            decoration: const BoxDecoration(
-              gradient: AppTheme.goldGradient,
-              shape: BoxShape.circle,
-            ),
-            child: const Icon(LucideIcons.play,
-                color: AppTheme.background, size: 17),
-          ),
-        ],
-      ),
     );
   }
 }

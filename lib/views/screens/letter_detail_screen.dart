@@ -43,9 +43,10 @@ class _LetterDetailScreenState extends State<LetterDetailScreen> {
   @override
   Widget build(BuildContext context) {
     final letter = _letter;
+    final colors = context.appColors;
 
     return Scaffold(
-      backgroundColor: AppTheme.background,
+      backgroundColor: colors.background,
       body: AmbientBackground(
         child: SafeArea(
           child: Column(
@@ -158,6 +159,7 @@ class _LetterDetailScreenState extends State<LetterDetailScreen> {
   }
 
   Widget _buildTopBar(ArabicLetter letter) {
+    final colors = context.appColors;
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 10, 16, 6),
       child: Row(
@@ -166,9 +168,9 @@ class _LetterDetailScreenState extends State<LetterDetailScreen> {
             borderRadius: 16,
             padding: const EdgeInsets.all(10),
             onTap: () => Navigator.pop(context),
-            child: const Icon(
+            child: Icon(
               LucideIcons.arrowLeft,
-              color: AppTheme.textPrimary,
+              color: colors.textPrimary,
               size: 20,
             ),
           ),
@@ -179,8 +181,8 @@ class _LetterDetailScreenState extends State<LetterDetailScreen> {
               children: [
                 Text(
                   'Lettre ${letter.id} / ${widget.letters.length}',
-                  style: const TextStyle(
-                    color: AppTheme.textSecondary,
+                  style: TextStyle(
+                    color: colors.textSecondary,
                     fontSize: 12,
                   ),
                 ),
@@ -189,7 +191,7 @@ class _LetterDetailScreenState extends State<LetterDetailScreen> {
                   style: GoogleFonts.cormorantGaramond(
                     fontSize: 24,
                     fontWeight: FontWeight.w700,
-                    color: AppTheme.goldAccent,
+                    color: colors.goldAccent,
                   ),
                 ),
               ],
@@ -201,11 +203,12 @@ class _LetterDetailScreenState extends State<LetterDetailScreen> {
   }
 
   Widget _buildHeroCard(ArabicLetter letter) {
+    final colors = context.appColors;
     final isSpeaking = _activeSpeech == letter.forms.isolated;
     return GlassBox(
       borderRadius: 28,
       padding: const EdgeInsets.all(22),
-      borderColor: AppTheme.goldBorder,
+      borderColor: colors.goldBorder,
       child: Column(
         children: [
           Row(
@@ -216,12 +219,12 @@ class _LetterDetailScreenState extends State<LetterDetailScreen> {
                   width: 96,
                   height: 96,
                   decoration: BoxDecoration(
-                    gradient: AppTheme.surfaceGradient,
+                    gradient: colors.surfaceGradient,
                     borderRadius: BorderRadius.circular(24),
                     border: Border.all(
                       color: isSpeaking
-                          ? AppTheme.goldBright
-                          : AppTheme.goldBorder,
+                          ? colors.goldBright
+                          : colors.goldBorder,
                       width: isSpeaking ? 2 : 1,
                     ),
                   ),
@@ -231,7 +234,7 @@ class _LetterDetailScreenState extends State<LetterDetailScreen> {
                     style: GoogleFonts.amiri(
                       fontSize: 54,
                       height: 1.2,
-                      color: AppTheme.goldBright,
+                      color: colors.goldBright,
                     ),
                   ),
                 ),
@@ -246,13 +249,13 @@ class _LetterDetailScreenState extends State<LetterDetailScreen> {
                       style: GoogleFonts.cormorantGaramond(
                         fontSize: 30,
                         fontWeight: FontWeight.w700,
-                        color: AppTheme.textPrimary,
+                        color: colors.textPrimary,
                       ),
                     ),
                     Text(
                       'Son : [${letter.phonetic}]',
-                      style: const TextStyle(
-                        color: AppTheme.goldAccent,
+                      style: TextStyle(
+                        color: colors.goldAccent,
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
                       ),
@@ -266,22 +269,22 @@ class _LetterDetailScreenState extends State<LetterDetailScreen> {
                           vertical: 8,
                         ),
                         decoration: BoxDecoration(
-                          gradient: AppTheme.goldGradient,
+                          gradient: colors.goldGradient,
                           borderRadius: BorderRadius.circular(20),
                         ),
-                        child: const Row(
+                        child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Icon(
                               LucideIcons.volume2,
-                              color: AppTheme.background,
+                              color: colors.background,
                               size: 16,
                             ),
-                            SizedBox(width: 6),
+                            const SizedBox(width: 6),
                             Text(
                               'Écouter',
                               style: TextStyle(
-                                color: AppTheme.background,
+                                color: colors.background,
                                 fontWeight: FontWeight.w700,
                                 fontSize: 13,
                               ),
@@ -301,23 +304,23 @@ class _LetterDetailScreenState extends State<LetterDetailScreen> {
               width: double.infinity,
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
               decoration: BoxDecoration(
-                color: AppTheme.goldAccent.withValues(alpha: 0.12),
+                color: colors.goldAccent.withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: AppTheme.goldBorder),
+                border: Border.all(color: colors.goldBorder),
               ),
-              child: const Row(
+              child: Row(
                 children: [
                   Icon(
                     LucideIcons.unlink,
-                    color: AppTheme.goldAccent,
+                    color: colors.goldAccent,
                     size: 16,
                   ),
-                  SizedBox(width: 10),
+                  const SizedBox(width: 10),
                   Expanded(
                     child: Text(
                       'Lettre non-liante : ne s\'attache jamais à la lettre suivante.',
                       style: TextStyle(
-                        color: AppTheme.goldBright,
+                        color: colors.goldBright,
                         fontSize: 12.5,
                       ),
                     ),
@@ -332,10 +335,11 @@ class _LetterDetailScreenState extends State<LetterDetailScreen> {
   }
 
   Widget _buildSectionTitle(String title) {
+    final colors = context.appColors;
     return Text(
       title,
-      style: const TextStyle(
-        color: AppTheme.textSecondary,
+      style: TextStyle(
+        color: colors.textSecondary,
         fontSize: 13,
         fontWeight: FontWeight.w600,
         letterSpacing: 0.4,
@@ -344,6 +348,7 @@ class _LetterDetailScreenState extends State<LetterDetailScreen> {
   }
 
   Widget _buildPositionsGrid(ArabicLetter letter) {
+    final colors = context.appColors;
     final positions = [
       ('Isolée', letter.forms.isolated, 'Seule'),
       ('Initiale', letter.forms.initial, 'Début'),
@@ -376,22 +381,22 @@ class _LetterDetailScreenState extends State<LetterDetailScreen> {
                 style: GoogleFonts.amiri(
                   fontSize: 30,
                   height: 1.2,
-                  color: AppTheme.textPrimary,
+                  color: colors.textPrimary,
                 ),
               ),
               const SizedBox(height: 6),
               Text(
                 item.$1,
-                style: const TextStyle(
-                  color: AppTheme.goldAccent,
+                style: TextStyle(
+                  color: colors.goldAccent,
                   fontSize: 11.5,
                   fontWeight: FontWeight.w600,
                 ),
               ),
               Text(
                 item.$3,
-                style: const TextStyle(
-                  color: AppTheme.textSecondary,
+                style: TextStyle(
+                  color: colors.textSecondary,
                   fontSize: 10,
                 ),
               ),
@@ -406,6 +411,7 @@ class _LetterDetailScreenState extends State<LetterDetailScreen> {
     List<_SyllableItem> items, {
     int crossAxisCount = 2,
   }) {
+    final colors = context.appColors;
     return GridView.builder(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
@@ -422,7 +428,7 @@ class _LetterDetailScreenState extends State<LetterDetailScreen> {
         return GlassBox(
           borderRadius: 20,
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-          borderColor: isSpeaking ? AppTheme.goldBright : AppTheme.borderSubtle,
+          borderColor: isSpeaking ? colors.goldBright : colors.borderSubtle,
           onTap: () => _speak(item.arabic),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -437,8 +443,8 @@ class _LetterDetailScreenState extends State<LetterDetailScreen> {
                       fontSize: 32,
                       height: 1.25,
                       color: isSpeaking
-                          ? AppTheme.goldBright
-                          : AppTheme.textPrimary,
+                          ? colors.goldBright
+                          : colors.textPrimary,
                     ),
                   ),
                 ],
@@ -448,8 +454,8 @@ class _LetterDetailScreenState extends State<LetterDetailScreen> {
                 item.label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  color: AppTheme.goldAccent,
+                style: TextStyle(
+                  color: colors.goldAccent,
                   fontSize: 11.5,
                   fontWeight: FontWeight.w600,
                 ),
@@ -458,8 +464,8 @@ class _LetterDetailScreenState extends State<LetterDetailScreen> {
                 item.hint,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  color: AppTheme.textSecondary,
+                style: TextStyle(
+                  color: colors.textSecondary,
                   fontSize: 10.5,
                 ),
               ),
@@ -471,6 +477,7 @@ class _LetterDetailScreenState extends State<LetterDetailScreen> {
   }
 
   Widget _buildBottomNav() {
+    final colors = context.appColors;
     final hasPrev = _currentIndex > 0;
     final hasNext = _currentIndex < widget.letters.length - 1;
 
@@ -492,16 +499,16 @@ class _LetterDetailScreenState extends State<LetterDetailScreen> {
                     LucideIcons.chevronLeft,
                     size: 18,
                     color: hasPrev
-                        ? AppTheme.textPrimary
-                        : AppTheme.textSecondary.withValues(alpha: 0.35),
+                        ? colors.textPrimary
+                        : colors.textSecondary.withValues(alpha: 0.35),
                   ),
                   const SizedBox(width: 6),
                   Text(
                     'Précédente',
                     style: TextStyle(
                       color: hasPrev
-                          ? AppTheme.textPrimary
-                          : AppTheme.textSecondary.withValues(alpha: 0.35),
+                          ? colors.textPrimary
+                          : colors.textSecondary.withValues(alpha: 0.35),
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -514,7 +521,7 @@ class _LetterDetailScreenState extends State<LetterDetailScreen> {
             child: GlassBox(
               borderRadius: 18,
               padding: const EdgeInsets.symmetric(vertical: 12),
-              borderColor: hasNext ? AppTheme.goldBorder : AppTheme.borderSubtle,
+              borderColor: hasNext ? colors.goldBorder : colors.borderSubtle,
               onTap: hasNext
                   ? () => setState(() => _currentIndex++)
                   : null,
@@ -525,8 +532,8 @@ class _LetterDetailScreenState extends State<LetterDetailScreen> {
                     'Suivante',
                     style: TextStyle(
                       color: hasNext
-                          ? AppTheme.goldAccent
-                          : AppTheme.textSecondary.withValues(alpha: 0.35),
+                          ? colors.goldAccent
+                          : colors.textSecondary.withValues(alpha: 0.35),
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -535,8 +542,8 @@ class _LetterDetailScreenState extends State<LetterDetailScreen> {
                     LucideIcons.chevronRight,
                     size: 18,
                     color: hasNext
-                        ? AppTheme.goldAccent
-                        : AppTheme.textSecondary.withValues(alpha: 0.35),
+                        ? colors.goldAccent
+                        : colors.textSecondary.withValues(alpha: 0.35),
                   ),
                 ],
               ),

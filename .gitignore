@@ -43,3 +43,25 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Local configuration, environment variables & secrets
+.env
+.env.*
+!.env.example
+local.properties
+**/local.properties
+key.properties
+**/key.properties
+*.jks
+*.keystore
+*.pem
+*.p12
+*.p8
+*.key
+*.mobileprovision
+google-services.json
+**/google-services.json
+GoogleService-Info.plist
+**/GoogleService-Info.plist
+**/ephemeral/
+.vscode/

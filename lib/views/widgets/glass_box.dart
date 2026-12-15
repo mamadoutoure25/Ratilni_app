@@ -26,6 +26,7 @@ class GlassBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
     final content = ClipRRect(
       borderRadius: BorderRadius.circular(borderRadius),
       child: BackdropFilter(
@@ -33,10 +34,10 @@ class GlassBox extends StatelessWidget {
         child: Container(
           padding: padding,
           decoration: BoxDecoration(
-            color: color ?? AppTheme.cardColor.withValues(alpha: 0.72),
+            color: color ?? colors.cardColor.withValues(alpha: 0.72),
             borderRadius: BorderRadius.circular(borderRadius),
             border: Border.all(
-              color: borderColor ?? AppTheme.borderSubtle,
+              color: borderColor ?? colors.borderSubtle,
               width: 1,
             ),
           ),
@@ -71,6 +72,8 @@ class AmbientBackground extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Stack(
       children: [
         Positioned(
@@ -83,7 +86,7 @@ class AmbientBackground extends StatelessWidget {
               shape: BoxShape.circle,
               gradient: RadialGradient(
                 colors: [
-                  AppTheme.emeraldGlow.withValues(alpha: 0.45),
+                  colors.emeraldGlow.withValues(alpha: isDark ? 0.45 : 0.14),
                   Colors.transparent,
                 ],
               ),
@@ -100,7 +103,7 @@ class AmbientBackground extends StatelessWidget {
               shape: BoxShape.circle,
               gradient: RadialGradient(
                 colors: [
-                  AppTheme.goldAccent.withValues(alpha: 0.08),
+                  colors.goldAccent.withValues(alpha: isDark ? 0.08 : 0.12),
                   Colors.transparent,
                 ],
               ),

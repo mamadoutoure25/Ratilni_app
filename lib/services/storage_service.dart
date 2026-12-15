@@ -35,6 +35,7 @@ class StorageService {
   }
 
   static const String _keyLanguage = 'language';
+  static const String _keyThemeMode = 'theme_mode';
 
   Future<String?> getLanguage() async {
     final prefs = await SharedPreferences.getInstance();
@@ -44,5 +45,15 @@ class StorageService {
   Future<void> saveLanguage(String languageCode) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_keyLanguage, languageCode);
+  }
+
+  Future<String?> getThemeMode() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString(_keyThemeMode);
+  }
+
+  Future<void> saveThemeMode(String mode) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_keyThemeMode, mode);
   }
 }

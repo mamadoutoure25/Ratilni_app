@@ -30,6 +30,7 @@ class AppProvider with ChangeNotifier {
   Surah? _selectedSurahFilter;
 
   bool _isShuffleMode = false;
+  ThemeMode _themeMode = ThemeMode.dark;
 
   List<Surah> get surahs => _surahs;
   List<Reciter> get reciters => _reciters;
@@ -44,6 +45,7 @@ class AppProvider with ChangeNotifier {
   AudioService get audioService => _audioService;
   bool get isShuffleMode => _isShuffleMode;
   String get currentLocale => _currentLocale;
+  ThemeMode get themeMode => _themeMode;
 
   Language? get selectedLanguageFilter => _selectedLanguageFilter;
   Rewaya? get selectedRewayaFilter => _selectedRewayaFilter;
@@ -60,6 +62,11 @@ class AppProvider with ChangeNotifier {
 
   Future<void> init() async {
     try {
+      final savedTheme = await _storageService.getThemeMode();
+      if (savedTheme != null) {
+        _themeMode = _parseThemeMode(savedTheme);
+      }
+
       _isLoading = true;
       notifyListeners();
 
@@ -209,5 +216,35 @@ class AppProvider with ChangeNotifier {
   
   bool isFavorite(int surahId) {
     return _favoriteSurahIds.contains(surahId);
+  }
+
+  Future<void> setThemeMode(ThemeMode mode) async {
+    if (_themeMode == mode) return;
+    _themeMode = mode;
+    notifyListeners();
+    await _storageService.saveThemeMode(_themeModeToString(mode));
+  }
+
+  ThemeMode _parseThemeMode(String value) {
+    switch (value) {
+      case 'light':
+        return ThemeMode.light;
+      case 'system':
+        return ThemeMode.system;
+      case 'dark':
+      default:
+        return ThemeMode.dark;
+    }
+  }
+
+  String _themeModeToString(ThemeMode mode) {
+    switch (mode) {
+      case ThemeMode.light:
+        return 'light';
+      case ThemeMode.system:
+        return 'system';
+      case ThemeMode.dark:
+        return 'dark';
+    }
   }
 }

@@ -64,8 +64,9 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
     return Scaffold(
-      backgroundColor: AppTheme.background,
+      backgroundColor: colors.background,
       body: AmbientBackground(
         child: SafeArea(
           bottom: false,
@@ -75,9 +76,9 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
               _buildTabBar(),
               Expanded(
                 child: _isLoading
-                    ? const Center(
+                    ? Center(
                         child: CircularProgressIndicator(
-                          color: AppTheme.goldAccent,
+                          color: colors.goldAccent,
                         ),
                       )
                     : IndexedStack(
@@ -97,6 +98,7 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
   }
 
   Widget _buildHeader() {
+    final colors = context.appColors;
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 10),
       child: Row(
@@ -105,9 +107,9 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
             borderRadius: 16,
             padding: const EdgeInsets.all(10),
             onTap: () => Navigator.pop(context),
-            child: const Icon(
+            child: Icon(
               LucideIcons.arrowLeft,
-              color: AppTheme.textPrimary,
+              color: colors.textPrimary,
               size: 20,
             ),
           ),
@@ -122,13 +124,13 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
                     fontSize: 30,
                     height: 1.05,
                     fontWeight: FontWeight.w700,
-                    color: AppTheme.goldAccent,
+                    color: colors.goldAccent,
                   ),
                 ),
-                const Text(
+                Text(
                   '28 lettres, voyelles et assemblage',
                   style: TextStyle(
-                    color: AppTheme.textSecondary,
+                    color: colors.textSecondary,
                     fontSize: 12.5,
                   ),
                 ),
@@ -138,21 +140,21 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
           GlassBox(
             borderRadius: 16,
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            borderColor: AppTheme.goldBorder,
+            borderColor: colors.goldBorder,
             onTap: _toggleSpeed,
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(
+                Icon(
                   LucideIcons.gauge,
-                  color: AppTheme.goldAccent,
+                  color: colors.goldAccent,
                   size: 16,
                 ),
                 const SizedBox(width: 6),
                 Text(
                   _slowSpeech ? 'Lent' : 'Normal',
-                  style: const TextStyle(
-                    color: AppTheme.goldBright,
+                  style: TextStyle(
+                    color: colors.goldBright,
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
                   ),
@@ -166,6 +168,7 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
   }
 
   Widget _buildTabBar() {
+    final colors = context.appColors;
     final tabs = [
       (LucideIcons.grid2x2, 'Alphabet'),
       (LucideIcons.sparkles, 'Voyelles'),
@@ -187,7 +190,7 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
                   duration: const Duration(milliseconds: 200),
                   padding: const EdgeInsets.symmetric(vertical: 10),
                   decoration: BoxDecoration(
-                    gradient: selected ? AppTheme.goldGradient : null,
+                    gradient: selected ? colors.goldGradient : null,
                     borderRadius: BorderRadius.circular(16),
                   ),
                   child: Row(
@@ -197,8 +200,8 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
                         tabs[i].$1,
                         size: 15,
                         color: selected
-                            ? AppTheme.background
-                            : AppTheme.textSecondary,
+                            ? colors.background
+                            : colors.textSecondary,
                       ),
                       const SizedBox(width: 6),
                       Text(
@@ -207,8 +210,8 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
                           fontSize: 13,
                           fontWeight: FontWeight.w700,
                           color: selected
-                              ? AppTheme.background
-                              : AppTheme.textSecondary,
+                              ? colors.background
+                              : colors.textSecondary,
                         ),
                       ),
                     ],
@@ -225,6 +228,7 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
   // ───────────────────────── ONGLET 1 : ALPHABET ─────────────────────────
 
   Widget _buildAlphabetTab() {
+    final colors = context.appColors;
     final filtered = _onlyNonConnectors
         ? _letters.where((l) => l.nonConnector).toList()
         : _letters;
@@ -258,8 +262,8 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
                   _onlyNonConnectors
                       ? 'Ces 6 lettres (ا, د, ذ, ر, ز, و) ne s\'attachent jamais à la lettre suivante.'
                       : 'Touchez une lettre pour voir ses 4 positions, ses voyelles et l\'écouter.',
-                  style: const TextStyle(
-                    color: AppTheme.textSecondary,
+                  style: TextStyle(
+                    color: colors.textSecondary,
                     fontSize: 12.5,
                   ),
                 ),
@@ -285,8 +289,8 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
                   borderRadius: 22,
                   padding: const EdgeInsets.all(10),
                   borderColor: letter.nonConnector
-                      ? AppTheme.goldBorder
-                      : AppTheme.borderSubtle,
+                      ? colors.goldBorder
+                      : colors.borderSubtle,
                   onTap: () {
                     _speak(letter.forms.isolated);
                     Navigator.push(
@@ -308,8 +312,8 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
                           child: Container(
                             width: 8,
                             height: 8,
-                            decoration: const BoxDecoration(
-                              color: AppTheme.goldAccent,
+                            decoration: BoxDecoration(
+                              color: colors.goldAccent,
                               shape: BoxShape.circle,
                             ),
                           ),
@@ -319,8 +323,8 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
                         left: 0,
                         child: Text(
                           '${letter.id}',
-                          style: const TextStyle(
-                            color: AppTheme.textSecondary,
+                          style: TextStyle(
+                            color: colors.textSecondary,
                             fontSize: 10.5,
                           ),
                         ),
@@ -334,7 +338,7 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
                               style: GoogleFonts.amiri(
                                 fontSize: 38,
                                 height: 1.15,
-                                color: AppTheme.goldBright,
+                                color: colors.goldBright,
                               ),
                             ),
                             const SizedBox(height: 4),
@@ -342,8 +346,8 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
                               letter.name,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                color: AppTheme.textPrimary,
+                              style: TextStyle(
+                                color: colors.textPrimary,
                                 fontSize: 12.5,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -352,8 +356,8 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
                               '[${letter.phonetic}]',
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                color: AppTheme.textSecondary,
+                              style: TextStyle(
+                                color: colors.textSecondary,
                                 fontSize: 10,
                               ),
                             ),
@@ -375,6 +379,7 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
   // ───────────────────────── ONGLET 2 : VOYELLES ─────────────────────────
 
   Widget _buildVowelsTab() {
+    final colors = context.appColors;
     if (_letters.isEmpty) return const SizedBox.shrink();
     final letter = _letters[_selectedLetterIndex];
 
@@ -382,9 +387,9 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
       physics: const BouncingScrollPhysics(),
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 36),
       children: [
-        const Text(
+        Text(
           'Choisissez une lettre pour tester toutes ses voyelles :',
-          style: TextStyle(color: AppTheme.textSecondary, fontSize: 12.5),
+          style: TextStyle(color: colors.textSecondary, fontSize: 12.5),
         ),
         const SizedBox(height: 10),
         SizedBox(
@@ -405,15 +410,15 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
                 child: Container(
                   width: 50,
                   decoration: BoxDecoration(
-                    gradient: selected ? AppTheme.goldGradient : null,
+                    gradient: selected ? colors.goldGradient : null,
                     color: selected
                         ? null
-                        : AppTheme.cardColor.withValues(alpha: 0.72),
+                        : colors.cardColor.withValues(alpha: 0.72),
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(
                       color: selected
-                          ? AppTheme.goldBright
-                          : AppTheme.borderSubtle,
+                          ? colors.goldBright
+                          : colors.borderSubtle,
                     ),
                   ),
                   alignment: Alignment.center,
@@ -422,8 +427,8 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
                     style: GoogleFonts.amiri(
                       fontSize: 26,
                       color: selected
-                          ? AppTheme.background
-                          : AppTheme.textPrimary,
+                          ? colors.background
+                          : colors.textPrimary,
                     ),
                   ),
                 ),
@@ -481,6 +486,7 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
     required String subtitle,
     required List<(String, String, String)> items,
   }) {
+    final colors = context.appColors;
     return GlassBox(
       borderRadius: 24,
       padding: const EdgeInsets.all(16),
@@ -489,8 +495,8 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
         children: [
           Text(
             title,
-            style: const TextStyle(
-              color: AppTheme.goldAccent,
+            style: TextStyle(
+              color: colors.goldAccent,
               fontSize: 15,
               fontWeight: FontWeight.w700,
             ),
@@ -498,8 +504,8 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
           const SizedBox(height: 2),
           Text(
             subtitle,
-            style: const TextStyle(
-              color: AppTheme.textSecondary,
+            style: TextStyle(
+              color: colors.textSecondary,
               fontSize: 12,
             ),
           ),
@@ -518,12 +524,12 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
                     vertical: 12,
                   ),
                   decoration: BoxDecoration(
-                    color: AppTheme.surfaceElevated.withValues(alpha: 0.75),
+                    color: colors.surfaceElevated.withValues(alpha: 0.75),
                     borderRadius: BorderRadius.circular(18),
                     border: Border.all(
                       color: isSpeaking
-                          ? AppTheme.goldBright
-                          : AppTheme.borderSubtle,
+                          ? colors.goldBright
+                          : colors.borderSubtle,
                     ),
                   ),
                   child: Row(
@@ -532,7 +538,7 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
                         width: 46,
                         height: 46,
                         decoration: BoxDecoration(
-                          color: AppTheme.goldAccent.withValues(alpha: 0.12),
+                          color: colors.goldAccent.withValues(alpha: 0.12),
                           borderRadius: BorderRadius.circular(14),
                         ),
                         alignment: Alignment.center,
@@ -542,7 +548,7 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
                           style: GoogleFonts.amiri(
                             fontSize: 28,
                             height: 1.2,
-                            color: AppTheme.goldBright,
+                            color: colors.goldBright,
                           ),
                         ),
                       ),
@@ -555,8 +561,8 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
                               item.$2,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                color: AppTheme.textPrimary,
+                              style: TextStyle(
+                                color: colors.textPrimary,
                                 fontSize: 12.5,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -565,8 +571,8 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
                               item.$3,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                color: AppTheme.textSecondary,
+                              style: TextStyle(
+                                color: colors.textSecondary,
                                 fontSize: 11,
                               ),
                             ),
@@ -587,6 +593,7 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
   // ───────────────────────── ONGLET 3 : ASSEMBLAGE ─────────────────────────
 
   Widget _buildAssemblyTab() {
+    final colors = context.appColors;
     final words = _wordLevelFilter == 0
         ? kReadingWords
         : kReadingWords.where((w) => w.level == _wordLevelFilter).toList();
@@ -597,10 +604,10 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
       children: [
         _buildCustomAssembler(),
         const SizedBox(height: 22),
-        const Text(
+        Text(
           'Mots progressifs (Syllabes → Mot attaché)',
           style: TextStyle(
-            color: AppTheme.goldAccent,
+            color: colors.goldAccent,
             fontSize: 15,
             fontWeight: FontWeight.w700,
           ),
@@ -639,7 +646,7 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
               borderRadius: 24,
               padding: const EdgeInsets.all(16),
               borderColor:
-                  isRevealed ? AppTheme.goldBorder : AppTheme.borderSubtle,
+                  isRevealed ? colors.goldBorder : colors.borderSubtle,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -652,13 +659,13 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
                           vertical: 4,
                         ),
                         decoration: BoxDecoration(
-                          color: AppTheme.goldAccent.withValues(alpha: 0.14),
+                          color: colors.goldAccent.withValues(alpha: 0.14),
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(
                           'Niveau ${word.level}',
-                          style: const TextStyle(
-                            color: AppTheme.goldAccent,
+                          style: TextStyle(
+                            color: colors.goldAccent,
                             fontSize: 11,
                             fontWeight: FontWeight.w600,
                           ),
@@ -672,22 +679,22 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
                             vertical: 6,
                           ),
                           decoration: BoxDecoration(
-                            gradient: AppTheme.goldGradient,
+                            gradient: colors.goldGradient,
                             borderRadius: BorderRadius.circular(16),
                           ),
-                          child: const Row(
+                          child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Icon(
                                 LucideIcons.volume2,
                                 size: 14,
-                                color: AppTheme.background,
+                                color: colors.background,
                               ),
-                              SizedBox(width: 6),
+                              const SizedBox(width: 6),
                               Text(
                                 'Écouter le mot',
                                 style: TextStyle(
-                                  color: AppTheme.background,
+                                  color: colors.background,
                                   fontSize: 12,
                                   fontWeight: FontWeight.w700,
                                 ),
@@ -699,10 +706,10 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
                     ],
                   ),
                   const SizedBox(height: 14),
-                  const Text(
+                  Text(
                     'Étape 1 — Touchez chaque syllabe :',
                     style: TextStyle(
-                      color: AppTheme.textSecondary,
+                      color: colors.textSecondary,
                       fontSize: 12,
                     ),
                   ),
@@ -723,12 +730,12 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
                                 vertical: 12,
                               ),
                               decoration: BoxDecoration(
-                                color: AppTheme.surfaceElevated,
+                                color: colors.surfaceElevated,
                                 borderRadius: BorderRadius.circular(14),
                                 border: Border.all(
                                   color: _activeSpeech == word.syllables[s]
-                                      ? AppTheme.goldBright
-                                      : AppTheme.borderSubtle,
+                                      ? colors.goldBright
+                                      : colors.borderSubtle,
                                 ),
                               ),
                               child: Text(
@@ -736,16 +743,16 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
                                 style: GoogleFonts.notoNaskhArabic(
                                   fontSize: 28,
                                   height: 1.6,
-                                  color: AppTheme.textPrimary,
+                                  color: colors.textPrimary,
                                 ),
                               ),
                             ),
                           ),
                           if (s < word.syllables.length - 1)
-                            const Text(
+                            Text(
                               '+',
                               style: TextStyle(
-                                color: AppTheme.goldAccent,
+                                color: colors.goldAccent,
                                 fontSize: 18,
                                 fontWeight: FontWeight.w700,
                               ),
@@ -778,9 +785,9 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
                         vertical: isRevealed ? 18 : 14,
                       ),
                       decoration: BoxDecoration(
-                        color: AppTheme.cardColorLight.withValues(alpha: 0.65),
+                        color: colors.cardColorLight.withValues(alpha: 0.65),
                         borderRadius: BorderRadius.circular(18),
-                        border: Border.all(color: AppTheme.goldBorder),
+                        border: Border.all(color: colors.goldBorder),
                       ),
                       child: isRevealed
                           ? (word.level >= 4 || word.word.length > 15)
@@ -795,14 +802,14 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
                                       style: GoogleFonts.notoNaskhArabic(
                                         fontSize: 30,
                                         height: 1.75,
-                                        color: AppTheme.goldBright,
+                                        color: colors.goldBright,
                                       ),
                                     ),
                                     const SizedBox(height: 8),
                                     Text(
                                       word.transliteration,
-                                      style: const TextStyle(
-                                        color: AppTheme.goldAccent,
+                                      style: TextStyle(
+                                        color: colors.goldAccent,
                                         fontSize: 14.5,
                                         fontWeight: FontWeight.w700,
                                       ),
@@ -810,8 +817,8 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
                                     const SizedBox(height: 2),
                                     Text(
                                       word.translation,
-                                      style: const TextStyle(
-                                        color: AppTheme.textSecondary,
+                                      style: TextStyle(
+                                        color: colors.textSecondary,
                                         fontSize: 13,
                                       ),
                                     ),
@@ -829,8 +836,8 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
                                         children: [
                                           Text(
                                             word.transliteration,
-                                            style: const TextStyle(
-                                              color: AppTheme.goldAccent,
+                                            style: TextStyle(
+                                              color: colors.goldAccent,
                                               fontSize: 15,
                                               fontWeight: FontWeight.w700,
                                             ),
@@ -838,8 +845,8 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
                                           const SizedBox(height: 2),
                                           Text(
                                             word.translation,
-                                            style: const TextStyle(
-                                              color: AppTheme.textSecondary,
+                                            style: TextStyle(
+                                              color: colors.textSecondary,
                                               fontSize: 13,
                                             ),
                                           ),
@@ -857,26 +864,26 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
                                           style: GoogleFonts.notoNaskhArabic(
                                             fontSize: 34,
                                             height: 1.7,
-                                            color: AppTheme.goldBright,
+                                            color: colors.goldBright,
                                           ),
                                         ),
                                       ),
                                     ),
                                   ],
                                 )
-                          : const Row(
+                          : Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Icon(
                                   LucideIcons.eye,
                                   size: 16,
-                                  color: AppTheme.goldAccent,
+                                  color: colors.goldAccent,
                                 ),
-                                SizedBox(width: 8),
+                                const SizedBox(width: 8),
                                 Text(
                                   'Étape 2 — Assembler le mot',
                                   style: TextStyle(
-                                    color: AppTheme.goldBright,
+                                    color: colors.goldBright,
                                     fontWeight: FontWeight.w600,
                                     fontSize: 13.5,
                                   ),
@@ -895,6 +902,7 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
   }
 
   Widget _buildCustomAssembler() {
+    final colors = context.appColors;
     final assembled = _customSyllables.join();
     final vowelOptions = [
       ('fatha', 'Fatha (ـَ)'),
@@ -906,19 +914,19 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
     return GlassBox(
       borderRadius: 24,
       padding: const EdgeInsets.all(16),
-      borderColor: AppTheme.goldBorder,
+      borderColor: colors.goldBorder,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Row(
+          Row(
             children: [
               Icon(LucideIcons.wandSparkles,
-                  color: AppTheme.goldAccent, size: 18),
-              SizedBox(width: 8),
+                  color: colors.goldAccent, size: 18),
+              const SizedBox(width: 8),
               Text(
                 'Atelier d\'assemblage libre',
                 style: TextStyle(
-                  color: AppTheme.goldAccent,
+                  color: colors.goldAccent,
                   fontSize: 15,
                   fontWeight: FontWeight.w700,
                 ),
@@ -926,9 +934,9 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
             ],
           ),
           const SizedBox(height: 6),
-          const Text(
+          Text(
             'Choisissez une voyelle puis ajoutez des lettres pour voir le mot se former.',
-            style: TextStyle(color: AppTheme.textSecondary, fontSize: 12),
+            style: TextStyle(color: colors.textSecondary, fontSize: 12),
           ),
           const SizedBox(height: 12),
           Container(
@@ -936,9 +944,9 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
             constraints: const BoxConstraints(minHeight: 82),
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
             decoration: BoxDecoration(
-              color: AppTheme.surfaceElevated,
+              color: colors.surfaceElevated,
               borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: AppTheme.borderSubtle),
+              border: Border.all(color: colors.borderSubtle),
             ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.center,
@@ -946,14 +954,14 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
                 if (_customSyllables.isNotEmpty) ...[
                   IconButton(
                     onPressed: () => _speak(assembled),
-                    icon: const Icon(LucideIcons.volume2,
-                        color: AppTheme.goldAccent),
+                    icon: Icon(LucideIcons.volume2,
+                        color: colors.goldAccent),
                     tooltip: 'Lire',
                   ),
                   IconButton(
                     onPressed: () => setState(() => _customSyllables.clear()),
-                    icon: const Icon(LucideIcons.trash2,
-                        color: AppTheme.textSecondary, size: 18),
+                    icon: Icon(LucideIcons.trash2,
+                        color: colors.textSecondary, size: 18),
                     tooltip: 'Effacer',
                   ),
                 ],
@@ -964,14 +972,14 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
                     textDirection:
                         assembled.isEmpty ? TextDirection.ltr : TextDirection.rtl,
                     style: assembled.isEmpty
-                        ? const TextStyle(
-                            color: AppTheme.textSecondary,
+                        ? TextStyle(
+                            color: colors.textSecondary,
                             fontSize: 13,
                           )
                         : GoogleFonts.notoNaskhArabic(
                             fontSize: 34,
                             height: 1.7,
-                            color: AppTheme.goldBright,
+                            color: colors.goldBright,
                           ),
                   ),
                 ),
@@ -1017,9 +1025,9 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
                   child: Container(
                     width: 46,
                     decoration: BoxDecoration(
-                      color: AppTheme.cardColorLight.withValues(alpha: 0.7),
+                      color: colors.cardColorLight.withValues(alpha: 0.7),
                       borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: AppTheme.borderSubtle),
+                      border: Border.all(color: colors.borderSubtle),
                     ),
                     alignment: Alignment.center,
                     child: Text(
@@ -1027,7 +1035,7 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
                       textDirection: TextDirection.rtl,
                       style: GoogleFonts.amiri(
                         fontSize: 24,
-                        color: AppTheme.textPrimary,
+                        color: colors.textPrimary,
                       ),
                     ),
                   ),
@@ -1054,16 +1062,17 @@ class _FilterChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
     return GestureDetector(
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         decoration: BoxDecoration(
-          gradient: selected ? AppTheme.goldGradient : null,
-          color: selected ? null : AppTheme.cardColor.withValues(alpha: 0.72),
+          gradient: selected ? colors.goldGradient : null,
+          color: selected ? null : colors.cardColor.withValues(alpha: 0.72),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: selected ? AppTheme.goldBright : AppTheme.borderSubtle,
+            color: selected ? colors.goldBright : colors.borderSubtle,
           ),
         ),
         child: Text(
@@ -1071,7 +1080,7 @@ class _FilterChip extends StatelessWidget {
           style: TextStyle(
             fontSize: 12.5,
             fontWeight: FontWeight.w600,
-            color: selected ? AppTheme.background : AppTheme.textPrimary,
+            color: selected ? colors.background : colors.textPrimary,
           ),
         ),
       ),

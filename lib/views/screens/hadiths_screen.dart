@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import '../../controllers/app_provider.dart';
@@ -6,6 +7,7 @@ import '../../core/theme.dart';
 import '../../core/api_client.dart';
 import '../../models/hadith_model.dart';
 import '../widgets/glass_box.dart';
+import '../widgets/modern_cards.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class HadithsScreen extends StatefulWidget {
@@ -85,9 +87,10 @@ class _HadithsScreenState extends State<HadithsScreen> {
   @override
   Widget build(BuildContext context) {
     final hasCurrentSurah = context.watch<AppProvider>().currentSurah != null;
+    final colors = context.appColors;
 
     return Scaffold(
-      backgroundColor: AppTheme.background,
+      backgroundColor: colors.background,
       body: AmbientBackground(
         child: SafeArea(
           bottom: false,
@@ -101,33 +104,33 @@ class _HadithsScreenState extends State<HadithsScreen> {
                   style: GoogleFonts.cormorantGaramond(
                     fontSize: 34,
                     fontWeight: FontWeight.w700,
-                    color: AppTheme.goldAccent,
+                    color: colors.goldAccent,
                   ),
                 ),
               ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(20, 14, 20, 8),
-                child: GlassBox(
+                child: SurfaceCard(
                   borderRadius: 20,
                   padding:
                       const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                   child: TextField(
                     controller: _searchController,
-                    style: const TextStyle(color: AppTheme.textPrimary),
-                    cursorColor: AppTheme.goldAccent,
+                    style: TextStyle(color: colors.textPrimary),
+                    cursorColor: colors.goldAccent,
                     decoration: InputDecoration(
-                      icon: const Icon(LucideIcons.search,
-                          color: AppTheme.goldAccent, size: 19),
+                      icon: Icon(LucideIcons.search,
+                          color: colors.goldAccent, size: 19),
                       hintText: 'Rechercher un thème (ex: jeûne...)',
                       hintStyle: TextStyle(
-                        color: AppTheme.textSecondary.withValues(alpha: 0.75),
+                        color: colors.textSecondary.withValues(alpha: 0.75),
                         fontSize: 14,
                       ),
                       border: InputBorder.none,
                       suffixIcon: _searchController.text.isNotEmpty
                           ? IconButton(
-                              icon: const Icon(LucideIcons.x,
-                                  color: AppTheme.textSecondary, size: 18),
+                              icon: Icon(LucideIcons.x,
+                                  color: colors.textSecondary, size: 18),
                               onPressed: () {
                                 _searchController.clear();
                                 _loadDefaultHadiths();
@@ -143,16 +146,16 @@ class _HadithsScreenState extends State<HadithsScreen> {
               ),
               Expanded(
                 child: _isLoading
-                    ? const Center(
+                    ? Center(
                         child: CircularProgressIndicator(
-                            color: AppTheme.goldAccent),
+                            color: colors.goldAccent),
                       )
                     : _hadiths.isEmpty
                         ? Center(
                             child: Text(
                               'Aucun Hadith trouvé.',
                               style: TextStyle(
-                                color: AppTheme.textSecondary
+                                color: colors.textSecondary
                                     .withValues(alpha: 0.8),
                               ),
                             ),
@@ -182,56 +185,91 @@ class _HadithsScreenState extends State<HadithsScreen> {
   }
 
   Widget _buildHadithCard(Hadith hadith) {
-    return GlassBox(
-      borderRadius: 24,
+    final colors = context.appColors;
+    return SurfaceCard(
+      borderRadius: 26,
+      highlighted: true,
       padding: const EdgeInsets.all(20),
-      borderColor: AppTheme.goldBorder,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Expanded(
-                child: Text(
-                  hadith.title,
-                  style: GoogleFonts.cormorantGaramond(
-                    color: AppTheme.goldBright,
-                    fontWeight: FontWeight.w700,
-                    fontSize: 21,
-                    height: 1.25,
-                  ),
-                ),
-              ),
-              if (hadith.grade.isNotEmpty) ...[
-                const SizedBox(width: 10),
+              if (hadith.grade.isNotEmpty)
                 Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
-                    color: AppTheme.goldAccent.withValues(alpha: 0.14),
+                    color: colors.emeraldAccent.withValues(alpha: 0.14),
                     borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: AppTheme.goldBorder),
+                    border: Border.all(
+                      color: colors.emeraldAccent.withValues(alpha: 0.28),
+                    ),
                   ),
                   child: Text(
                     hadith.grade,
-                    style: const TextStyle(
-                      color: AppTheme.goldAccent,
+                    style: TextStyle(
+                      color: colors.emeraldAccent,
                       fontSize: 11,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
                 ),
-              ],
+              const Spacer(),
+              IconButton(
+                visualDensity: VisualDensity.compact,
+                tooltip: 'Copier le hadith',
+                icon: Icon(
+                  LucideIcons.copy,
+                  size: 17,
+                  color: colors.textSecondary,
+                ),
+                onPressed: () {
+                  Clipboard.setData(
+                    ClipboardData(text: '${hadith.title}\n\n${hadith.text}'),
+                  );
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('Hadith copié')),
+                  );
+                },
+              ),
             ],
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: 10),
           Text(
-            hadith.text,
-            style: const TextStyle(
-              color: AppTheme.textPrimary,
-              fontSize: 15,
-              height: 1.6,
+            hadith.title,
+            style: GoogleFonts.cormorantGaramond(
+              color: colors.goldBright,
+              fontWeight: FontWeight.w700,
+              fontSize: 22,
+              height: 1.25,
+            ),
+          ),
+          const SizedBox(height: 14),
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Container(
+                  width: 3,
+                  decoration: BoxDecoration(
+                    gradient: colors.goldGradient,
+                    borderRadius: BorderRadius.circular(2),
+                  ),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Text(
+                    hadith.text,
+                    style: TextStyle(
+                      color: colors.textPrimary,
+                      fontSize: 15,
+                      height: 1.6,
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
           if (hadith.attribution.isNotEmpty) ...[
@@ -239,14 +277,14 @@ class _HadithsScreenState extends State<HadithsScreen> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
               decoration: BoxDecoration(
-                color: AppTheme.surfaceElevated,
+                color: colors.surfaceElevated,
                 borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: AppTheme.borderSubtle),
+                border: Border.all(color: colors.borderSubtle),
               ),
               child: Text(
                 hadith.attribution,
                 style: TextStyle(
-                  color: AppTheme.goldAccent.withValues(alpha: 0.9),
+                  color: colors.goldAccent.withValues(alpha: 0.9),
                   fontSize: 12,
                   fontStyle: FontStyle.italic,
                 ),
@@ -257,19 +295,18 @@ class _HadithsScreenState extends State<HadithsScreen> {
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 16),
               child: Divider(
-                color: Colors.white.withValues(alpha: 0.08),
+                color: colors.textPrimary.withValues(alpha: 0.08),
                 height: 1,
               ),
             ),
             Row(
               children: [
-                const Icon(LucideIcons.info,
-                    color: AppTheme.goldAccent, size: 15),
+                Icon(LucideIcons.info, color: colors.goldAccent, size: 15),
                 const SizedBox(width: 8),
                 Text(
                   'Explication',
                   style: TextStyle(
-                    color: AppTheme.textPrimary.withValues(alpha: 0.9),
+                    color: colors.textPrimary.withValues(alpha: 0.9),
                     fontWeight: FontWeight.w700,
                     fontSize: 13,
                   ),
@@ -280,7 +317,7 @@ class _HadithsScreenState extends State<HadithsScreen> {
             Text(
               hadith.explanation,
               style: TextStyle(
-                color: AppTheme.textSecondary.withValues(alpha: 0.95),
+                color: colors.textSecondary.withValues(alpha: 0.95),
                 fontSize: 14,
                 height: 1.55,
               ),

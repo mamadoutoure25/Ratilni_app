@@ -5,16 +5,30 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../controllers/app_provider.dart';
 import '../../core/theme.dart';
 import '../widgets/glass_box.dart';
+import '../widgets/modern_cards.dart';
 import 'downloads_screen.dart';
 import 'reciters_screen.dart';
 import 'arabic_learning_screen.dart';
+import 'tafsir_screen.dart';
 
 class MoreScreen extends StatelessWidget {
   const MoreScreen({super.key});
 
+  String _themeLabel(ThemeMode mode) {
+    switch (mode) {
+      case ThemeMode.light:
+        return 'Clair';
+      case ThemeMode.dark:
+        return 'Sombre';
+      case ThemeMode.system:
+        return 'Système';
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<AppProvider>();
+    final colors = context.appColors;
     final currentLangName = provider.languages.isNotEmpty
         ? provider.languages
             .firstWhere(
@@ -25,7 +39,7 @@ class MoreScreen extends StatelessWidget {
         : provider.currentLocale.toUpperCase();
 
     return Scaffold(
-      backgroundColor: AppTheme.background,
+      backgroundColor: colors.background,
       body: AmbientBackground(
         child: SafeArea(
           bottom: false,
@@ -45,27 +59,34 @@ class MoreScreen extends StatelessWidget {
                   style: GoogleFonts.cormorantGaramond(
                     fontSize: 34,
                     fontWeight: FontWeight.w700,
-                    color: AppTheme.goldAccent,
+                    color: colors.goldAccent,
                   ),
                 ),
               ),
               // App identity banner
-              GlassBox(
+              SurfaceCard(
                 borderRadius: 26,
+                highlighted: true,
                 padding: const EdgeInsets.all(20),
-                borderColor: AppTheme.goldBorder,
                 child: Row(
                   children: [
                     Container(
                       width: 56,
                       height: 56,
                       decoration: BoxDecoration(
-                        gradient: AppTheme.goldGradient,
+                        gradient: colors.goldGradient,
                         borderRadius: BorderRadius.circular(18),
+                        boxShadow: [
+                          BoxShadow(
+                            color: colors.goldAccent.withValues(alpha: 0.25),
+                            blurRadius: 12,
+                            offset: const Offset(0, 4),
+                          ),
+                        ],
                       ),
-                      child: const Icon(
+                      child: Icon(
                         LucideIcons.bookOpen,
-                        color: AppTheme.background,
+                        color: colors.background,
                         size: 26,
                       ),
                     ),
@@ -77,15 +98,15 @@ class MoreScreen extends StatelessWidget {
                           Text(
                             'Ratilni',
                             style: GoogleFonts.cormorantGaramond(
-                              fontSize: 26,
+                              fontSize: 28,
                               fontWeight: FontWeight.w700,
-                              color: AppTheme.textPrimary,
+                              color: colors.textPrimary,
                             ),
                           ),
-                          const Text(
+                          Text(
                             'Coran Audio & Hadiths',
                             style: TextStyle(
-                              color: AppTheme.textSecondary,
+                              color: colors.textSecondary,
                               fontSize: 13,
                             ),
                           ),
@@ -96,64 +117,103 @@ class MoreScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 26),
-              _buildSectionTitle('Bibliothèque & Préférences'),
-              _buildSettingsTile(
-                icon: LucideIcons.languages,
-                title: 'Apprendre à lire l\'arabe',
-                subtitle: '28 lettres, voyelles & assemblage',
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => const ArabicLearningScreen(),
+              _buildSectionTitle(context, 'Bibliothèque & Préférences'),
+              SettingsGroupCard(
+                children: [
+                  _buildSettingsTile(
+                    context: context,
+                    icon: LucideIcons.bookOpenText,
+                    title: 'Tafsir des sourates & versets',
+                    subtitle: 'Français (Al-Mukhtasar), Arabe & Anglais',
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const TafsirScreen(),
+                      ),
+                    ),
                   ),
-                ),
+                  _buildSettingsTile(
+                    context: context,
+                    icon: LucideIcons.languages,
+                    title: 'Apprendre à lire l\'arabe',
+                    subtitle: '28 lettres, voyelles & assemblage',
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const ArabicLearningScreen(),
+                      ),
+                    ),
+                  ),
+                  _buildSettingsTile(
+                    context: context,
+                    icon: LucideIcons.mic,
+                    title: 'Récitateurs',
+                    subtitle:
+                        provider.currentReciter?.name ?? 'Choisir une voix',
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const RecitersScreen()),
+                    ),
+                  ),
+                  _buildSettingsTile(
+                    context: context,
+                    icon: LucideIcons.downloadCloud,
+                    title: 'Téléchargements hors-ligne',
+                    subtitle: 'Gérer les sourates sauvegardées',
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (_) => const DownloadsScreen()),
+                    ),
+                  ),
+                  _buildSettingsTile(
+                    context: context,
+                    icon: Theme.of(context).brightness == Brightness.dark
+                        ? LucideIcons.moon
+                        : LucideIcons.sun,
+                    title: 'Apparence',
+                    subtitle: _themeLabel(provider.themeMode),
+                    onTap: () => _showThemeDialog(context, provider),
+                  ),
+                  _buildSettingsTile(
+                    context: context,
+                    icon: LucideIcons.globe,
+                    title: 'Langue',
+                    subtitle: currentLangName,
+                    onTap: () => _showLanguageDialog(context, provider),
+                  ),
+                  _buildSettingsTile(
+                    context: context,
+                    icon: LucideIcons.bell,
+                    title: 'Notifications',
+                    subtitle: 'Gérer les alertes',
+                    onTap: () {},
+                  ),
+                ],
               ),
-              _buildSettingsTile(
-                icon: LucideIcons.mic,
-                title: 'Récitateurs',
-                subtitle: provider.currentReciter?.name ?? 'Choisir une voix',
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => const RecitersScreen()),
-                ),
-              ),
-              _buildSettingsTile(
-                icon: LucideIcons.downloadCloud,
-                title: 'Téléchargements hors-ligne',
-                subtitle: 'Gérer les sourates sauvegardées',
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => const DownloadsScreen()),
-                ),
-              ),
-              _buildSettingsTile(
-                icon: LucideIcons.globe,
-                title: 'Langue',
-                subtitle: currentLangName,
-                onTap: () => _showLanguageDialog(context, provider),
-              ),
-              _buildSettingsTile(
-                icon: LucideIcons.bell,
-                title: 'Notifications',
-                subtitle: 'Gérer les alertes',
-                onTap: () {},
-              ),
-              const SizedBox(height: 20),
-              _buildSectionTitle('À propos'),
-              _buildSettingsTile(
-                icon: LucideIcons.info,
-                title: 'À propos de Ratilni',
-                onTap: () {},
-              ),
-              _buildSettingsTile(
-                icon: LucideIcons.shield,
-                title: 'Politique de confidentialité',
-                onTap: () {},
-              ),
-              _buildSettingsTile(
-                icon: LucideIcons.star,
-                title: 'Évaluer l\'application',
-                onTap: () {},
+              const SizedBox(height: 24),
+              _buildSectionTitle(context, 'À propos'),
+              SettingsGroupCard(
+                children: [
+                  _buildSettingsTile(
+                    context: context,
+                    icon: LucideIcons.info,
+                    title: 'À propos de Ratilni',
+                    onTap: () {},
+                  ),
+                  _buildSettingsTile(
+                    context: context,
+                    icon: LucideIcons.shield,
+                    title: 'Politique de confidentialité',
+                    onTap: () {},
+                  ),
+                  _buildSettingsTile(
+                    context: context,
+                    icon: LucideIcons.star,
+                    title: 'Évaluer l\'application',
+                    onTap: () {},
+                  ),
+                ],
               ),
             ],
           ),
@@ -162,13 +222,14 @@ class MoreScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildSectionTitle(String title) {
+  Widget _buildSectionTitle(BuildContext context, String title) {
+    final colors = context.appColors;
     return Padding(
       padding: const EdgeInsets.only(left: 4, bottom: 12),
       child: Text(
         title.toUpperCase(),
-        style: const TextStyle(
-          color: AppTheme.goldAccent,
+        style: TextStyle(
+          color: colors.goldAccent,
           fontSize: 11,
           letterSpacing: 1.2,
           fontWeight: FontWeight.w700,
@@ -178,65 +239,132 @@ class MoreScreen extends StatelessWidget {
   }
 
   Widget _buildSettingsTile({
+    required BuildContext context,
     required IconData icon,
     required String title,
     String? subtitle,
     required VoidCallback onTap,
   }) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
-      child: GlassBox(
-        borderRadius: 20,
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+    final colors = context.appColors;
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
         onTap: onTap,
-        child: Row(
-          children: [
-            Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
-                color: AppTheme.goldAccent.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(12),
+        splashColor: colors.goldAccent.withValues(alpha: 0.08),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          child: Row(
+            children: [
+              Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: colors.goldAccent.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Icon(icon, color: colors.goldAccent, size: 19),
               ),
-              child: Icon(icon, color: AppTheme.goldAccent, size: 19),
-            ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    style: const TextStyle(
-                      color: AppTheme.textPrimary,
-                      fontWeight: FontWeight.w600,
-                      fontSize: 15,
-                    ),
-                  ),
-                  if (subtitle != null) ...[
-                    const SizedBox(height: 2),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
                     Text(
-                      subtitle,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: AppTheme.textSecondary,
-                        fontSize: 12,
+                      title,
+                      style: TextStyle(
+                        color: colors.textPrimary,
+                        fontWeight: FontWeight.w600,
+                        fontSize: 15,
                       ),
                     ),
+                    if (subtitle != null) ...[
+                      const SizedBox(height: 2),
+                      Text(
+                        subtitle,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: colors.textSecondary,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ],
                   ],
-                ],
+                ),
               ),
-            ),
-            const Icon(LucideIcons.chevronRight,
-                color: AppTheme.textSecondary, size: 18),
-          ],
+              Icon(
+                LucideIcons.chevronRight,
+                color: colors.textSecondary,
+                size: 18,
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
 
+  void _showThemeDialog(BuildContext context, AppProvider provider) {
+    final colors = context.appColors;
+    final options = [
+      (ThemeMode.light, 'Clair', LucideIcons.sun),
+      (ThemeMode.dark, 'Sombre', LucideIcons.moon),
+      (ThemeMode.system, 'Système', LucideIcons.smartphone),
+    ];
+
+    showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: Text(
+            'Apparence',
+            style: GoogleFonts.cormorantGaramond(
+              fontSize: 26,
+              fontWeight: FontWeight.w700,
+              color: colors.goldAccent,
+            ),
+          ),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: options.map((entry) {
+              final mode = entry.$1;
+              final label = entry.$2;
+              final icon = entry.$3;
+              final selected = provider.themeMode == mode;
+              return ListTile(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                leading: Icon(
+                  icon,
+                  color: selected ? colors.goldAccent : colors.textSecondary,
+                  size: 20,
+                ),
+                title: Text(
+                  label,
+                  style: TextStyle(
+                    color: selected ? colors.goldAccent : colors.textPrimary,
+                    fontWeight: selected ? FontWeight.w700 : FontWeight.normal,
+                  ),
+                ),
+                trailing: selected
+                    ? Icon(LucideIcons.check,
+                        color: colors.goldAccent, size: 18)
+                    : null,
+                onTap: () {
+                  provider.setThemeMode(mode);
+                  Navigator.pop(context);
+                },
+              );
+            }).toList(),
+          ),
+        );
+      },
+    );
+  }
+
   void _showLanguageDialog(BuildContext context, AppProvider provider) {
+    final colors = context.appColors;
     showDialog(
       context: context,
       builder: (context) {
@@ -246,7 +374,7 @@ class MoreScreen extends StatelessWidget {
             style: GoogleFonts.cormorantGaramond(
               fontSize: 26,
               fontWeight: FontWeight.w700,
-              color: AppTheme.goldAccent,
+              color: colors.goldAccent,
             ),
           ),
           content: SizedBox(
@@ -263,16 +391,14 @@ class MoreScreen extends StatelessWidget {
                   title: Text(
                     lang.native,
                     style: TextStyle(
-                      color: selected
-                          ? AppTheme.goldAccent
-                          : AppTheme.textPrimary,
+                      color: selected ? colors.goldAccent : colors.textPrimary,
                       fontWeight:
                           selected ? FontWeight.w700 : FontWeight.normal,
                     ),
                   ),
                   trailing: selected
-                      ? const Icon(LucideIcons.check,
-                          color: AppTheme.goldAccent, size: 18)
+                      ? Icon(LucideIcons.check,
+                          color: colors.goldAccent, size: 18)
                       : null,
                   onTap: () {
                     provider.changeLanguage(lang.locale);
