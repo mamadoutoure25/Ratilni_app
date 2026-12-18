@@ -5,12 +5,14 @@ import '../../core/theme.dart';
 import '../widgets/glass_box.dart';
 import '../widgets/modern_cards.dart';
 import 'main_layout.dart';
+import '../../utils/l10n/app_localizations.dart';
 
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     final colors = context.appColors;
     return Scaffold(
       backgroundColor: colors.background,
@@ -77,6 +79,25 @@ class WelcomeScreen extends StatelessWidget {
                     ),
                     const Spacer(),
                     Container(
+                      width: 72,
+                      height: 72,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        boxShadow: [
+                          BoxShadow(
+                            color: colors.goldAccent.withValues(alpha: 0.25),
+                            blurRadius: 22,
+                            offset: const Offset(0, 6),
+                          ),
+                        ],
+                      ),
+                      child: Image.asset(
+                        'assets/images/logo.png',
+                        fit: BoxFit.contain,
+                      ),
+                    ),
+                    const SizedBox(height: 18),
+                    Container(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 12,
                         vertical: 6,
@@ -87,7 +108,7 @@ class WelcomeScreen extends StatelessWidget {
                         border: Border.all(color: colors.goldBorder),
                       ),
                       child: Text(
-                        'CORAN · RÉCITATIONS · HADITHS',
+                        loc.welcomeTagline,
                         style: TextStyle(
                           fontSize: 11,
                           letterSpacing: 1.4,
@@ -108,7 +129,7 @@ class WelcomeScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 10),
                     Text(
-                      'Écoute. Réfléchis. Vis mieux.',
+                      loc.welcomeSubtitle,
                       style: TextStyle(
                         fontSize: 17,
                         color: colors.textPrimary.withValues(alpha: 0.78),
@@ -116,11 +137,10 @@ class WelcomeScreen extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 28),
-                    const EditorialQuoteCard(
-                      label: 'RAPPEL DU JOUR',
-                      quote:
-                          '« Et Nous avons certes rendu le Coran facile pour le rappel. »',
-                      source: 'Sourate Al-Qamar · 54:17',
+                    EditorialQuoteCard(
+                      label: loc.welcomeReminderLabel,
+                      quote: loc.welcomeQuote,
+                      source: loc.welcomeQuoteSource,
                     ),
                     const SizedBox(height: 28),
                     GestureDetector(
@@ -149,7 +169,7 @@ class WelcomeScreen extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Text(
-                              'Commencer l\'écoute',
+                              loc.welcomeStartListening,
                               style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w700,

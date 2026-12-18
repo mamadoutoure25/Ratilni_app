@@ -10,23 +10,26 @@ import 'downloads_screen.dart';
 import 'reciters_screen.dart';
 import 'arabic_learning_screen.dart';
 import 'tafsir_screen.dart';
+import 'surah_learning_screen.dart';
+import '../../utils/l10n/app_localizations.dart';
 
 class MoreScreen extends StatelessWidget {
   const MoreScreen({super.key});
 
-  String _themeLabel(ThemeMode mode) {
+  String _themeLabel(AppLocalizations loc, ThemeMode mode) {
     switch (mode) {
       case ThemeMode.light:
-        return 'Clair';
+        return loc.themeLight;
       case ThemeMode.dark:
-        return 'Sombre';
+        return loc.themeDark;
       case ThemeMode.system:
-        return 'Système';
+        return loc.themeSystem;
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     final provider = context.watch<AppProvider>();
     final colors = context.appColors;
     final currentLangName = provider.languages.isNotEmpty
@@ -55,7 +58,7 @@ class MoreScreen extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(left: 4, bottom: 20),
                 child: Text(
-                  'Plus',
+                  loc.navMore,
                   style: GoogleFonts.cormorantGaramond(
                     fontSize: 34,
                     fontWeight: FontWeight.w700,
@@ -104,7 +107,7 @@ class MoreScreen extends StatelessWidget {
                             ),
                           ),
                           Text(
-                            'Coran Audio & Hadiths',
+                            loc.moreAppSubtitle,
                             style: TextStyle(
                               color: colors.textSecondary,
                               fontSize: 13,
@@ -117,14 +120,26 @@ class MoreScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 26),
-              _buildSectionTitle(context, 'Bibliothèque & Préférences'),
+              _buildSectionTitle(context, loc.moreSectionLibrary),
               SettingsGroupCard(
                 children: [
                   _buildSettingsTile(
                     context: context,
+                    icon: LucideIcons.brain,
+                    title: loc.moreMemorizationTitle,
+                    subtitle: loc.moreMemorizationSubtitle,
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const SurahLearningScreen(),
+                      ),
+                    ),
+                  ),
+                  _buildSettingsTile(
+                    context: context,
                     icon: LucideIcons.bookOpenText,
-                    title: 'Tafsir des sourates & versets',
-                    subtitle: 'Français (Al-Mukhtasar), Arabe & Anglais',
+                    title: loc.moreTafsirTitle,
+                    subtitle: loc.moreTafsirSubtitle,
                     onTap: () => Navigator.push(
                       context,
                       MaterialPageRoute(
@@ -135,8 +150,8 @@ class MoreScreen extends StatelessWidget {
                   _buildSettingsTile(
                     context: context,
                     icon: LucideIcons.languages,
-                    title: 'Apprendre à lire l\'arabe',
-                    subtitle: '28 lettres, voyelles & assemblage',
+                    title: loc.moreLearnArabicTitle,
+                    subtitle: loc.letters,
                     onTap: () => Navigator.push(
                       context,
                       MaterialPageRoute(
@@ -147,9 +162,9 @@ class MoreScreen extends StatelessWidget {
                   _buildSettingsTile(
                     context: context,
                     icon: LucideIcons.mic,
-                    title: 'Récitateurs',
+                    title: loc.recitersTitle,
                     subtitle:
-                        provider.currentReciter?.name ?? 'Choisir une voix',
+                        provider.currentReciter?.name ?? loc.chooseVoice,
                     onTap: () => Navigator.push(
                       context,
                       MaterialPageRoute(builder: (_) => const RecitersScreen()),
@@ -158,8 +173,8 @@ class MoreScreen extends StatelessWidget {
                   _buildSettingsTile(
                     context: context,
                     icon: LucideIcons.downloadCloud,
-                    title: 'Téléchargements hors-ligne',
-                    subtitle: 'Gérer les sourates sauvegardées',
+                    title: loc.moreOfflineDownloadsTitle,
+                    subtitle: loc.moreOfflineDownloadsSubtitle,
                     onTap: () => Navigator.push(
                       context,
                       MaterialPageRoute(
@@ -171,46 +186,46 @@ class MoreScreen extends StatelessWidget {
                     icon: Theme.of(context).brightness == Brightness.dark
                         ? LucideIcons.moon
                         : LucideIcons.sun,
-                    title: 'Apparence',
-                    subtitle: _themeLabel(provider.themeMode),
+                    title: loc.appearanceTitle,
+                    subtitle: _themeLabel(loc, provider.themeMode),
                     onTap: () => _showThemeDialog(context, provider),
                   ),
                   _buildSettingsTile(
                     context: context,
                     icon: LucideIcons.globe,
-                    title: 'Langue',
+                    title: loc.languageTitle,
                     subtitle: currentLangName,
                     onTap: () => _showLanguageDialog(context, provider),
                   ),
                   _buildSettingsTile(
                     context: context,
                     icon: LucideIcons.bell,
-                    title: 'Notifications',
-                    subtitle: 'Gérer les alertes',
+                    title: loc.notificationsTitle,
+                    subtitle: loc.notificationsSubtitle,
                     onTap: () {},
                   ),
                 ],
               ),
               const SizedBox(height: 24),
-              _buildSectionTitle(context, 'À propos'),
+              _buildSectionTitle(context, loc.aboutSectionTitle),
               SettingsGroupCard(
                 children: [
                   _buildSettingsTile(
                     context: context,
                     icon: LucideIcons.info,
-                    title: 'À propos de Ratilni',
+                    title: loc.aboutRatilni,
                     onTap: () {},
                   ),
                   _buildSettingsTile(
                     context: context,
                     icon: LucideIcons.shield,
-                    title: 'Politique de confidentialité',
+                    title: loc.privacyPolicy,
                     onTap: () {},
                   ),
                   _buildSettingsTile(
                     context: context,
                     icon: LucideIcons.star,
-                    title: 'Évaluer l\'application',
+                    title: loc.rateApp,
                     onTap: () {},
                   ),
                 ],
@@ -305,11 +320,12 @@ class MoreScreen extends StatelessWidget {
   }
 
   void _showThemeDialog(BuildContext context, AppProvider provider) {
+    final loc = AppLocalizations.of(context)!;
     final colors = context.appColors;
     final options = [
-      (ThemeMode.light, 'Clair', LucideIcons.sun),
-      (ThemeMode.dark, 'Sombre', LucideIcons.moon),
-      (ThemeMode.system, 'Système', LucideIcons.smartphone),
+      (ThemeMode.light, loc.themeLight, LucideIcons.sun),
+      (ThemeMode.dark, loc.themeDark, LucideIcons.moon),
+      (ThemeMode.system, loc.themeSystem, LucideIcons.smartphone),
     ];
 
     showDialog(
@@ -317,7 +333,7 @@ class MoreScreen extends StatelessWidget {
       builder: (context) {
         return AlertDialog(
           title: Text(
-            'Apparence',
+            loc.appearanceTitle,
             style: GoogleFonts.cormorantGaramond(
               fontSize: 26,
               fontWeight: FontWeight.w700,
@@ -364,13 +380,14 @@ class MoreScreen extends StatelessWidget {
   }
 
   void _showLanguageDialog(BuildContext context, AppProvider provider) {
+    final loc = AppLocalizations.of(context)!;
     final colors = context.appColors;
     showDialog(
       context: context,
       builder: (context) {
         return AlertDialog(
           title: Text(
-            'Choisir la langue',
+            loc.chooseLanguageTitle,
             style: GoogleFonts.cormorantGaramond(
               fontSize: 26,
               fontWeight: FontWeight.w700,

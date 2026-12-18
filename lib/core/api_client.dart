@@ -8,6 +8,21 @@ import '../models/hadith_model.dart';
 
 class ApiClient {
   static const String baseUrl = 'https://mp3quran.net/api/v3';
+  static const String jalootBaseUrl = 'https://api.jaloot.org/v2';
+
+  static const String _jalootApiKey =
+      String.fromEnvironment('JALOOT_API_KEY');
+  static const String _jalootApiSecret =
+      String.fromEnvironment('JALOOT_API_SECRET');
+
+  static bool get hasJalootCredentials =>
+      _jalootApiKey.isNotEmpty && _jalootApiSecret.isNotEmpty;
+
+  Map<String, String> get _jalootHeaders => {
+        'X-API-Key': _jalootApiKey,
+        'X-API-Secret': _jalootApiSecret,
+        'Accept': 'application/json',
+      };
 
   Future<List<Language>> getLanguages() async {
     final response = await http.get(Uri.parse('$baseUrl/languages'));
@@ -205,5 +220,326 @@ class ApiClient {
 
     _tafsirCache[cacheKey] = result;
     return result;
+  }
+
+  static final Map<int, List<String>> _verseAudioCache = {};
+
+  /// Récupère les URLs audio MP3 verset par verset (Mishary Alafasy via AlQuran Cloud).
+  Future<List<String>> getSurahVerseAudios(int surahId) async {
+    if (_verseAudioCache.containsKey(surahId)) {
+      return _verseAudioCache[surahId]!;
+    }
+    final response = await http.get(
+      Uri.parse('https://api.alquran.cloud/v1/surah/$surahId/ar.alafasy'),
+    );
+    if (response.statusCode == 200) {
+      final ayahs = json.decode(response.body)['data']['ayahs'] as List;
+      final urls = ayahs
+          .map((a) => (a['audio'] ?? '').toString())
+          .toList();
+      _verseAudioCache[surahId] = urls;
+      return urls;
+    }
+    return const [];
+  }
+
+  static final Map<String, Map<String, dynamic>> _hifzDataCache = {};
+
+  /// Récupère les métadonnées complètes de la sourate + versets enrichis via Jaloot API v2
+  /// pour la langue demandée (`ar`, `en`, `fr`, `es`), avec repli automatique sur AlQuran Cloud.
+  Future<Map<String, dynamic>> getSurahHifzData(
+    int surahId, {
+    String lang = 'fr',
+  }) async {
+    final cacheKey = '$surahId:$lang';
+    if (_hifzDataCache.containsKey(cacheKey)) {
+      return _hifzDataCache[cacheKey]!;
+    }
+
+    if (hasJalootCredentials) {
+      try {
+        final arChapterFuture = getJalootChapter(surahId, lang: 'ar');
+        final transChapterFuture = lang == 'ar'
+            ? Future<Map<String, dynamic>?>.value(null)
+            : getJalootChapter(surahId, lang: lang);
+
+        final results = await Future.wait([arChapterFuture, transChapterFuture]);
+        final rawAr = results[0];
+        final rawTrans = results[1];
+
+        if (rawAr != null && (lang == 'ar' || rawTrans != null)) {
+          final arCh = (rawAr['chapter'] is Map
+              ? rawAr['chapter']
+              : rawAr) as Map<String, dynamic>;
+          final transCh = rawTrans != null
+              ? ((rawTrans['chapter'] is Map
+                  ? rawTrans['chapter']
+                  : rawTrans) as Map<String, dynamic>)
+              : arCh;
+
+          final arVerses = (arCh['verses'] as List?) ?? const [];
+          final transVerses = (transCh['verses'] as List?) ?? const [];
+          final prostrations = (arCh['prostrations'] as List?) ?? const [];
+          final Map<int, bool> sajdaMap = {};
+          for (final p in prostrations) {
+            if (p is Map && p['verse_number'] is int) {
+              sajdaMap[p['verse_number'] as int] = p['obligatory'] == true;
+            }
+          }
+
+          if (arVerses.isNotEmpty) {
+            final revelation = (arCh['revelation'] as Map?) ?? const {};
+            final pages = (arCh['pages'] as Map?) ?? const {};
+            final basmala = (arCh['basmala'] as Map?) ?? const {};
+            final langObj = (rawTrans?['language'] ?? rawAr['language']) as Map?;
+
+            final List<Map<String, dynamic>> verses = [];
+            for (int i = 0; i < arVerses.length; i++) {
+              final ar = arVerses[i] as Map<String, dynamic>;
+              final tr = i < transVerses.length
+                  ? transVerses[i] as Map<String, dynamic>
+                  : const <String, dynamic>{};
+              final num = ar['number'] as int? ?? (i + 1);
+              final trTafsirs = (tr['tafsirs'] as List?) ?? const [];
+              final arTafsirs = (ar['tafsirs'] as List?) ?? const [];
+              final tafsirs = (trTafsirs.isNotEmpty ? trTafsirs : arTafsirs)
+                  .whereType<Map>()
+                  .map((t) => Map<String, dynamic>.from(t))
+                  .toList();
+
+              final trText = (tr['text'] ??
+                      tr['translation'] ??
+                      tr['text_$lang'] ??
+                      '')
+                  .toString()
+                  .trim();
+
+              verses.add({
+                'verseNumber': num,
+                'ar': ar['text'] ?? '',
+                'arSimple': ar['text_simple'] ?? '',
+                'ph': '',
+                'fr': lang == 'ar' ? '' : trText,
+                'juz': ar['juz'] ?? 1,
+                'page': ar['page'] ?? 1,
+                'line': ar['line'],
+                'recitation': ar['recitation'],
+                'hasSajda': sajdaMap.containsKey(num),
+                'sajdaObligatory': sajdaMap[num] ?? false,
+                'tafsirs': tafsirs,
+              });
+            }
+
+            // Si Jaloot n'a pas renvoyé la traduction (ou la phonétique), on complète via AlQuran Cloud
+            final needsTranslation = lang != 'ar' &&
+                verses.every((v) => (v['fr'] as String).isEmpty);
+            if (needsTranslation) {
+              try {
+                final edition = lang == 'en'
+                    ? 'en.asad'
+                    : (lang == 'es' ? 'es.cortes' : 'fr.hamidullah');
+                final cloudRes = await Future.wait([
+                  http.get(Uri.parse(
+                      'https://api.alquran.cloud/v1/surah/$surahId/en.transliteration')),
+                  http.get(Uri.parse(
+                      'https://api.alquran.cloud/v1/surah/$surahId/$edition')),
+                ]);
+                if (cloudRes[0].statusCode == 200 &&
+                    cloudRes[1].statusCode == 200) {
+                  final phList =
+                      json.decode(cloudRes[0].body)['data']['ayahs'] as List;
+                  final trList =
+                      json.decode(cloudRes[1].body)['data']['ayahs'] as List;
+                  for (int i = 0; i < verses.length; i++) {
+                    if (i < phList.length) {
+                      verses[i]['ph'] = phList[i]['text'] ?? '';
+                    }
+                    if (i < trList.length) {
+                      verses[i]['fr'] = trList[i]['text'] ?? '';
+                    }
+                  }
+                }
+              } catch (_) {}
+            }
+
+            final data = {
+              'source': 'jaloot',
+              'id': arCh['id'] ?? surahId,
+              'slug': arCh['slug'] ?? '',
+              'versesCount': arCh['verses_count'] ?? verses.length,
+              'languageCode': langObj?['code'] ?? lang,
+              'languageDirection': langObj?['direction'] ??
+                  (lang == 'ar' ? 'rtl' : 'ltr'),
+              'nameAr': arCh['name'] ?? '',
+              'nameTranslit': arCh['name_transliteration'] ?? '',
+              'revelationPlace': revelation['place'] ?? '',
+              'revelationType': revelation['type'] ?? '',
+              'revelationOrder': revelation['order'],
+              'pagesStart': pages['start'] ?? verses.first['page'],
+              'pagesEnd': pages['end'] ?? verses.last['page'],
+              'basmalaIncluded': basmala['included'] == true,
+              'basmalaIsVerse': basmala['is_verse'] == true,
+              'prostrationsCount': prostrations.length,
+              'verses': verses,
+            };
+            _hifzDataCache[cacheKey] = data;
+            return data;
+          }
+        }
+      } catch (_) {
+        // Repli silencieux sur AlQuran Cloud
+      }
+    }
+
+    final verses = await getSurahHifzVerses(surahId);
+    final firstPage = verses.isNotEmpty ? verses.first['page'] : 1;
+    final lastPage = verses.isNotEmpty ? verses.last['page'] : 1;
+    final data = {
+      'source': 'alquran_cloud',
+      'languageCode': lang,
+      'languageDirection': lang == 'ar' ? 'rtl' : 'ltr',
+      'nameAr': '',
+      'nameTranslit': '',
+      'revelationPlace': '',
+      'revelationType': '',
+      'revelationOrder': null,
+      'pagesStart': firstPage,
+      'pagesEnd': lastPage,
+      'basmalaIncluded': false,
+      'basmalaIsVerse': surahId == 1,
+      'verses': verses
+          .map((v) => {
+                ...v,
+                'arSimple': '',
+                'line': null,
+                'recitation': null,
+                'sajdaObligatory': false,
+                'tafsirs': const <Map<String, dynamic>>[],
+              })
+          .toList(),
+    };
+    _hifzDataCache[cacheKey] = data;
+    return data;
+  }
+
+  static final Map<int, List<Map<String, dynamic>>> _hifzCache = {};
+
+  /// Récupère une sourate complète via Jaloot API v2 (nécessite JALOOT_API_KEY & JALOOT_API_SECRET).
+  Future<Map<String, dynamic>?> getJalootChapter(
+    int surahId, {
+    String lang = 'ar',
+  }) async {
+    if (!hasJalootCredentials) return null;
+    final uri = Uri.parse('$jalootBaseUrl/chapter/$surahId?lang=$lang');
+    final response = await http.get(uri, headers: _jalootHeaders);
+    if (response.statusCode == 200) {
+      return jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
+    }
+    return null;
+  }
+
+  /// Récupère un verset aléatoire (et son tafsir) via Jaloot API v2.
+  Future<Map<String, dynamic>?> getJalootRandomVerse({
+    String lang = 'fr',
+  }) async {
+    if (!hasJalootCredentials) return null;
+    final uri = Uri.parse('$jalootBaseUrl/verse/random?lang=$lang');
+    final response = await http.get(uri, headers: _jalootHeaders);
+    if (response.statusCode == 200) {
+      return jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
+    }
+    return null;
+  }
+
+  /// Récupère les versets enrichis (arabe, phonétique, français, juz, page, sajda) pour l'apprentissage.
+  /// Utilise Jaloot API v2 si les identifiants sont configurés, avec repli automatique sur AlQuran Cloud.
+  Future<List<Map<String, dynamic>>> getSurahHifzVerses(int surahId) async {
+    if (_hifzCache.containsKey(surahId)) {
+      return _hifzCache[surahId]!;
+    }
+
+    if (hasJalootCredentials) {
+      try {
+        final results = await Future.wait([
+          getJalootChapter(surahId, lang: 'ar'),
+          getJalootChapter(surahId, lang: 'fr'),
+        ]);
+        final arChapter = results[0];
+        final frChapter = results[1];
+        if (arChapter != null && frChapter != null) {
+          final arVerses = (arChapter['verses'] as List?) ?? const [];
+          final frVerses = (frChapter['verses'] as List?) ?? const [];
+          final prostrations = (arChapter['prostrations'] as List?) ?? const [];
+          final sajdaVerses = prostrations
+              .map((p) => p is Map ? p['verse_number'] : null)
+              .whereType<int>()
+              .toSet();
+
+          if (arVerses.isNotEmpty) {
+            final List<Map<String, dynamic>> verses = [];
+            for (int i = 0; i < arVerses.length; i++) {
+              final ar = arVerses[i] as Map<String, dynamic>;
+              final fr = i < frVerses.length
+                  ? frVerses[i] as Map<String, dynamic>
+                  : const <String, dynamic>{};
+              final num = ar['number'] as int? ?? (i + 1);
+              verses.add({
+                'verseNumber': num,
+                'ar': ar['text'] ?? '',
+                'ph': ar['text_simple'] ?? '',
+                'fr': fr['text'] ?? '',
+                'juz': ar['juz'] ?? 1,
+                'page': ar['page'] ?? 1,
+                'hasSajda': sajdaVerses.contains(num),
+              });
+            }
+            _hifzCache[surahId] = verses;
+            return verses;
+          }
+        }
+      } catch (_) {
+        // Repli silencieux sur AlQuran Cloud si Jaloot échoue
+      }
+    }
+
+    final responses = await Future.wait([
+      http.get(Uri.parse(
+          'https://api.alquran.cloud/v1/surah/$surahId/quran-uthmani')),
+      http.get(Uri.parse(
+          'https://api.alquran.cloud/v1/surah/$surahId/en.transliteration')),
+      http.get(Uri.parse(
+          'https://api.alquran.cloud/v1/surah/$surahId/fr.hamidullah')),
+    ]);
+
+    if (responses[0].statusCode == 200 &&
+        responses[1].statusCode == 200 &&
+        responses[2].statusCode == 200) {
+      final arabicData =
+          json.decode(responses[0].body)['data']['ayahs'] as List;
+      final phoneticData =
+          json.decode(responses[1].body)['data']['ayahs'] as List;
+      final frenchData =
+          json.decode(responses[2].body)['data']['ayahs'] as List;
+
+      final List<Map<String, dynamic>> verses = [];
+      for (int i = 0; i < arabicData.length; i++) {
+        final ar = arabicData[i] as Map<String, dynamic>;
+        final sajdaRaw = ar['sajda'];
+        final hasSajda = sajdaRaw == true || sajdaRaw is Map;
+        verses.add({
+          'verseNumber': ar['numberInSurah'] ?? (i + 1),
+          'ar': ar['text'] ?? '',
+          'ph': phoneticData[i]['text'] ?? '',
+          'fr': frenchData[i]['text'] ?? '',
+          'juz': ar['juz'] ?? 1,
+          'page': ar['page'] ?? 1,
+          'hasSajda': hasSajda,
+        });
+      }
+      _hifzCache[surahId] = verses;
+      return verses;
+    } else {
+      throw Exception('Impossible de charger les versets de la sourate');
+    }
   }
 }

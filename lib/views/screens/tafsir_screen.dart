@@ -9,6 +9,7 @@ import '../../core/theme.dart';
 import '../../models/surah_model.dart';
 import '../widgets/glass_box.dart';
 import '../widgets/modern_cards.dart';
+import '../../utils/l10n/app_localizations.dart';
 
 class _TafsirEdition {
   final String slug;
@@ -85,7 +86,7 @@ class _TafsirScreenState extends State<TafsirScreen> {
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        _error = 'Impossible de charger le Tafsir pour cette sourate.';
+        _error = AppLocalizations.of(context)!.tafsirLoadError;
         _isLoading = false;
       });
     }
@@ -111,16 +112,17 @@ class _TafsirScreenState extends State<TafsirScreen> {
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        _error = 'Impossible de charger cette édition de Tafsir.';
+        _error = AppLocalizations.of(context)!.tafsirEditionLoadError;
         _isLoading = false;
       });
     }
   }
 
   String _surahName(AppProvider provider) {
-    if (provider.surahs.isEmpty) return 'Sourate $_surahId';
+    final loc = AppLocalizations.of(context)!;
+    if (provider.surahs.isEmpty) return loc.surahNumberLabel('$_surahId');
     final match = provider.surahs.where((s) => s.id == _surahId);
-    return match.isNotEmpty ? match.first.name : 'Sourate $_surahId';
+    return match.isNotEmpty ? match.first.name : loc.surahNumberLabel('$_surahId');
   }
 
   void _openSurahPicker(AppProvider provider) {
@@ -169,7 +171,7 @@ class _TafsirScreenState extends State<TafsirScreen> {
                       decoration: InputDecoration(
                         prefixIcon: Icon(LucideIcons.search,
                             color: colors.goldAccent, size: 18),
-                        hintText: 'Rechercher une sourate...',
+                        hintText: AppLocalizations.of(context)!.searchSurahEllipsis,
                         hintStyle: TextStyle(color: colors.textSecondary),
                         filled: true,
                         fillColor: colors.cardColor,
@@ -245,9 +247,15 @@ class _TafsirScreenState extends State<TafsirScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     final provider = context.watch<AppProvider>();
     final colors = context.appColors;
     final edition = _editions[_editionIndex];
+    final editionLabels = [
+      loc.frenchLangLabel,
+      loc.arabicLangLabel,
+      loc.englishLangLabel,
+    ];
     final q = _query.trim().toLowerCase();
 
     final visibleIndices = <int>[];
@@ -286,7 +294,7 @@ class _TafsirScreenState extends State<TafsirScreen> {
                     ),
                     Expanded(
                       child: Text(
-                        'Tafsir',
+                        loc.tafsirTitleShort,
                         style: GoogleFonts.cormorantGaramond(
                           fontSize: 32,
                           fontWeight: FontWeight.w700,
@@ -360,7 +368,7 @@ class _TafsirScreenState extends State<TafsirScreen> {
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: Text(
-                              _editions[i].label,
+                              editionLabels[i],
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                 fontSize: 12.5,
@@ -399,7 +407,7 @@ class _TafsirScreenState extends State<TafsirScreen> {
                               color: colors.textPrimary, fontSize: 14),
                           cursorColor: colors.goldAccent,
                           decoration: InputDecoration(
-                            hintText: 'N° de verset ou mot-clé...',
+                            hintText: loc.verseSearchHint,
                             hintStyle: TextStyle(
                               color: colors.textSecondary.withValues(alpha: 0.8),
                               fontSize: 13.5,
@@ -446,7 +454,7 @@ class _TafsirScreenState extends State<TafsirScreen> {
                                   TextButton(
                                     onPressed: _loadData,
                                     child: Text(
-                                      'Réessayer',
+                                      loc.retryLabel,
                                       style:
                                           TextStyle(color: colors.goldAccent),
                                     ),
@@ -458,7 +466,7 @@ class _TafsirScreenState extends State<TafsirScreen> {
                         : visibleIndices.isEmpty
                             ? Center(
                                 child: Text(
-                                  'Aucun verset correspondant.',
+                                  loc.noMatchingVerse,
                                   style: TextStyle(color: colors.textSecondary),
                                 ),
                               )
@@ -474,7 +482,7 @@ class _TafsirScreenState extends State<TafsirScreen> {
                                   final verseNum = i + 1;
                                   final verse = _verses[i];
                                   final tafsirText = _tafsirMap[verseNum] ??
-                                      'Tafsir non disponible pour ce verset.';
+                                      loc.tafsirUnavailableForVerse;
                                   return _buildVerseTafsirCard(
                                     context,
                                     verseNum: verseNum,
@@ -501,6 +509,7 @@ class _TafsirScreenState extends State<TafsirScreen> {
     required String tafsir,
     required bool isRtl,
   }) {
+    final loc = AppLocalizations.of(context)!;
     final colors = context.appColors;
     return SurfaceCard(
       borderRadius: 24,
@@ -521,7 +530,7 @@ class _TafsirScreenState extends State<TafsirScreen> {
                   ),
                 ),
                 child: Text(
-                  'Verset $verseNum',
+                  loc.verseNumberLabel(verseNum),
                   style: TextStyle(
                     color: colors.goldAccent,
                     fontSize: 11.5,
@@ -532,7 +541,7 @@ class _TafsirScreenState extends State<TafsirScreen> {
               const Spacer(),
               IconButton(
                 visualDensity: VisualDensity.compact,
-                tooltip: 'Copier',
+                tooltip: loc.copyTooltip,
                 icon: Icon(
                   LucideIcons.copy,
                   size: 16,
@@ -542,11 +551,11 @@ class _TafsirScreenState extends State<TafsirScreen> {
                   Clipboard.setData(
                     ClipboardData(
                       text:
-                          'Sourate $_surahId · Verset $verseNum\n$arabic\n\n$french\n\nTafsir :\n$tafsir',
+                          '${loc.surahVerseLabel(loc.surahNumberLabel('$_surahId'), verseNum)}\n$arabic\n\n$french\n\n${loc.tafsirTitleShort} :\n$tafsir',
                     ),
                   );
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Verset et Tafsir copiés')),
+                    SnackBar(content: Text(loc.verseAndTafsirCopiedSnack)),
                   );
                 },
               ),
@@ -582,7 +591,7 @@ class _TafsirScreenState extends State<TafsirScreen> {
                   color: colors.emeraldAccent, size: 15),
               const SizedBox(width: 7),
               Text(
-                'TAFSIR',
+                loc.tafsirCapsHeader,
                 style: TextStyle(
                   color: colors.emeraldAccent,
                   fontSize: 11,

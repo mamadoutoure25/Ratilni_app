@@ -7,6 +7,8 @@ import '../../services/alphabet_service.dart';
 import '../../services/arabic_tts_service.dart';
 import '../widgets/glass_box.dart';
 import 'letter_detail_screen.dart';
+import '../../utils/l10n/app_localizations.dart';
+
 
 class ArabicLearningScreen extends StatefulWidget {
   final int initialTab;
@@ -98,6 +100,8 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
   }
 
   Widget _buildHeader() {
+    final loc = AppLocalizations.of(context)!;
+
     final colors = context.appColors;
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 10),
@@ -119,7 +123,7 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Apprendre à lire',
+                  loc.learnToRead,
                   style: GoogleFonts.cormorantGaramond(
                     fontSize: 30,
                     height: 1.05,
@@ -128,7 +132,7 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
                   ),
                 ),
                 Text(
-                  '28 lettres, voyelles et assemblage',
+                  loc.letters,
                   style: TextStyle(
                     color: colors.textSecondary,
                     fontSize: 12.5,
@@ -152,7 +156,7 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
                 ),
                 const SizedBox(width: 6),
                 Text(
-                  _slowSpeech ? 'Lent' : 'Normal',
+                  _slowSpeech ? loc.slow : loc.normal,
                   style: TextStyle(
                     color: colors.goldBright,
                     fontSize: 12,
@@ -168,11 +172,12 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
   }
 
   Widget _buildTabBar() {
+    final loc = AppLocalizations.of(context)!;
     final colors = context.appColors;
     final tabs = [
-      (LucideIcons.grid2x2, 'Alphabet'),
-      (LucideIcons.sparkles, 'Voyelles'),
-      (LucideIcons.layers, 'Assemblage'),
+      (LucideIcons.grid2x2, loc.alphabet),
+      (LucideIcons.sparkles, loc.vowels),
+      (LucideIcons.layers, loc.assembly),
     ];
 
     return Padding(
@@ -228,6 +233,7 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
   // ───────────────────────── ONGLET 1 : ALPHABET ─────────────────────────
 
   Widget _buildAlphabetTab() {
+    final loc = AppLocalizations.of(context)!;
     final colors = context.appColors;
     final filtered = _onlyNonConnectors
         ? _letters.where((l) => l.nonConnector).toList()
@@ -245,13 +251,13 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
                 Row(
                   children: [
                     _FilterChip(
-                      label: 'Toutes (28)',
+                      label: loc.allLetters,
                       selected: !_onlyNonConnectors,
                       onTap: () => setState(() => _onlyNonConnectors = false),
                     ),
                     const SizedBox(width: 10),
                     _FilterChip(
-                      label: 'Non-liantes (6)',
+                      label: loc.nonConnectors,
                       selected: _onlyNonConnectors,
                       onTap: () => setState(() => _onlyNonConnectors = true),
                     ),
@@ -260,8 +266,8 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
                 const SizedBox(height: 10),
                 Text(
                   _onlyNonConnectors
-                      ? 'Ces 6 lettres (ا, د, ذ, ر, ز, و) ne s\'attachent jamais à la lettre suivante.'
-                      : 'Touchez une lettre pour voir ses 4 positions, ses voyelles et l\'écouter.',
+                      ? loc.nonConnectingLettersRule
+                      : loc.tapLetterHint,
                   style: TextStyle(
                     color: colors.textSecondary,
                     fontSize: 12.5,
@@ -380,6 +386,7 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
 
   Widget _buildVowelsTab() {
     final colors = context.appColors;
+    final loc = AppLocalizations.of(context)!;
     if (_letters.isEmpty) return const SizedBox.shrink();
     final letter = _letters[_selectedLetterIndex];
 
@@ -388,7 +395,7 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 36),
       children: [
         Text(
-          'Choisissez une lettre pour tester toutes ses voyelles :',
+          loc.chooseLetterVowelsPrompt,
           style: TextStyle(color: colors.textSecondary, fontSize: 12.5),
         ),
         const SizedBox(height: 10),
@@ -438,43 +445,43 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
         ),
         const SizedBox(height: 20),
         _buildVowelGroup(
-          title: 'Voyelles courtes (Harakat / التشكيل)',
-          subtitle: 'Caractères combinants placés au-dessus ou en dessous.',
+          title: loc.shortVowelsTitle,
+          subtitle: loc.shortVowelsSubtitle,
           items: [
-            (letter.vowels.fatha, 'Fatha (ـَ)', 'Son [a] court'),
-            (letter.vowels.kasra, 'Kasra (ـِ)', 'Son [i] court'),
-            (letter.vowels.damma, 'Damma (ـُ)', 'Son [ou] court'),
-            (letter.vowels.sukun, 'Sukun (ـْ)', 'Consonne sèche'),
+            (letter.vowels.fatha, loc.fathaLabel, loc.fathaSound),
+            (letter.vowels.kasra, loc.kasraLabel, loc.kasraSound),
+            (letter.vowels.damma, loc.dammaLabel, loc.dammaSound),
+            (letter.vowels.sukun, loc.sukunLabel, loc.sukunSound),
           ],
         ),
         const SizedBox(height: 18),
         _buildVowelGroup(
-          title: 'Voyelles longues (Madd — Niveau 2)',
-          subtitle: 'Allongement du son avec ا, ي ou و.',
+          title: loc.longVowelsTitle,
+          subtitle: loc.longVowelsSubtitle,
           items: [
-            (letter.madd.alif, 'Madd Alif', 'Son [ā] long'),
-            (letter.madd.ya, 'Madd Ya', 'Son [ī] long'),
-            (letter.madd.waw, 'Madd Waw', 'Son [ū] long'),
+            (letter.madd.alif, loc.maddAlifLabel, loc.maddAlifSound),
+            (letter.madd.ya, loc.maddYaLabel, loc.maddYaSound),
+            (letter.madd.waw, loc.maddWawLabel, loc.maddWawSound),
           ],
         ),
         const SizedBox(height: 18),
         _buildVowelGroup(
-          title: 'Tanween (Double voyelle finale)',
-          subtitle: 'Ajoute un son nasal [n] en fin de mot.',
+          title: loc.tanweenTitle,
+          subtitle: loc.tanweenSubtitle,
           items: [
-            (letter.tanween.fathatan, 'Fathatan (ـً)', 'Son [an]'),
-            (letter.tanween.kasratan, 'Kasratan (ـٍ)', 'Son [in]'),
-            (letter.tanween.dammatan, 'Dammatan (ـٌ)', 'Son [oun]'),
+            (letter.tanween.fathatan, loc.fathatanLabel, loc.fathatanSound),
+            (letter.tanween.kasratan, loc.kasratanLabel, loc.kasratanSound),
+            (letter.tanween.dammatan, loc.dammatanLabel, loc.dammatanSound),
           ],
         ),
         const SizedBox(height: 18),
         _buildVowelGroup(
-          title: 'Shadda (ـّ — Consonne doublée)',
-          subtitle: 'Double l\'appui sur la consonne.',
+          title: loc.shaddaTitle,
+          subtitle: loc.shaddaSubtitle,
           items: [
-            (letter.shadda.fatha, 'Shadda + Fatha', 'Double + [a]'),
-            (letter.shadda.kasra, 'Shadda + Kasra', 'Double + [i]'),
-            (letter.shadda.damma, 'Shadda + Damma', 'Double + [ou]'),
+            (letter.shadda.fatha, loc.shaddaFathaLabel, loc.shaddaFathaSound),
+            (letter.shadda.kasra, loc.shaddaKasraLabel, loc.shaddaKasraSound),
+            (letter.shadda.damma, loc.shaddaDammaLabel, loc.shaddaDammaSound),
           ],
         ),
       ],
@@ -593,6 +600,7 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
   // ───────────────────────── ONGLET 3 : ASSEMBLAGE ─────────────────────────
 
   Widget _buildAssemblyTab() {
+    final loc = AppLocalizations.of(context)!;
     final colors = context.appColors;
     final words = _wordLevelFilter == 0
         ? kReadingWords
@@ -605,7 +613,7 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
         _buildCustomAssembler(),
         const SizedBox(height: 22),
         Text(
-          'Mots progressifs (Syllabes → Mot attaché)',
+          loc.progressiveWordsTitle,
           style: TextStyle(
             color: colors.goldAccent,
             fontSize: 15,
@@ -619,14 +627,14 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
           child: Row(
             children: [
               _FilterChip(
-                label: 'Tous',
+                label: loc.allFilter,
                 selected: _wordLevelFilter == 0,
                 onTap: () => setState(() => _wordLevelFilter = 0),
               ),
               for (int lvl = 1; lvl <= 5; lvl++) ...[
                 const SizedBox(width: 8),
                 _FilterChip(
-                  label: 'Niveau $lvl',
+                  label: loc.levelLabel(lvl),
                   selected: _wordLevelFilter == lvl,
                   onTap: () => setState(() => _wordLevelFilter = lvl),
                 ),
@@ -663,7 +671,7 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(
-                          'Niveau ${word.level}',
+                          loc.levelLabel(word.level),
                           style: TextStyle(
                             color: colors.goldAccent,
                             fontSize: 11,
@@ -692,7 +700,7 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
                               ),
                               const SizedBox(width: 6),
                               Text(
-                                'Écouter le mot',
+                                loc.listenWord,
                                 style: TextStyle(
                                   color: colors.background,
                                   fontSize: 12,
@@ -707,7 +715,7 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
                   ),
                   const SizedBox(height: 14),
                   Text(
-                    'Étape 1 — Touchez chaque syllabe :',
+                    loc.step1TapSyllables,
                     style: TextStyle(
                       color: colors.textSecondary,
                       fontSize: 12,
@@ -881,7 +889,7 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
                                 ),
                                 const SizedBox(width: 8),
                                 Text(
-                                  'Étape 2 — Assembler le mot',
+                                  loc.step2AssembleWord,
                                   style: TextStyle(
                                     color: colors.goldBright,
                                     fontWeight: FontWeight.w600,
@@ -902,13 +910,14 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
   }
 
   Widget _buildCustomAssembler() {
+    final loc = AppLocalizations.of(context)!;
     final colors = context.appColors;
     final assembled = _customSyllables.join();
     final vowelOptions = [
-      ('fatha', 'Fatha (ـَ)'),
-      ('kasra', 'Kasra (ـِ)'),
-      ('damma', 'Damma (ـُ)'),
-      ('sukun', 'Sukun (ـْ)'),
+      ('fatha', loc.fathaLabel),
+      ('kasra', loc.kasraLabel),
+      ('damma', loc.dammaLabel),
+      ('sukun', loc.sukunLabel),
     ];
 
     return GlassBox(
@@ -924,7 +933,7 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
                   color: colors.goldAccent, size: 18),
               const SizedBox(width: 8),
               Text(
-                'Atelier d\'assemblage libre',
+                loc.freeAssemblerTitle,
                 style: TextStyle(
                   color: colors.goldAccent,
                   fontSize: 15,
@@ -935,7 +944,7 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
           ),
           const SizedBox(height: 6),
           Text(
-            'Choisissez une voyelle puis ajoutez des lettres pour voir le mot se former.',
+            loc.freeAssemblerSubtitle,
             style: TextStyle(color: colors.textSecondary, fontSize: 12),
           ),
           const SizedBox(height: 12),
@@ -956,18 +965,18 @@ class _ArabicLearningScreenState extends State<ArabicLearningScreen> {
                     onPressed: () => _speak(assembled),
                     icon: Icon(LucideIcons.volume2,
                         color: colors.goldAccent),
-                    tooltip: 'Lire',
+                    tooltip: loc.speakTooltip,
                   ),
                   IconButton(
                     onPressed: () => setState(() => _customSyllables.clear()),
                     icon: Icon(LucideIcons.trash2,
                         color: colors.textSecondary, size: 18),
-                    tooltip: 'Effacer',
+                    tooltip: loc.clearTooltip,
                   ),
                 ],
                 Expanded(
                   child: Text(
-                    assembled.isEmpty ? 'Touchez des lettres ci-dessous' : assembled,
+                    assembled.isEmpty ? loc.tapLettersBelowHint : assembled,
                     textAlign: assembled.isEmpty ? TextAlign.center : TextAlign.right,
                     textDirection:
                         assembled.isEmpty ? TextDirection.ltr : TextDirection.rtl,

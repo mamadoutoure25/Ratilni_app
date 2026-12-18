@@ -8,6 +8,7 @@ import '../../core/theme.dart';
 import '../widgets/glass_box.dart';
 import '../widgets/modern_cards.dart';
 import 'player_screen.dart';
+import '../../utils/l10n/app_localizations.dart';
 
 class SurahsScreen extends StatefulWidget {
   const SurahsScreen({super.key});
@@ -17,8 +18,6 @@ class SurahsScreen extends StatefulWidget {
 }
 
 class _SurahsScreenState extends State<SurahsScreen> {
-  static const _tabs = ['Toutes', 'Mekkoises', 'Médinoises'];
-
   final TextEditingController _searchController = TextEditingController();
   String _searchQuery = '';
   int _selectedTabIndex = 0;
@@ -32,6 +31,7 @@ class _SurahsScreenState extends State<SurahsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     final provider = context.watch<AppProvider>();
     final colors = context.appColors;
     final query = _searchQuery.trim().toLowerCase();
@@ -67,7 +67,7 @@ class _SurahsScreenState extends State<SurahsScreen> {
                       ),
                     Expanded(
                       child: Text(
-                        'Sourates',
+                        loc.navSurahs,
                         style: GoogleFonts.cormorantGaramond(
                           fontSize: 34,
                           fontWeight: FontWeight.w700,
@@ -178,6 +178,7 @@ class _SurahsScreenState extends State<SurahsScreen> {
   }
 
   Widget _buildSearch() {
+    final loc = AppLocalizations.of(context)!;
     final colors = context.appColors;
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
@@ -195,7 +196,7 @@ class _SurahsScreenState extends State<SurahsScreen> {
                 style: TextStyle(color: colors.textPrimary, fontSize: 15),
                 cursorColor: colors.goldAccent,
                 decoration: InputDecoration(
-                  hintText: 'Nom ou numéro de sourate',
+                  hintText: loc.searchSurahHint,
                   hintStyle: TextStyle(
                     color: colors.textSecondary.withValues(alpha: 0.8),
                     fontSize: 14,
@@ -220,6 +221,8 @@ class _SurahsScreenState extends State<SurahsScreen> {
   }
 
   Widget _buildSegmentedTabs() {
+    final loc = AppLocalizations.of(context)!;
+    final tabs = [loc.allFilter, loc.makkiTab, loc.madaniTab];
     final colors = context.appColors;
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 14, 20, 4),
@@ -231,7 +234,7 @@ class _SurahsScreenState extends State<SurahsScreen> {
           border: Border.all(color: colors.borderSubtle),
         ),
         child: Row(
-          children: List.generate(_tabs.length, (i) {
+          children: List.generate(tabs.length, (i) {
             final selected = _selectedTabIndex == i;
             return Expanded(
               child: GestureDetector(
@@ -246,7 +249,7 @@ class _SurahsScreenState extends State<SurahsScreen> {
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: Text(
-                    _tabs[i],
+                    tabs[i],
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 13,
@@ -266,6 +269,7 @@ class _SurahsScreenState extends State<SurahsScreen> {
   }
 
   Widget _buildEmpty() {
+    final loc = AppLocalizations.of(context)!;
     final colors = context.appColors;
     return Center(
       child: Column(
@@ -284,7 +288,7 @@ class _SurahsScreenState extends State<SurahsScreen> {
           ),
           const SizedBox(height: 16),
           Text(
-            'Aucune sourate trouvée',
+            loc.noSurahFound,
             style: TextStyle(
               color: colors.textPrimary,
               fontSize: 16,
@@ -293,7 +297,7 @@ class _SurahsScreenState extends State<SurahsScreen> {
           ),
           const SizedBox(height: 4),
           Text(
-            'Essayez un autre nom ou un autre numéro.',
+            loc.tryAnotherSearch,
             style: TextStyle(color: colors.textSecondary, fontSize: 13),
           ),
         ],

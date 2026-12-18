@@ -2,6 +2,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class StorageService {
   static const String _keyFavorites = 'favorites';
+  static const String _keyFavoriteReciters = 'favorite_reciters';
   static const String _keyLastReciterId = 'last_reciter_id';
 
   Future<List<int>> getFavorites() async {
@@ -22,6 +23,27 @@ class StorageService {
       favorites.add(idStr);
     }
     await prefs.setStringList(_keyFavorites, favorites);
+  }
+
+  Future<List<int>> getFavoriteReciters() async {
+    final prefs = await SharedPreferences.getInstance();
+    final List<String>? favorites = prefs.getStringList(_keyFavoriteReciters);
+    if (favorites == null) return [];
+    return favorites.map((e) => int.parse(e)).toList();
+  }
+
+  Future<void> toggleFavoriteReciter(int reciterId) async {
+    final prefs = await SharedPreferences.getInstance();
+    final List<String> favorites =
+        prefs.getStringList(_keyFavoriteReciters) ?? [];
+
+    final idStr = reciterId.toString();
+    if (favorites.contains(idStr)) {
+      favorites.remove(idStr);
+    } else {
+      favorites.add(idStr);
+    }
+    await prefs.setStringList(_keyFavoriteReciters, favorites);
   }
 
   Future<int?> getLastReciterId() async {

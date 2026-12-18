@@ -30,7 +30,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-
+  flutter_localizations:
+    sdk: flutter
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   # Pour les icônes de style iOS
@@ -40,6 +41,8 @@ dependencies:
   just_audio: ^0.10.6
   provider: ^6.1.5+1
   shared_preferences: ^2.5.5
+
+  intl: any  #pour la traduction
   google_fonts: ^8.1.0
   lucide_icons_flutter: ^3.1.22
   just_audio_background: ^0.0.1-beta.17
@@ -47,10 +50,13 @@ dependencies:
   dio: ^5.11.1
   audiotags: ^1.4.5
   flutter_tts: ^4.2.5
-
+  freezed_annotation: 2.4.4
+  home_widget: ^0.11.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
+
+  freezed: 2.5.8
 
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is
@@ -68,10 +74,13 @@ dependency_overrides:
 # The following section is specific to Flutter packages.
 flutter:
 
+
+
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+  generate: true
 
   # To add assets to your application, add an assets section, like this:
   assets:

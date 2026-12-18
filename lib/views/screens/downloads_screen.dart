@@ -9,6 +9,7 @@ import '../../services/download_service.dart';
 import '../widgets/glass_box.dart';
 import '../widgets/modern_cards.dart';
 import 'player_screen.dart';
+import '../../utils/l10n/app_localizations.dart';
 
 class DownloadsScreen extends StatefulWidget {
   const DownloadsScreen({super.key});
@@ -39,12 +40,13 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
   }
 
   Future<void> _confirmDelete(DownloadItem item) async {
+    final loc = AppLocalizations.of(context)!;
     final colors = context.appColors;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         title: Text(
-          'Supprimer le téléchargement ?',
+          loc.deleteDownloadTitle,
           style: GoogleFonts.cormorantGaramond(
             fontSize: 24,
             fontWeight: FontWeight.w700,
@@ -52,19 +54,19 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
           ),
         ),
         content: Text(
-          '${item.surahName} (${item.reciterName}) ne sera plus disponible hors ligne.',
+          loc.deleteDownloadMessage(item.surahName, item.reciterName),
           style: TextStyle(color: colors.textSecondary, height: 1.4),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: Text('Annuler',
+            child: Text(loc.cancel,
                 style: TextStyle(color: colors.textSecondary)),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Supprimer',
-                style: TextStyle(color: Colors.redAccent)),
+            child: Text(loc.delete,
+                style: const TextStyle(color: Colors.redAccent)),
           ),
         ],
       ),
@@ -76,13 +78,14 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
   }
 
   Future<void> _deleteDownload(DownloadItem item) async {
+    final loc = AppLocalizations.of(context)!;
     await _downloadService.deleteDownload(item.surahId, item.reciterId);
     await _loadDownloads();
 
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('${item.surahName} supprimée.'),
+          content: Text(loc.downloadDeletedSnack(item.surahName)),
         ),
       );
     }
@@ -108,6 +111,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     final colors = context.appColors;
     return Scaffold(
       backgroundColor: colors.background,
@@ -127,7 +131,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
                     ),
                     Expanded(
                       child: Text(
-                        'Hors-ligne',
+                        loc.offlineTitle,
                         style: GoogleFonts.cormorantGaramond(
                           fontSize: 32,
                           fontWeight: FontWeight.w700,
@@ -174,6 +178,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
   }
 
   Widget _buildEmptyState() {
+    final loc = AppLocalizations.of(context)!;
     final colors = context.appColors;
     return Center(
       child: Padding(
@@ -200,7 +205,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
             ),
             const SizedBox(height: 24),
             Text(
-              'Aucune sourate téléchargée',
+              loc.noDownloadsTitle,
               textAlign: TextAlign.center,
               style: GoogleFonts.cormorantGaramond(
                 fontSize: 26,
@@ -210,7 +215,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
             ),
             const SizedBox(height: 8),
             Text(
-              'Téléchargez des sourates depuis le lecteur pour les écouter sans connexion.',
+              loc.noDownloadsSubtitle,
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: colors.textSecondary,
@@ -240,6 +245,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
   }
 
   Widget _buildCard(DownloadItem item) {
+    final loc = AppLocalizations.of(context)!;
     final colors = context.appColors;
     final cover =
         CoverHelper.getCoverForSurah(item.surahId) ?? 'assets/images/fond.png';
@@ -250,7 +256,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
       surahId: item.surahId,
       title: item.surahName,
       subtitle: item.reciterName,
-      badgeText: 'Hors-ligne',
+      badgeText: loc.offlineTitle,
       badgeColor: colors.emeraldAccent,
       coverAsset: cover,
       isPlaying: isCurrent,

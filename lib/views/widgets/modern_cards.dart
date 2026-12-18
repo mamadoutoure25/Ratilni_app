@@ -967,6 +967,8 @@ class ReciterGridCard extends StatelessWidget {
   final String name;
   final int surahTotal;
   final bool isSelected;
+  final bool isFavorite;
+  final VoidCallback? onFavoriteTap;
   final VoidCallback onTap;
 
   const ReciterGridCard({
@@ -974,6 +976,8 @@ class ReciterGridCard extends StatelessWidget {
     required this.name,
     required this.surahTotal,
     required this.isSelected,
+    this.isFavorite = false,
+    this.onFavoriteTap,
     required this.onTap,
   });
 
@@ -1016,20 +1020,53 @@ class ReciterGridCard extends StatelessWidget {
                   ),
                 ),
               ),
-              if (isSelected)
-                Container(
-                  width: 28,
-                  height: 28,
-                  decoration: BoxDecoration(
-                    gradient: colors.goldGradient,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(
-                    LucideIcons.check,
-                    color: colors.background,
-                    size: 15,
-                  ),
-                ),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (onFavoriteTap != null)
+                    GestureDetector(
+                      onTap: onFavoriteTap,
+                      child: Container(
+                        width: 30,
+                        height: 30,
+                        decoration: BoxDecoration(
+                          color: isFavorite
+                              ? colors.goldAccent.withValues(alpha: 0.14)
+                              : colors.surfaceElevated,
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: isFavorite
+                                ? colors.goldBorder
+                                : colors.borderSubtle,
+                          ),
+                        ),
+                        child: Icon(
+                          isFavorite ? Icons.favorite : LucideIcons.heart,
+                          color: isFavorite
+                              ? colors.goldAccent
+                              : colors.textSecondary,
+                          size: 14,
+                        ),
+                      ),
+                    ),
+                  if (isSelected) ...[
+                    const SizedBox(width: 6),
+                    Container(
+                      width: 28,
+                      height: 28,
+                      decoration: BoxDecoration(
+                        gradient: colors.goldGradient,
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(
+                        LucideIcons.check,
+                        color: colors.background,
+                        size: 15,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
             ],
           ),
           const Spacer(),

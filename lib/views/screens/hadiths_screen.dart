@@ -9,6 +9,7 @@ import '../../models/hadith_model.dart';
 import '../widgets/glass_box.dart';
 import '../widgets/modern_cards.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../utils/l10n/app_localizations.dart';
 
 class HadithsScreen extends StatefulWidget {
   const HadithsScreen({super.key});
@@ -48,7 +49,7 @@ class _HadithsScreenState extends State<HadithsScreen> {
     } catch (e) {
       if (!mounted) return;
       setState(() => _isLoading = false);
-      _showError('Erreur lors du chargement des Hadiths.');
+      _showError(AppLocalizations.of(context)!.hadithsLoadError);
     }
   }
 
@@ -70,7 +71,7 @@ class _HadithsScreenState extends State<HadithsScreen> {
     } catch (e) {
       if (!mounted) return;
       setState(() => _isLoading = false);
-      _showError('Aucun résultat ou erreur de connexion.');
+      _showError(AppLocalizations.of(context)!.hadithsSearchError);
     }
   }
 
@@ -86,6 +87,7 @@ class _HadithsScreenState extends State<HadithsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     final hasCurrentSurah = context.watch<AppProvider>().currentSurah != null;
     final colors = context.appColors;
 
@@ -100,7 +102,7 @@ class _HadithsScreenState extends State<HadithsScreen> {
               Padding(
                 padding: const EdgeInsets.fromLTRB(24, 12, 24, 0),
                 child: Text(
-                  'Hadiths',
+                  loc.navHadiths,
                   style: GoogleFonts.cormorantGaramond(
                     fontSize: 34,
                     fontWeight: FontWeight.w700,
@@ -121,7 +123,7 @@ class _HadithsScreenState extends State<HadithsScreen> {
                     decoration: InputDecoration(
                       icon: Icon(LucideIcons.search,
                           color: colors.goldAccent, size: 19),
-                      hintText: 'Rechercher un thème (ex: jeûne...)',
+                      hintText: loc.searchHadithHint,
                       hintStyle: TextStyle(
                         color: colors.textSecondary.withValues(alpha: 0.75),
                         fontSize: 14,
@@ -153,7 +155,7 @@ class _HadithsScreenState extends State<HadithsScreen> {
                     : _hadiths.isEmpty
                         ? Center(
                             child: Text(
-                              'Aucun Hadith trouvé.',
+                              loc.noHadithFound,
                               style: TextStyle(
                                 color: colors.textSecondary
                                     .withValues(alpha: 0.8),
@@ -185,6 +187,7 @@ class _HadithsScreenState extends State<HadithsScreen> {
   }
 
   Widget _buildHadithCard(Hadith hadith) {
+    final loc = AppLocalizations.of(context)!;
     final colors = context.appColors;
     return SurfaceCard(
       borderRadius: 26,
@@ -219,7 +222,7 @@ class _HadithsScreenState extends State<HadithsScreen> {
               const Spacer(),
               IconButton(
                 visualDensity: VisualDensity.compact,
-                tooltip: 'Copier le hadith',
+                tooltip: loc.copyHadithTooltip,
                 icon: Icon(
                   LucideIcons.copy,
                   size: 17,
@@ -230,7 +233,7 @@ class _HadithsScreenState extends State<HadithsScreen> {
                     ClipboardData(text: '${hadith.title}\n\n${hadith.text}'),
                   );
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Hadith copié')),
+                    SnackBar(content: Text(loc.hadithCopiedSnack)),
                   );
                 },
               ),
@@ -304,7 +307,7 @@ class _HadithsScreenState extends State<HadithsScreen> {
                 Icon(LucideIcons.info, color: colors.goldAccent, size: 15),
                 const SizedBox(width: 8),
                 Text(
-                  'Explication',
+                  loc.explanationLabel,
                   style: TextStyle(
                     color: colors.textPrimary.withValues(alpha: 0.9),
                     fontWeight: FontWeight.w700,

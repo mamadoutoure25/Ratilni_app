@@ -10,6 +10,7 @@ import '../../core/theme.dart';
 import '../../core/api_client.dart';
 import '../../core/cover_helper.dart';
 import '../../services/download_service.dart';
+import '../../utils/l10n/app_localizations.dart';
 
 class PlayerScreen extends StatefulWidget {
   const PlayerScreen({super.key});
@@ -64,14 +65,15 @@ class _PlayerScreenState extends State<PlayerScreen> {
 
   Future<void> _handleDownload(
       BuildContext context, AppProvider provider) async {
+    final loc = AppLocalizations.of(context)!;
     final surah = provider.currentSurah;
     final reciter = provider.currentReciter;
     if (surah == null || reciter == null) return;
 
     if (_downloadService.isDownloaded(_downloads, surah.id, reciter.id)) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-            content: Text('Déjà téléchargé !'),
+        SnackBar(
+            content: Text(loc.alreadyDownloadedSnack),
             backgroundColor: Colors.orange),
       );
       return;
@@ -97,15 +99,15 @@ class _PlayerScreenState extends State<PlayerScreen> {
       await _loadDownloads();
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-              content: Text('Téléchargement terminé !'),
+          SnackBar(
+              content: Text(loc.downloadCompleteSnack),
               backgroundColor: Colors.green),
         );
       }
     } else if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-            content: Text('Erreur de téléchargement'),
+        SnackBar(
+            content: Text(loc.downloadErrorSnack),
             backgroundColor: Colors.red),
       );
     }
@@ -181,6 +183,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
   // ───────────────────────── Haut de l'écran ─────────────────────────
 
   Widget _buildTopBar(String? surahName) {
+    final loc = AppLocalizations.of(context)!;
     final colors = context.appColors;
     return Padding(
       padding: const EdgeInsets.fromLTRB(8, 4, 8, 0),
@@ -195,7 +198,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
             child: Column(
               children: [
                 Text(
-                  'En lecture',
+                  loc.nowPlayingLabel,
                   style: TextStyle(
                     fontSize: 12,
                     color: colors.textSecondary,
@@ -203,7 +206,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  surahName ?? 'Sélectionnez une sourate',
+                  surahName ?? loc.selectSurahPlaceholder,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: GoogleFonts.cormorantGaramond(
@@ -223,6 +226,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
   }
 
   Widget _buildModeSwitch() {
+    final loc = AppLocalizations.of(context)!;
     final colors = context.appColors;
     Widget item(String label, bool selected, VoidCallback onTap) {
       return GestureDetector(
@@ -258,9 +262,9 @@ class _PlayerScreenState extends State<PlayerScreen> {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            item('Texte', _showLiveLyrics,
+            item(loc.textModeLabel, _showLiveLyrics,
                     () => setState(() => _showLiveLyrics = true)),
-            item('Pochette', !_showLiveLyrics,
+            item(loc.coverModeLabel, !_showLiveLyrics,
                     () => setState(() => _showLiveLyrics = false)),
           ],
         ),
@@ -301,6 +305,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
   // ───────────────────────── Infos, progression, contrôles ─────────────────────────
 
   Widget _buildTrackInfo(AppProvider provider, dynamic surah, dynamic reciter) {
+    final loc = AppLocalizations.of(context)!;
     final colors = context.appColors;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 28),
@@ -312,7 +317,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  surah?.name ?? 'Aucune sourate',
+                  surah?.name ?? loc.noSurahPlaceholder,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: GoogleFonts.cormorantGaramond(
@@ -324,7 +329,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  reciter?.name ?? 'Sélectionnez un récitateur',
+                  reciter?.name ?? loc.selectReciterPlaceholder,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
@@ -496,6 +501,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
 
   Widget _buildBottomActions(
       BuildContext context, AppProvider provider, dynamic audioService) {
+    final loc = AppLocalizations.of(context)!;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 28),
       child: Row(
@@ -504,7 +510,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
         children: [
           _buildActionItem(
             LucideIcons.gauge,
-            'Vitesse ${_currentSpeed}x',
+            loc.speedLabel('$_currentSpeed'),
             highlighted: _currentSpeed != 1.0,
             onTap: () {
               setState(() {
@@ -526,12 +532,12 @@ class _PlayerScreenState extends State<PlayerScreen> {
           _buildDownloadButton(context, provider),
           _buildActionItem(
             LucideIcons.timer,
-            'Minuterie',
-            onTap: () => _showComingSoon(context, 'La minuterie'),
+            loc.timerLabel,
+            onTap: () => _showComingSoon(context, loc.timerFeatureName),
           ),
           _buildActionItem(
             LucideIcons.fileText,
-            'Traduction',
+            loc.translationLabel,
             onTap: () {
               final surah = provider.currentSurah;
               if (surah == null) return;
@@ -549,11 +555,12 @@ class _PlayerScreenState extends State<PlayerScreen> {
   }
 
   void _showComingSoon(BuildContext context, String feature) {
+    final loc = AppLocalizations.of(context)!;
     final colors = context.appColors;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          '$feature sera disponible prochainement.',
+          loc.comingSoonMessage(feature),
           style: TextStyle(color: colors.background),
         ),
         backgroundColor: colors.goldAccent,
@@ -607,12 +614,13 @@ class _PlayerScreenState extends State<PlayerScreen> {
   }
 
   Widget _buildDownloadButton(BuildContext context, AppProvider provider) {
+    final loc = AppLocalizations.of(context)!;
     final colors = context.appColors;
     final surah = provider.currentSurah;
     final reciter = provider.currentReciter;
 
     if (surah == null || reciter == null) {
-      return _buildActionItem(LucideIcons.download, 'Télécharger');
+      return _buildActionItem(LucideIcons.download, loc.downloadLabel);
     }
 
     final isDownloaded =
@@ -654,7 +662,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
 
     return _buildActionItem(
       isDownloaded ? LucideIcons.checkCircle : LucideIcons.download,
-      isDownloaded ? 'Téléchargé' : 'Télécharger',
+      isDownloaded ? loc.downloadedLabel : loc.downloadLabel,
       highlighted: isDownloaded,
       onTap: () => _handleDownload(context, provider),
     );
@@ -712,6 +720,7 @@ class _LyricsModalState extends State<LyricsModal> {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     final colors = context.appColors;
     return Container(
       height: MediaQuery.of(context).size.height * 0.75,
@@ -735,7 +744,7 @@ class _LyricsModalState extends State<LyricsModal> {
             child: Row(
               children: [
                 Text(
-                  'Texte et traduction',
+                  loc.textAndTranslationTitle,
                   style: GoogleFonts.cormorantGaramond(
                     fontSize: 26,
                     fontWeight: FontWeight.w700,
@@ -764,7 +773,7 @@ class _LyricsModalState extends State<LyricsModal> {
                           ),
                         ),
                         child: Text(
-                          'Tafsir',
+                          loc.tafsirTitleShort,
                           style: TextStyle(
                             color: _showTafsir
                                 ? colors.background
@@ -806,7 +815,7 @@ class _LyricsModalState extends State<LyricsModal> {
                 : _verses.isEmpty
                 ? Center(
               child: Text(
-                'Textes non disponibles',
+                loc.textsUnavailable,
                 style: TextStyle(color: colors.textSecondary),
               ),
             )
@@ -838,7 +847,7 @@ class _LyricsModalState extends State<LyricsModal> {
                           ),
                         ),
                         child: Text(
-                          'Verset $verseNum',
+                          loc.verseNumberLabel(verseNum),
                           style: TextStyle(
                             color: colors.goldAccent,
                             fontSize: 11.5,
@@ -858,6 +867,19 @@ class _LyricsModalState extends State<LyricsModal> {
                         height: 1.7,
                       ),
                     ),
+                    if ((verse['ph'] ?? '').isNotEmpty) ...[
+                      const SizedBox(height: 8),
+                      Text(
+                        verse['ph']!,
+                        style: GoogleFonts.cormorantGaramond(
+                          color: colors.textPrimary.withValues(alpha: 0.88),
+                          fontSize: 18,
+                          fontStyle: FontStyle.italic,
+                          fontWeight: FontWeight.w600,
+                          height: 1.4,
+                        ),
+                      ),
+                    ],
                     const SizedBox(height: 10),
                     Text(
                       verse['fr'] ?? '',
@@ -882,7 +904,7 @@ class _LyricsModalState extends State<LyricsModal> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'TAFSIR · AL-MUKHTASAR',
+                              loc.tafsirAlMukhtasarHeader,
                               style: TextStyle(
                                 color: colors.emeraldAccent,
                                 fontSize: 10.5,
@@ -1034,6 +1056,7 @@ class _PlayerCenterLyricsState extends State<PlayerCenterLyrics> {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     final colors = context.appColors;
     if (_isLoading) {
       return Center(
@@ -1042,7 +1065,7 @@ class _PlayerCenterLyricsState extends State<PlayerCenterLyrics> {
 
     if (_verses.isEmpty) {
       return Center(
-        child: Text('Textes non disponibles',
+        child: Text(loc.textsUnavailable,
             style: TextStyle(color: colors.textSecondary)),
       );
     }
@@ -1055,13 +1078,13 @@ class _PlayerCenterLyricsState extends State<PlayerCenterLyrics> {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              _buildLangToggle('Arabe', _showArabic,
+              _buildLangToggle(loc.arabicLangLabel, _showArabic,
                       (v) => setState(() => _showArabic = v)),
               const SizedBox(width: 8),
-              _buildLangToggle('Phonétique', _showPhonetic,
+              _buildLangToggle(loc.phoneticLangLabel, _showPhonetic,
                       (v) => setState(() => _showPhonetic = v)),
               const SizedBox(width: 8),
-              _buildLangToggle('Français', _showFrench,
+              _buildLangToggle(loc.frenchLangLabel, _showFrench,
                       (v) => setState(() => _showFrench = v)),
             ],
           ),
@@ -1120,7 +1143,7 @@ class _PlayerCenterLyricsState extends State<PlayerCenterLyrics> {
                         const SizedBox(height: 16),
                       ],
                       Text(
-                        'Verset ${index + 1} sur ${_verses.length}',
+                        loc.verseOfTotal(index + 1, _verses.length),
                         style: TextStyle(
                           fontSize: 12,
                           color: colors.textSecondary.withValues(alpha: 0.7),

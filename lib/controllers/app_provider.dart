@@ -17,6 +17,7 @@ class AppProvider with ChangeNotifier {
   List<Language> _languages = [];
   List<Rewaya> _riwayat = [];
   List<int> _favoriteSurahIds = [];
+  List<int> _favoriteReciterIds = [];
   
   bool _isLoading = true;
   String? _error;
@@ -37,6 +38,7 @@ class AppProvider with ChangeNotifier {
   List<Language> get languages => _languages;
   List<Rewaya> get riwayat => _riwayat;
   List<int> get favoriteSurahIds => _favoriteSurahIds;
+  List<int> get favoriteReciterIds => _favoriteReciterIds;
   bool get isLoading => _isLoading;
   String? get error => _error;
   
@@ -103,6 +105,7 @@ class AppProvider with ChangeNotifier {
       rewaya: _selectedRewayaFilter?.id,
     );
     _favoriteSurahIds = await _storageService.getFavorites();
+    _favoriteReciterIds = await _storageService.getFavoriteReciters();
 
     final lastReciterId = await _storageService.getLastReciterId();
     if (lastReciterId != null) {
@@ -211,11 +214,22 @@ class AppProvider with ChangeNotifier {
   Future<void> toggleFavorite(int surahId) async {
     await _storageService.toggleFavorite(surahId);
     _favoriteSurahIds = await _storageService.getFavorites();
+    _favoriteReciterIds = await _storageService.getFavoriteReciters();
     notifyListeners();
   }
   
   bool isFavorite(int surahId) {
     return _favoriteSurahIds.contains(surahId);
+  }
+
+  Future<void> toggleFavoriteReciter(int reciterId) async {
+    await _storageService.toggleFavoriteReciter(reciterId);
+    _favoriteReciterIds = await _storageService.getFavoriteReciters();
+    notifyListeners();
+  }
+
+  bool isFavoriteReciter(int reciterId) {
+    return _favoriteReciterIds.contains(reciterId);
   }
 
   Future<void> setThemeMode(ThemeMode mode) async {

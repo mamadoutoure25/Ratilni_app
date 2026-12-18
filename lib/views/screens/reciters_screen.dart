@@ -6,6 +6,7 @@ import '../../controllers/app_provider.dart';
 import '../../core/theme.dart';
 import '../widgets/glass_box.dart';
 import '../widgets/modern_cards.dart';
+import '../../utils/l10n/app_localizations.dart';
 
 enum FilterType { surah, rewaya, language }
 
@@ -19,6 +20,7 @@ class RecitersScreen extends StatefulWidget {
 class _RecitersScreenState extends State<RecitersScreen> {
   final TextEditingController _searchController = TextEditingController();
   String _searchQuery = '';
+  bool _onlyFavorites = false;
 
   @override
   void dispose() {
@@ -28,14 +30,18 @@ class _RecitersScreenState extends State<RecitersScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     final provider = context.watch<AppProvider>();
     final colors = context.appColors;
     final query = _searchQuery.trim().toLowerCase();
     final reciters = provider.reciters
-        .where((r) => r.name.toLowerCase().contains(query))
+        .where((r) =>
+            r.name.toLowerCase().contains(query) &&
+            (!_onlyFavorites || provider.isFavoriteReciter(r.id)))
         .toList();
 
-    final hasFilters = provider.selectedSurahFilter != null ||
+    final hasFilters = _onlyFavorites ||
+        provider.selectedSurahFilter != null ||
         provider.selectedRewayaFilter != null ||
         provider.selectedLanguageFilter != null;
 
@@ -57,7 +63,7 @@ class _RecitersScreenState extends State<RecitersScreen> {
                     ),
                     Expanded(
                       child: Text(
-                        'Récitateurs',
+                        loc.recitersTitle,
                         style: GoogleFonts.cormorantGaramond(
                           fontSize: 32,
                           fontWeight: FontWeight.w700,
@@ -120,6 +126,7 @@ class _RecitersScreenState extends State<RecitersScreen> {
   }
 
   Widget _buildSearch() {
+    final loc = AppLocalizations.of(context)!;
     final colors = context.appColors;
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
@@ -137,7 +144,7 @@ class _RecitersScreenState extends State<RecitersScreen> {
                 style: TextStyle(color: colors.textPrimary, fontSize: 15),
                 cursorColor: colors.goldAccent,
                 decoration: InputDecoration(
-                  hintText: 'Rechercher un récitateur',
+                  hintText: loc.searchReciterHint,
                   hintStyle: TextStyle(
                     color: colors.textSecondary.withValues(alpha: 0.8),
                     fontSize: 14,
@@ -162,6 +169,7 @@ class _RecitersScreenState extends State<RecitersScreen> {
   }
 
   Widget _buildFilters(AppProvider provider, bool hasFilters) {
+    final loc = AppLocalizations.of(context)!;
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       physics: const BouncingScrollPhysics(),
@@ -169,22 +177,30 @@ class _RecitersScreenState extends State<RecitersScreen> {
       child: Row(
         children: [
           _buildFilterChip(
+            icon: LucideIcons.heart,
+            label: loc.navFavorites,
+            isActive: _onlyFavorites,
+            showArrow: false,
+            onTap: () => setState(() => _onlyFavorites = !_onlyFavorites),
+          ),
+          const SizedBox(width: 8),
+          _buildFilterChip(
             icon: LucideIcons.bookOpen,
-            label: provider.selectedSurahFilter?.name ?? 'Sourate',
+            label: provider.selectedSurahFilter?.name ?? loc.surahFilterLabel,
             isActive: provider.selectedSurahFilter != null,
             onTap: () => _showFilterSheet(context, FilterType.surah, provider),
           ),
           const SizedBox(width: 8),
           _buildFilterChip(
             icon: LucideIcons.audioLines,
-            label: provider.selectedRewayaFilter?.name ?? 'Lecture',
+            label: provider.selectedRewayaFilter?.name ?? loc.rewayaFilterLabel,
             isActive: provider.selectedRewayaFilter != null,
             onTap: () => _showFilterSheet(context, FilterType.rewaya, provider),
           ),
           const SizedBox(width: 8),
           _buildFilterChip(
             icon: LucideIcons.globe,
-            label: provider.selectedLanguageFilter?.native ?? 'Langue',
+            label: provider.selectedLanguageFilter?.native ?? loc.languageTitle,
             isActive: provider.selectedLanguageFilter != null,
             onTap: () =>
                 _showFilterSheet(context, FilterType.language, provider),
@@ -192,7 +208,10 @@ class _RecitersScreenState extends State<RecitersScreen> {
           if (hasFilters) ...[
             const SizedBox(width: 8),
             GestureDetector(
-              onTap: () => provider.setReciterFilters(clear: true),
+              onTap: () {
+                setState(() => _onlyFavorites = false);
+                provider.setReciterFilters(clear: true);
+              },
               child: Container(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
@@ -202,13 +221,13 @@ class _RecitersScreenState extends State<RecitersScreen> {
                   border:
                       Border.all(color: Colors.redAccent.withValues(alpha: 0.3)),
                 ),
-                child: const Row(
+                child: Row(
                   children: [
-                    Icon(LucideIcons.x, size: 14, color: Colors.redAccent),
-                    SizedBox(width: 4),
+                    const Icon(LucideIcons.x, size: 14, color: Colors.redAccent),
+                    const SizedBox(width: 4),
                     Text(
-                      'Effacer',
-                      style: TextStyle(
+                      loc.clearTooltip,
+                      style: const TextStyle(
                         color: Colors.redAccent,
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
@@ -228,6 +247,7 @@ class _RecitersScreenState extends State<RecitersScreen> {
     required IconData icon,
     required String label,
     required bool isActive,
+    bool showArrow = true,
     required VoidCallback onTap,
   }) {
     final colors = context.appColors;
@@ -257,8 +277,10 @@ class _RecitersScreenState extends State<RecitersScreen> {
                 fontWeight: isActive ? FontWeight.w700 : FontWeight.w500,
               ),
             ),
-            const SizedBox(width: 4),
-            Icon(LucideIcons.chevronDown, size: 14, color: color),
+            if (showArrow) ...[
+              const SizedBox(width: 4),
+              Icon(LucideIcons.chevronDown, size: 14, color: color),
+            ],
           ],
         ),
       ),
@@ -266,6 +288,7 @@ class _RecitersScreenState extends State<RecitersScreen> {
   }
 
   Widget _buildEmpty(bool hasFilters, AppProvider provider) {
+    final loc = AppLocalizations.of(context)!;
     final colors = context.appColors;
     return Center(
       child: Column(
@@ -279,12 +302,17 @@ class _RecitersScreenState extends State<RecitersScreen> {
               color: colors.cardColor,
               border: Border.all(color: colors.borderSubtle),
             ),
-            child: Icon(LucideIcons.searchX,
-                size: 30, color: colors.textSecondary.withValues(alpha: 0.7)),
+            child: Icon(
+              _onlyFavorites ? LucideIcons.heart : LucideIcons.searchX,
+              size: 30,
+              color: colors.textSecondary.withValues(alpha: 0.7),
+            ),
           ),
           const SizedBox(height: 16),
           Text(
-            'Aucun récitateur trouvé',
+            _onlyFavorites
+                ? loc.noFavoriteReciterTitle
+                : loc.noReciterFound,
             style: TextStyle(
               color: colors.textPrimary,
               fontSize: 16,
@@ -294,9 +322,12 @@ class _RecitersScreenState extends State<RecitersScreen> {
           if (hasFilters) ...[
             const SizedBox(height: 12),
             TextButton(
-              onPressed: () => provider.setReciterFilters(clear: true),
+              onPressed: () {
+                setState(() => _onlyFavorites = false);
+                provider.setReciterFilters(clear: true);
+              },
               child: Text(
-                'Effacer les filtres',
+                loc.clearFilters,
                 style: TextStyle(color: colors.goldAccent),
               ),
             ),
@@ -308,6 +339,7 @@ class _RecitersScreenState extends State<RecitersScreen> {
 
   Widget _buildRow(AppProvider provider, dynamic reciter) {
     final isSelected = provider.currentReciter?.id == reciter.id;
+    final isFav = provider.isFavoriteReciter(reciter.id);
     final total =
         reciter.moshaf.isNotEmpty ? reciter.moshaf.first.surahTotal : 114;
 
@@ -315,31 +347,34 @@ class _RecitersScreenState extends State<RecitersScreen> {
       name: reciter.name,
       surahTotal: total,
       isSelected: isSelected,
+      isFavorite: isFav,
+      onFavoriteTap: () => provider.toggleFavoriteReciter(reciter.id),
       onTap: () => provider.setReciter(reciter),
     );
   }
 
   void _showFilterSheet(
       BuildContext context, FilterType type, AppProvider provider) {
+    final loc = AppLocalizations.of(context)!;
     final colors = context.appColors;
     List items = [];
     String title = '';
 
     if (type == FilterType.surah) {
       items = provider.surahs;
-      title = 'Choisir une sourate';
+      title = loc.chooseSurahTitle;
     } else if (type == FilterType.rewaya) {
       items = provider.riwayat;
-      title = 'Choisir une lecture (rewaya)';
+      title = loc.chooseRewayaTitle;
     } else if (type == FilterType.language) {
       items = provider.languages;
-      title = 'Choisir une langue';
+      title = loc.chooseLanguageTitle;
     }
 
     if (items.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-            content: Text('Aucun élément disponible pour ce filtre.')),
+        SnackBar(
+            content: Text(loc.noFilterItemsAvailable)),
       );
       return;
     }

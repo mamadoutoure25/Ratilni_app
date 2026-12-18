@@ -13,6 +13,8 @@ import 'downloads_screen.dart';
 import 'surahs_screen.dart';
 import 'arabic_learning_screen.dart';
 import 'tafsir_screen.dart';
+import 'surah_learning_screen.dart';
+import '../../utils/l10n/app_localizations.dart';
 
 class _Pick {
   final int surahId;
@@ -60,6 +62,7 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     final provider = context.watch<AppProvider>();
     final colors = context.appColors;
 
@@ -82,7 +85,7 @@ class HomeScreen extends StatelessWidget {
                     SliverToBoxAdapter(
                       child: _buildRail(
                         context,
-                        title: 'Pour reprendre',
+                        title: loc.homeResumeTitle,
                         picks: _resumePicks,
                       ),
                     ),
@@ -90,13 +93,13 @@ class HomeScreen extends StatelessWidget {
                     SliverToBoxAdapter(
                       child: _buildRail(
                         context,
-                        title: 'À écouter ensuite',
+                        title: loc.homeNextTitle,
                         picks: _recommendedPicks,
                       ),
                     ),
                     SliverToBoxAdapter(
                       child: SizedBox(
-                        height: provider.currentSurah != null ? 185 : 115,
+                        height: provider.currentSurah != null ? 165 : 100,
                       ),
                     ),
                   ],
@@ -109,6 +112,7 @@ class HomeScreen extends StatelessWidget {
   // ───────────────────────── En-tête ─────────────────────────
 
   Widget _buildHeader(BuildContext context, AppProvider provider) {
+    final loc = AppLocalizations.of(context)!;
     final colors = context.appColors;
     return Padding(
       padding: const EdgeInsets.fromLTRB(24, 16, 20, 0),
@@ -120,7 +124,7 @@ class HomeScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'As-salamu alaykum',
+                  loc.homeGreeting,
                   style: TextStyle(
                     fontSize: 13,
                     letterSpacing: 0.4,
@@ -147,9 +151,10 @@ class HomeScreen extends StatelessWidget {
   }
 
   Widget _buildLanguagePicker(BuildContext context, AppProvider provider) {
+    final loc = AppLocalizations.of(context)!;
     final colors = context.appColors;
     return PopupMenuButton<String>(
-      tooltip: 'Changer de langue',
+      tooltip: loc.changeLanguageTooltip,
       color: colors.surfaceElevated,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
@@ -210,6 +215,7 @@ class HomeScreen extends StatelessWidget {
   // ───────────────────────── Recherche ─────────────────────────
 
   Widget _buildSearch(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     final colors = context.appColors;
     return Padding(
       padding: const EdgeInsets.fromLTRB(24, 18, 24, 0),
@@ -234,7 +240,7 @@ class HomeScreen extends StatelessWidget {
             const SizedBox(width: 12),
             Expanded(
               child: Text(
-                'Rechercher une sourate ou un numéro...',
+                loc.homeSearchHint,
                 style: TextStyle(
                   color: colors.textSecondary.withValues(alpha: 0.9),
                   fontSize: 14,
@@ -266,6 +272,7 @@ class HomeScreen extends StatelessWidget {
   // ───────────────────────── Carte principale ─────────────────────────
 
   Widget _buildHero(BuildContext context, AppProvider provider) {
+    final loc = AppLocalizations.of(context)!;
     final colors = context.appColors;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final current = provider.currentSurah;
@@ -273,11 +280,11 @@ class HomeScreen extends StatelessWidget {
     final String title = current?.name ?? _resumePicks.first.title;
     final String reciter =
         provider.currentReciter?.name ?? _resumePicks.first.reciter;
-    final String label = current != null ? 'EN LECTURE' : 'À DÉCOUVRIR';
+    final String label = current != null ? loc.statusNowPlaying : loc.statusDiscover;
     final isFav = provider.isFavorite(surahId);
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(24, 22, 24, 0),
+      padding: const EdgeInsets.fromLTRB(24, 18, 24, 0),
       child: GestureDetector(
         onTap: () => current != null
             ? Navigator.push(
@@ -286,18 +293,18 @@ class HomeScreen extends StatelessWidget {
               )
             : _play(context, surahId),
         child: Container(
-          height: 276,
+          height: 232,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(32),
+            borderRadius: BorderRadius.circular(28),
             border: Border.all(
               color: isDark ? colors.goldBorder : colors.borderSubtle,
               width: 1.2,
             ),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withValues(alpha: isDark ? 0.48 : 0.14),
-                blurRadius: 28,
-                offset: const Offset(0, 14),
+                color: Colors.black.withValues(alpha: isDark ? 0.48 : 0.12),
+                blurRadius: 24,
+                offset: const Offset(0, 12),
               ),
             ],
             image: DecorationImage(
@@ -306,9 +313,9 @@ class HomeScreen extends StatelessWidget {
             ),
           ),
           child: Container(
-            padding: const EdgeInsets.all(22),
+            padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(32),
+              borderRadius: BorderRadius.circular(28),
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
@@ -317,7 +324,7 @@ class HomeScreen extends StatelessWidget {
                   colors.background.withValues(alpha: 0.56),
                   colors.background.withValues(alpha: 0.96),
                 ],
-                stops: const [0.0, 0.44, 1.0],
+                stops: const [0.0, 0.42, 1.0],
               ),
             ),
             child: Column(
@@ -329,8 +336,8 @@ class HomeScreen extends StatelessWidget {
                     GlassBox(
                       borderRadius: 20,
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 6,
+                        horizontal: 11,
+                        vertical: 5,
                       ),
                       color: colors.background.withValues(alpha: 0.65),
                       borderColor: colors.goldBorder,
@@ -347,13 +354,13 @@ class HomeScreen extends StatelessWidget {
                               shape: BoxShape.circle,
                             ),
                           ),
-                          const SizedBox(width: 8),
+                          const SizedBox(width: 7),
                           Text(
                             label,
                             style: TextStyle(
                               color: colors.goldBright,
-                              fontSize: 11,
-                              letterSpacing: 1.2,
+                              fontSize: 10.5,
+                              letterSpacing: 1.1,
                               fontWeight: FontWeight.w700,
                             ),
                           ),
@@ -361,18 +368,18 @@ class HomeScreen extends StatelessWidget {
                       ),
                     ),
                     GlassBox(
-                      borderRadius: 14,
+                      borderRadius: 12,
                       padding: const EdgeInsets.symmetric(
                         horizontal: 10,
-                        vertical: 6,
+                        vertical: 5,
                       ),
                       color: colors.background.withValues(alpha: 0.58),
                       borderColor: colors.borderSubtle,
                       child: Text(
-                        'Sourate ${surahId.toString().padLeft(2, '0')}',
+                        loc.surahNumberLabel(surahId.toString().padLeft(2, '0')),
                         style: TextStyle(
                           color: colors.textPrimary,
-                          fontSize: 11.5,
+                          fontSize: 11,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -385,37 +392,37 @@ class HomeScreen extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: GoogleFonts.cormorantGaramond(
-                    fontSize: 38,
+                    fontSize: 34,
                     height: 1.05,
                     fontWeight: FontWeight.w700,
                     color: colors.textPrimary,
                   ),
                 ),
-                const SizedBox(height: 4),
+                const SizedBox(height: 3),
                 Text(
                   reciter,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     color: colors.textPrimary.withValues(alpha: 0.78),
-                    fontSize: 14,
+                    fontSize: 13.5,
                   ),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: 14),
                 Row(
                   children: [
                     Container(
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 20,
-                        vertical: 11,
+                        horizontal: 18,
+                        vertical: 10,
                       ),
                       decoration: BoxDecoration(
                         gradient: colors.goldGradient,
-                        borderRadius: BorderRadius.circular(24),
+                        borderRadius: BorderRadius.circular(22),
                         boxShadow: [
                           BoxShadow(
                             color: colors.goldAccent.withValues(alpha: 0.28),
-                            blurRadius: 14,
+                            blurRadius: 12,
                             offset: const Offset(0, 4),
                           ),
                         ],
@@ -428,15 +435,15 @@ class HomeScreen extends StatelessWidget {
                                 ? LucideIcons.audioLines
                                 : LucideIcons.play,
                             color: colors.background,
-                            size: 16,
+                            size: 15,
                           ),
                           const SizedBox(width: 8),
                           Text(
-                            current != null ? 'Ouvrir le lecteur' : 'Écouter',
+                            current != null ? loc.openPlayer : loc.listen,
                             style: TextStyle(
                               color: colors.background,
                               fontWeight: FontWeight.w700,
-                              fontSize: 14,
+                              fontSize: 13.5,
                             ),
                           ),
                         ],
@@ -446,15 +453,15 @@ class HomeScreen extends StatelessWidget {
                     GestureDetector(
                       onTap: () => provider.toggleFavorite(surahId),
                       child: GlassBox(
-                        borderRadius: 24,
-                        padding: const EdgeInsets.all(11),
+                        borderRadius: 22,
+                        padding: const EdgeInsets.all(10),
                         color: colors.background.withValues(alpha: 0.55),
                         borderColor:
                             isFav ? colors.goldBorder : colors.borderSubtle,
                         child: Icon(
                           isFav ? Icons.favorite : LucideIcons.heart,
                           color: isFav ? colors.goldAccent : colors.textPrimary,
-                          size: 18,
+                          size: 17,
                         ),
                       ),
                     ),
@@ -468,21 +475,53 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  // ───────────────────────── Raccourcis Bento ─────────────────────────
+  // ───────────────────────── Raccourcis Bento 2x2 ─────────────────────────
 
   Widget _buildShortcuts(BuildContext context, AppProvider provider) {
+    final loc = AppLocalizations.of(context)!;
     final colors = context.appColors;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(24, 20, 24, 0),
+      padding: const EdgeInsets.fromLTRB(24, 18, 24, 0),
       child: Column(
         children: [
           Row(
             children: [
               Expanded(
                 child: BentoActionCard(
+                  icon: LucideIcons.brain,
+                  title: loc.memorizeTitle,
+                  subtitle: loc.memorizeSubtitleShort,
+                  accentColor: colors.goldAccent,
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (_) => const SurahLearningScreen()),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: BentoActionCard(
+                  icon: LucideIcons.bookOpenText,
+                  title: loc.tafsirTitleShort,
+                  subtitle: loc.tafsirSubtitleShort,
+                  accentColor: colors.emeraldAccent,
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const TafsirScreen()),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Expanded(
+                child: BentoActionCard(
                   icon: LucideIcons.mic,
-                  title: 'Récitateurs',
-                  subtitle: '${provider.reciters.length} voix disponibles',
+                  title: loc.recitersTitle,
+                  subtitle: loc.voicesAvailableCount(provider.reciters.length),
                   badgeText: '${provider.reciters.length}',
                   accentColor: colors.goldAccent,
                   onTap: () => Navigator.push(
@@ -495,8 +534,8 @@ class HomeScreen extends StatelessWidget {
               Expanded(
                 child: BentoActionCard(
                   icon: LucideIcons.downloadCloud,
-                  title: 'Hors-ligne',
-                  subtitle: 'Sourates sauvegardées',
+                  title: loc.offlineTitle,
+                  subtitle: loc.savedSurahsSubtitle,
                   accentColor: colors.emeraldAccent,
                   onTap: () => Navigator.push(
                     context,
@@ -508,9 +547,9 @@ class HomeScreen extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           SurfaceCard(
-            borderRadius: 24,
+            borderRadius: 22,
             highlighted: true,
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             onTap: () => Navigator.push(
               context,
               MaterialPageRoute(builder: (_) => const ArabicLearningScreen()),
@@ -518,18 +557,11 @@ class HomeScreen extends StatelessWidget {
             child: Row(
               children: [
                 Container(
-                  width: 48,
-                  height: 48,
+                  width: 44,
+                  height: 44,
                   decoration: BoxDecoration(
                     gradient: colors.goldGradient,
-                    borderRadius: BorderRadius.circular(15),
-                    boxShadow: [
-                      BoxShadow(
-                        color: colors.goldAccent.withValues(alpha: 0.25),
-                        blurRadius: 10,
-                        offset: const Offset(0, 4),
-                      ),
-                    ],
+                    borderRadius: BorderRadius.circular(14),
                   ),
                   alignment: Alignment.center,
                   child: Text(
@@ -537,7 +569,7 @@ class HomeScreen extends StatelessWidget {
                     style: GoogleFonts.amiri(
                       color: colors.background,
                       fontWeight: FontWeight.w700,
-                      fontSize: 19,
+                      fontSize: 18,
                     ),
                   ),
                 ),
@@ -547,16 +579,16 @@ class HomeScreen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Apprendre l\'alphabet arabe',
+                        loc.learnArabicAlphabetTitle,
                         style: TextStyle(
                           color: colors.textPrimary,
                           fontWeight: FontWeight.w700,
-                          fontSize: 15.5,
+                          fontSize: 15,
                         ),
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        '28 lettres, 4 positions, voyelles & assemblage',
+                        loc.learnArabicAlphabetSubtitle,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
@@ -567,86 +599,10 @@ class HomeScreen extends StatelessWidget {
                     ],
                   ),
                 ),
-                Container(
-                  width: 32,
-                  height: 32,
-                  decoration: BoxDecoration(
-                    color: colors.goldAccent.withValues(alpha: 0.12),
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(
-                    LucideIcons.chevronRight,
-                    color: colors.goldAccent,
-                    size: 18,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 12),
-          SurfaceCard(
-            borderRadius: 24,
-            padding: const EdgeInsets.all(16),
-            onTap: () => Navigator.push(
-              context,
-              MaterialPageRoute(builder: (_) => const TafsirScreen()),
-            ),
-            child: Row(
-              children: [
-                Container(
-                  width: 48,
-                  height: 48,
-                  decoration: BoxDecoration(
-                    color: colors.emeraldAccent.withValues(alpha: 0.14),
-                    borderRadius: BorderRadius.circular(15),
-                    border: Border.all(
-                      color: colors.emeraldAccent.withValues(alpha: 0.28),
-                    ),
-                  ),
-                  child: Icon(
-                    LucideIcons.bookOpenText,
-                    color: colors.emeraldAccent,
-                    size: 22,
-                  ),
-                ),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Tafsir des sourates & versets',
-                        style: TextStyle(
-                          color: colors.textPrimary,
-                          fontWeight: FontWeight.w700,
-                          fontSize: 15.5,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        'Explication en français, arabe & anglais',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          color: colors.textSecondary,
-                          fontSize: 12,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                Container(
-                  width: 32,
-                  height: 32,
-                  decoration: BoxDecoration(
-                    color: colors.emeraldAccent.withValues(alpha: 0.12),
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(
-                    LucideIcons.chevronRight,
-                    color: colors.emeraldAccent,
-                    size: 18,
-                  ),
+                Icon(
+                  LucideIcons.chevronRight,
+                  color: colors.goldAccent,
+                  size: 19,
                 ),
               ],
             ),
@@ -659,13 +615,13 @@ class HomeScreen extends StatelessWidget {
   // ───────────────────────── Verset du jour ─────────────────────────
 
   Widget _buildVerse(BuildContext context) {
-    return const Padding(
-      padding: EdgeInsets.fromLTRB(24, 26, 24, 0),
+    final loc = AppLocalizations.of(context)!;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(24, 26, 24, 0),
       child: EditorialQuoteCard(
-        label: 'VERSET DU JOUR',
-        quote:
-            '« Et en vérité, dans le rappel d\'Allah, les cœurs trouvent la sérénité. »',
-        source: 'Sourate Ar-Ra\'d · 13:28',
+        label: loc.verseOfDayLabel,
+        quote: loc.verseOfDayQuote,
+        source: loc.verseOfDaySource,
       ),
     );
   }
@@ -677,6 +633,7 @@ class HomeScreen extends StatelessWidget {
     required String title,
     required List<_Pick> picks,
   }) {
+    final loc = AppLocalizations.of(context)!;
     final colors = context.appColors;
     final currentId = context.watch<AppProvider>().currentSurah?.id;
     return Padding(
@@ -715,7 +672,7 @@ class HomeScreen extends StatelessWidget {
                       ),
                     ),
                     child: Text(
-                      'Voir tout',
+                      loc.seeAll,
                       style: TextStyle(
                         color: colors.goldAccent,
                         fontSize: 12,

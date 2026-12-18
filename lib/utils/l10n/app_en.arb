@@ -1,0 +1,393 @@
+{
+  "@@locale": "en",
+  "letters": "28 letters, vowels, and joining",
+  "slow": "Slow",
+  "normal": "Normal",
+  "alphabet":"alphabet",
+  "vowels": "vowels",
+  "assembly": "assembly",
+  "allLetters": "All (28)",
+  "nonConnectors": "Non-joining (6)",
+  "nonConnectingLettersRule": "These 6 letters (ا, د, ذ, ر, ز, و) never connect to the following letter.",
+  "tapLetterHint": "Tap a letter to see its 4 forms, its vowels, and listen to it.",
+  "chooseLetterVowelsPrompt": "Choose a letter to test all its vowels:",
+
+
+  "learnToRead": "Learn to read",
+  "shortVowelsTitle": "Short vowels (Harakat / التشكيل)",
+  "shortVowelsSubtitle": "Combining marks placed above or below.",
+  "fathaLabel": "Fatha (ـَ)",
+  "fathaSound": "Short [a] sound",
+  "kasraLabel": "Kasra (ـِ)",
+  "kasraSound": "Short [i] sound",
+  "dammaLabel": "Damma (ـُ)",
+  "dammaSound": "Short [u] sound",
+  "sukunLabel": "Sukun (ـْ)",
+  "sukunSound": "Unvoweled consonant",
+  "longVowelsTitle": "Long vowels (Madd — Level 2)",
+  "longVowelsSubtitle": "Lengthening the sound with ا, ي, or و.",
+  "maddAlifLabel": "Madd Alif",
+  "maddAlifSound": "Long [ā] sound",
+  "maddYaLabel": "Madd Ya",
+  "maddYaSound": "Long [ī] sound",
+  "maddWawLabel": "Madd Waw",
+  "maddWawSound": "Long [ū] sound",
+  "tanweenTitle": "Tanween (Double ending vowel)",
+  "tanweenSubtitle": "Adds a nasal [n] sound at the end of a word.",
+  "fathatanLabel": "Fathatan (ـً)",
+  "fathatanSound": "[an] sound",
+  "kasratanLabel": "Kasratan (ـٍ)",
+  "kasratanSound": "[in] sound",
+  "dammatanLabel": "Dammatan (ـٌ)",
+  "dammatanSound": "[un] sound",
+  "shaddaTitle": "Shadda (ـّ — Doubled consonant)",
+  "shaddaSubtitle": "Doubles the emphasis on the consonant.",
+  "shaddaFathaLabel": "Shadda + Fatha",
+  "shaddaFathaSound": "Double + [a]",
+  "shaddaKasraLabel": "Shadda + Kasra",
+  "shaddaKasraSound": "Double + [i]",
+  "shaddaDammaLabel": "Shadda + Damma",
+  "shaddaDammaSound": "Double + [u]",
+  "progressiveWordsTitle": "Progressive words (Syllables → Joined word)",
+  "allFilter": "All",
+  "levelLabel": "Level {level}",
+  "@levelLabel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "listenWord": "Listen to the word",
+  "step1TapSyllables": "Step 1 — Tap each syllable:",
+  "step2AssembleWord": "Step 2 — Assemble the word",
+  "freeAssemblerTitle": "Free assembly workshop",
+  "freeAssemblerSubtitle": "Choose a vowel then add letters to see the word form.",
+  "speakTooltip": "Speak",
+  "clearTooltip": "Clear",
+  "tapLettersBelowHint": "Tap letters below",
+  "navHome": "Home",
+  "navSurahs": "Surahs",
+  "navFavorites": "Favorites",
+  "navHadiths": "Hadiths",
+  "navMore": "More",
+  "welcomeTagline": "QURAN · RECITATIONS · HADITHS",
+  "welcomeSubtitle": "Listen. Reflect. Live better.",
+  "welcomeReminderLabel": "DAILY REMINDER",
+  "welcomeQuote": "\"And We have certainly made the Quran easy for remembrance.\"",
+  "welcomeQuoteSource": "Surah Al-Qamar · 54:17",
+  "welcomeStartListening": "Start listening",
+  "homeResumeTitle": "Continue listening",
+  "homeNextTitle": "Listen next",
+  "homeGreeting": "As-salamu alaykum",
+  "changeLanguageTooltip": "Change language",
+  "homeSearchHint": "Search a surah or number...",
+  "statusNowPlaying": "NOW PLAYING",
+  "statusDiscover": "DISCOVER",
+  "surahNumberLabel": "Surah {number}",
+  "@surahNumberLabel": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "openPlayer": "Open player",
+  "listen": "Listen",
+  "memorizeTitle": "Memorize",
+  "memorizeSubtitleShort": "Hifz, hiding & quiz",
+  "tafsirTitleShort": "Tafsir",
+  "tafsirSubtitleShort": "FR, Arabic & English",
+  "recitersTitle": "Reciters",
+  "voicesAvailableCount": "{count} voices available",
+  "@voicesAvailableCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "offlineTitle": "Offline",
+  "savedSurahsSubtitle": "Saved surahs",
+  "learnArabicAlphabetTitle": "Learn the Arabic alphabet",
+  "learnArabicAlphabetSubtitle": "28 letters, 4 positions, vowels & joining",
+  "verseOfDayLabel": "VERSE OF THE DAY",
+  "verseOfDayQuote": "\"Verily, in the remembrance of Allah do hearts find rest.\"",
+  "verseOfDaySource": "Surah Ar-Ra'd · 13:28",
+  "seeAll": "See all",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "themeSystem": "System",
+  "moreAppSubtitle": "Audio Quran & Hadiths",
+  "moreSectionLibrary": "Library & Preferences",
+  "moreMemorizationTitle": "Memorization & Hifz",
+  "moreMemorizationSubtitle": "Spaced repetition, hiding & quiz",
+  "moreTafsirTitle": "Surah & verse Tafsir",
+  "moreTafsirSubtitle": "French (Al-Mukhtasar), Arabic & English",
+  "moreLearnArabicTitle": "Learn to read Arabic",
+  "chooseVoice": "Choose a voice",
+  "moreOfflineDownloadsTitle": "Offline downloads",
+  "moreOfflineDownloadsSubtitle": "Manage saved surahs",
+  "appearanceTitle": "Appearance",
+  "languageTitle": "Language",
+  "notificationsTitle": "Notifications",
+  "notificationsSubtitle": "Manage alerts",
+  "aboutSectionTitle": "About",
+  "aboutRatilni": "About Ratilni",
+  "privacyPolicy": "Privacy policy",
+  "rateApp": "Rate the app",
+  "chooseLanguageTitle": "Choose language",
+  "makkiTab": "Meccan",
+  "madaniTab": "Medinan",
+  "searchSurahHint": "Surah name or number",
+  "noSurahFound": "No surah found",
+  "tryAnotherSearch": "Try another name or number.",
+  "myFavoritesTitle": "My favorites",
+  "surahsCountTab": "Surahs ({count})",
+  "@surahsCountTab": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "recitersCountTab": "Reciters ({count})",
+  "@recitersCountTab": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "noFavoriteSurahTitle": "No favorite surah",
+  "noFavoriteSurahSubtitle": "Tap the heart in the player to find your favorite surahs here.",
+  "savedSurahsCount": "{count, plural, =1{1 saved surah} other{{count} saved surahs}}",
+  "@savedSurahsCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "noFavoriteReciterTitle": "No favorite reciter",
+  "noFavoriteReciterSubtitle": "Tap a reciter's heart to quickly find them here.",
+  "reciterSelectedSnack": "{name} selected",
+  "@reciterSelectedSnack": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "makkiLabel": "Meccan",
+  "madaniLabel": "Medinan",
+  "pageShort": "p.{page}",
+  "@pageShort": {
+    "placeholders": {
+      "page": { "type": "int" }
+    }
+  },
+  "deleteDownloadTitle": "Delete download?",
+  "deleteDownloadMessage": "{surah} ({reciter}) will no longer be available offline.",
+  "@deleteDownloadMessage": {
+    "placeholders": {
+      "surah": { "type": "String" },
+      "reciter": { "type": "String" }
+    }
+  },
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "downloadDeletedSnack": "{surah} deleted.",
+  "@downloadDeletedSnack": {
+    "placeholders": {
+      "surah": { "type": "String" }
+    }
+  },
+  "noDownloadsTitle": "No downloaded surah",
+  "noDownloadsSubtitle": "Download surahs from the player to listen offline.",
+  "searchReciterHint": "Search a reciter",
+  "surahFilterLabel": "Surah",
+  "rewayaFilterLabel": "Recitation",
+  "noReciterFound": "No reciter found",
+  "clearFilters": "Clear filters",
+  "chooseSurahTitle": "Choose a surah",
+  "chooseRewayaTitle": "Choose a recitation (rewaya)",
+  "noFilterItemsAvailable": "No items available for this filter.",
+  "alreadyDownloadedSnack": "Already downloaded!",
+  "downloadCompleteSnack": "Download complete!",
+  "downloadErrorSnack": "Download error",
+  "nowPlayingLabel": "Now playing",
+  "selectSurahPlaceholder": "Select a surah",
+  "textModeLabel": "Text",
+  "coverModeLabel": "Cover",
+  "noSurahPlaceholder": "No surah",
+  "selectReciterPlaceholder": "Select a reciter",
+  "speedLabel": "Speed {speed}x",
+  "@speedLabel": {
+    "placeholders": {
+      "speed": { "type": "String" }
+    }
+  },
+  "timerLabel": "Timer",
+  "timerFeatureName": "Timer",
+  "translationLabel": "Translation",
+  "comingSoonMessage": "{feature} will be available soon.",
+  "@comingSoonMessage": {
+    "placeholders": {
+      "feature": { "type": "String" }
+    }
+  },
+  "downloadLabel": "Download",
+  "downloadedLabel": "Downloaded",
+  "textAndTranslationTitle": "Text and translation",
+  "textsUnavailable": "Texts unavailable",
+  "verseNumberLabel": "Verse {num}",
+  "@verseNumberLabel": {
+    "placeholders": {
+      "num": { "type": "int" }
+    }
+  },
+  "tafsirAlMukhtasarHeader": "TAFSIR · AL-MUKHTASAR",
+  "arabicLangLabel": "Arabic",
+  "phoneticLangLabel": "Phonetic",
+  "frenchLangLabel": "French",
+  "verseOfTotal": "Verse {current} of {total}",
+  "@verseOfTotal": {
+    "placeholders": {
+      "current": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "letterDetailPositionsTitle": "The 4 positions in the word",
+  "shortVowelsShortTitle": "Short vowels (Harakat)",
+  "longVowelsShortTitle": "Long vowels (Madd)",
+  "shaddaShortTitle": "Shadda (Doubled consonant)",
+  "letterIndexOfTotal": "Letter {id} / {total}",
+  "@letterIndexOfTotal": {
+    "placeholders": {
+      "id": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "phoneticSoundLabel": "Sound: [{phonetic}]",
+  "@phoneticSoundLabel": {
+    "placeholders": {
+      "phonetic": { "type": "String" }
+    }
+  },
+  "nonConnectorLetterNote": "Non-joining letter: never connects to the following letter.",
+  "posIsolatedLabel": "Isolated",
+  "posIsolatedHint": "Alone",
+  "posInitialLabel": "Initial",
+  "posInitialHint": "Start",
+  "posMedialLabel": "Medial",
+  "posMedialHint": "Middle",
+  "posFinalLabel": "Final",
+  "posFinalHint": "End",
+  "previousLabel": "Previous",
+  "nextLabel": "Next",
+  "hadithsLoadError": "Error loading Hadiths.",
+  "hadithsSearchError": "No results or connection error.",
+  "searchHadithHint": "Search a topic (e.g. fasting...)",
+  "noHadithFound": "No Hadith found.",
+  "copyHadithTooltip": "Copy hadith",
+  "hadithCopiedSnack": "Hadith copied",
+  "explanationLabel": "Explanation",
+  "tafsirLoadError": "Unable to load Tafsir for this surah.",
+  "tafsirEditionLoadError": "Unable to load this Tafsir edition.",
+  "englishLangLabel": "English",
+  "searchSurahEllipsis": "Search a surah...",
+  "verseSearchHint": "Verse # or keyword...",
+  "retryLabel": "Retry",
+  "noMatchingVerse": "No matching verse.",
+  "tafsirUnavailableForVerse": "Tafsir unavailable for this verse.",
+  "copyTooltip": "Copy",
+  "verseAndTafsirCopiedSnack": "Verse and Tafsir copied",
+  "tafsirCapsHeader": "TAFSIR",
+  "hifzTabMemorize": "Memorize",
+  "hifzTabQuiz": "Quiz",
+  "hifzTabReviews": "Reviews",
+  "versesLoadError": "Unable to load verses. Check your connection.",
+  "hifzScreenTitle": "Memorization",
+  "verseAudioError": "Unable to play verse audio.",
+  "memorizedProgressCount": "{mem} / {total} verses memorized",
+  "@memorizedProgressCount": {
+    "placeholders": {
+      "mem": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "pagesRangeLabel": "Pages {start}–{end}",
+  "@pagesRangeLabel": {
+    "placeholders": {
+      "start": { "type": "String" },
+      "end": { "type": "String" }
+    }
+  },
+  "revelationOrderLabel": "Rev. #{order}",
+  "@revelationOrderLabel": {
+    "placeholders": {
+      "order": { "type": "String" }
+    }
+  },
+  "maskVisible": "Visible",
+  "maskHints": "Hints",
+  "maskHidden": "Hidden",
+  "simpleArabicLabel": "Simple",
+  "translationLangTooltip": "Translation language",
+  "hideTranslation": "Hide translation",
+  "showTranslation": "Show translation",
+  "verseIndexOfTotal": "Verse {current} / {total}",
+  "@verseIndexOfTotal": {
+    "placeholders": {
+      "current": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "sajdahObligatory": "Obligatory Sajdah",
+  "sajdahRecommended": "Recommended Sajdah",
+  "hideTafsir": "Hide Tafsir",
+  "showTafsirCount": "Show Tafsir ({count})",
+  "@showTafsirCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "pauseLabel": "Pause",
+  "repeatProgress": "Repeat {count}/{target}",
+  "@repeatProgress": {
+    "placeholders": {
+      "count": { "type": "int" },
+      "target": { "type": "int" }
+    }
+  },
+  "scheduledReview12h": "Scheduled for review (12h)",
+  "needsReviewLabel": "Review",
+  "reviewedLabel": "Reviewed",
+  "memorizedLabel": "Memorized",
+  "quizMinVersesMsg": "Select a surah with at least 4 verses to start the quiz.",
+  "quizScoreLabel": "Score: {score} / {total}",
+  "@quizScoreLabel": {
+    "placeholders": {
+      "score": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "anotherQuestionLabel": "Another question",
+  "quizPromptNextVerse": "WHAT IS THE NEXT VERSE?",
+  "quizPromptTranslation": "WHICH TRANSLATION MATCHES?",
+  "nextQuestionLabel": "Next question",
+  "randomVerseTitle": "Random verse (Jaloot)",
+  "drawVerseLabel": "Draw a verse",
+  "memorizedVersesStat": "Memorized verses",
+  "toReviewTodayStat": "To review today",
+  "reviewsEmptyHint": "Mark verses as \"Memorized\" in the Memorize tab to enable spaced repetition.",
+  "toReviewNowHeader": "TO REVIEW NOW",
+  "memorizedVersesHeader": "MEMORIZED VERSES",
+  "surahVerseLabel": "{surah} · Verse {verse}",
+  "@surahVerseLabel": {
+    "placeholders": {
+      "surah": { "type": "String" },
+      "verse": { "type": "int" }
+    }
+  },
+  "reviewDueLabel": "Review due",
+  "srsLevelLabel": "SRS Level {level}",
+  "@srsLevelLabel": {
+    "placeholders": {
+      "level": { "type": "int" }
+    }
+  }
+}

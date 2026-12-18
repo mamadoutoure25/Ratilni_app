@@ -9,6 +9,7 @@ import 'favorites_screen.dart';
 import 'more_screen.dart';
 import 'player_screen.dart';
 import 'hadiths_screen.dart';
+import '../../utils/l10n/app_localizations.dart';
 
 class MainLayout extends StatefulWidget {
   const MainLayout({super.key});
@@ -52,6 +53,7 @@ class _MainLayoutState extends State<MainLayout> {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     final colors = context.appColors;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
@@ -98,13 +100,13 @@ class _MainLayoutState extends State<MainLayout> {
                       children: [
                         _NavItem(
                           icon: LucideIcons.home,
-                          label: 'Accueil',
+                          label: loc.navHome,
                           selected: _currentIndex == 0,
                           onTap: () => setState(() => _currentIndex = 0),
                         ),
                         _NavItem(
                           icon: LucideIcons.bookOpen,
-                          label: 'Sourates',
+                          label: loc.navSurahs,
                           selected: _currentIndex == 1,
                           onTap: () => setState(() => _currentIndex = 1),
                         ),
@@ -136,19 +138,19 @@ class _MainLayoutState extends State<MainLayout> {
                         ),
                         _NavItem(
                           icon: LucideIcons.heart,
-                          label: 'Favoris',
+                          label: loc.navFavorites,
                           selected: _currentIndex == 2,
                           onTap: () => setState(() => _currentIndex = 2),
                         ),
                         _NavItem(
                           icon: LucideIcons.bookMarked,
-                          label: 'Hadiths',
+                          label: loc.navHadiths,
                           selected: _currentIndex == 3,
                           onTap: () => setState(() => _currentIndex = 3),
                         ),
                         _NavItem(
                           icon: LucideIcons.slidersHorizontal,
-                          label: 'Plus',
+                          label: loc.navMore,
                           selected: _currentIndex == 4,
                           onTap: () => setState(() => _currentIndex = 4),
                         ),
@@ -180,6 +182,7 @@ class _NavItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     final colors = context.appColors;
     return Expanded(
       child: GestureDetector(

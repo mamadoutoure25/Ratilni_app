@@ -5,6 +5,7 @@ import '../../core/theme.dart';
 import '../../models/arabic_letter_model.dart';
 import '../../services/arabic_tts_service.dart';
 import '../widgets/glass_box.dart';
+import '../../utils/l10n/app_localizations.dart';
 
 class LetterDetailScreen extends StatefulWidget {
   final List<ArabicLetter> letters;
@@ -42,6 +43,7 @@ class _LetterDetailScreenState extends State<LetterDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     final letter = _letter;
     final colors = context.appColors;
 
@@ -59,92 +61,92 @@ class _LetterDetailScreenState extends State<LetterDetailScreen> {
                   children: [
                     _buildHeroCard(letter),
                     const SizedBox(height: 22),
-                    _buildSectionTitle('Les 4 positions dans le mot'),
+                    _buildSectionTitle(loc.letterDetailPositionsTitle),
                     const SizedBox(height: 10),
                     _buildPositionsGrid(letter),
                     const SizedBox(height: 22),
-                    _buildSectionTitle('Voyelles courtes (Harakat)'),
+                    _buildSectionTitle(loc.shortVowelsShortTitle),
                     const SizedBox(height: 10),
                     _buildSyllableGrid([
                       _SyllableItem(
                         arabic: letter.vowels.fatha,
-                        label: 'Fatha',
-                        hint: '[a] court',
+                        label: loc.fathaLabel,
+                        hint: loc.fathaSound,
                       ),
                       _SyllableItem(
                         arabic: letter.vowels.kasra,
-                        label: 'Kasra',
-                        hint: '[i] court',
+                        label: loc.kasraLabel,
+                        hint: loc.kasraSound,
                       ),
                       _SyllableItem(
                         arabic: letter.vowels.damma,
-                        label: 'Damma',
-                        hint: '[ou] court',
+                        label: loc.dammaLabel,
+                        hint: loc.dammaSound,
                       ),
                       _SyllableItem(
                         arabic: letter.vowels.sukun,
-                        label: 'Sukun',
-                        hint: 'Consonne sèche',
+                        label: loc.sukunLabel,
+                        hint: loc.sukunSound,
                       ),
                     ]),
                     const SizedBox(height: 22),
-                    _buildSectionTitle('Voyelles longues (Madd)'),
+                    _buildSectionTitle(loc.longVowelsShortTitle),
                     const SizedBox(height: 10),
                     _buildSyllableGrid([
                       _SyllableItem(
                         arabic: letter.madd.alif,
-                        label: 'Madd Alif',
-                        hint: '[ā] long',
+                        label: loc.maddAlifLabel,
+                        hint: loc.maddAlifSound,
                       ),
                       _SyllableItem(
                         arabic: letter.madd.ya,
-                        label: 'Madd Ya',
-                        hint: '[ī] long',
+                        label: loc.maddYaLabel,
+                        hint: loc.maddYaSound,
                       ),
                       _SyllableItem(
                         arabic: letter.madd.waw,
-                        label: 'Madd Waw',
-                        hint: '[ū] long',
+                        label: loc.maddWawLabel,
+                        hint: loc.maddWawSound,
                       ),
                     ], crossAxisCount: 3),
                     const SizedBox(height: 22),
-                    _buildSectionTitle('Tanween (Double voyelle finale)'),
+                    _buildSectionTitle(loc.tanweenTitle),
                     const SizedBox(height: 10),
                     _buildSyllableGrid([
                       _SyllableItem(
                         arabic: letter.tanween.fathatan,
-                        label: 'Fathatan',
-                        hint: '[an]',
+                        label: loc.fathatanLabel,
+                        hint: loc.fathatanSound,
                       ),
                       _SyllableItem(
                         arabic: letter.tanween.kasratan,
-                        label: 'Kasratan',
-                        hint: '[in]',
+                        label: loc.kasratanLabel,
+                        hint: loc.kasratanSound,
                       ),
                       _SyllableItem(
                         arabic: letter.tanween.dammatan,
-                        label: 'Dammatan',
-                        hint: '[oun]',
+                        label: loc.dammatanLabel,
+                        hint: loc.dammatanSound,
                       ),
                     ], crossAxisCount: 3),
                     const SizedBox(height: 22),
-                    _buildSectionTitle('Shadda (Consonne doublée)'),
+                    _buildSectionTitle(loc.shaddaShortTitle),
                     const SizedBox(height: 10),
                     _buildSyllableGrid([
                       _SyllableItem(
                         arabic: letter.shadda.fatha,
-                        label: 'Shadda + Fatha',
-                        hint: 'Double + [a]',
+                        label: loc.shaddaFathaLabel,
+                        hint: loc.shaddaFathaSound,
                       ),
                       _SyllableItem(
                         arabic: letter.shadda.kasra,
-                        label: 'Shadda + Kasra',
-                        hint: 'Double + [i]',
+                        label: loc.shaddaKasraLabel,
+                        hint: loc.shaddaKasraSound,
                       ),
                       _SyllableItem(
                         arabic: letter.shadda.damma,
-                        label: 'Shadda + Damma',
-                        hint: 'Double + [ou]',
+                        label: loc.shaddaDammaLabel,
+                        hint: loc.shaddaDammaSound,
                       ),
                     ], crossAxisCount: 3),
                   ],
@@ -159,6 +161,7 @@ class _LetterDetailScreenState extends State<LetterDetailScreen> {
   }
 
   Widget _buildTopBar(ArabicLetter letter) {
+    final loc = AppLocalizations.of(context)!;
     final colors = context.appColors;
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 10, 16, 6),
@@ -180,7 +183,7 @@ class _LetterDetailScreenState extends State<LetterDetailScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Lettre ${letter.id} / ${widget.letters.length}',
+                  loc.letterIndexOfTotal(letter.id, widget.letters.length),
                   style: TextStyle(
                     color: colors.textSecondary,
                     fontSize: 12,
@@ -203,6 +206,7 @@ class _LetterDetailScreenState extends State<LetterDetailScreen> {
   }
 
   Widget _buildHeroCard(ArabicLetter letter) {
+    final loc = AppLocalizations.of(context)!;
     final colors = context.appColors;
     final isSpeaking = _activeSpeech == letter.forms.isolated;
     return GlassBox(
@@ -253,7 +257,7 @@ class _LetterDetailScreenState extends State<LetterDetailScreen> {
                       ),
                     ),
                     Text(
-                      'Son : [${letter.phonetic}]',
+                      loc.phoneticSoundLabel(letter.phonetic),
                       style: TextStyle(
                         color: colors.goldAccent,
                         fontSize: 14,
@@ -282,7 +286,7 @@ class _LetterDetailScreenState extends State<LetterDetailScreen> {
                             ),
                             const SizedBox(width: 6),
                             Text(
-                              'Écouter',
+                              loc.listen,
                               style: TextStyle(
                                 color: colors.background,
                                 fontWeight: FontWeight.w700,
@@ -318,7 +322,7 @@ class _LetterDetailScreenState extends State<LetterDetailScreen> {
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      'Lettre non-liante : ne s\'attache jamais à la lettre suivante.',
+                      loc.nonConnectorLetterNote,
                       style: TextStyle(
                         color: colors.goldBright,
                         fontSize: 12.5,
@@ -348,12 +352,13 @@ class _LetterDetailScreenState extends State<LetterDetailScreen> {
   }
 
   Widget _buildPositionsGrid(ArabicLetter letter) {
+    final loc = AppLocalizations.of(context)!;
     final colors = context.appColors;
     final positions = [
-      ('Isolée', letter.forms.isolated, 'Seule'),
-      ('Initiale', letter.forms.initial, 'Début'),
-      ('Médiane', letter.forms.medial, 'Milieu'),
-      ('Finale', letter.forms.finalForm, 'Fin'),
+      (loc.posIsolatedLabel, letter.forms.isolated, loc.posIsolatedHint),
+      (loc.posInitialLabel, letter.forms.initial, loc.posInitialHint),
+      (loc.posMedialLabel, letter.forms.medial, loc.posMedialHint),
+      (loc.posFinalLabel, letter.forms.finalForm, loc.posFinalHint),
     ];
 
     return GridView.builder(
@@ -477,6 +482,7 @@ class _LetterDetailScreenState extends State<LetterDetailScreen> {
   }
 
   Widget _buildBottomNav() {
+    final loc = AppLocalizations.of(context)!;
     final colors = context.appColors;
     final hasPrev = _currentIndex > 0;
     final hasNext = _currentIndex < widget.letters.length - 1;
@@ -504,7 +510,7 @@ class _LetterDetailScreenState extends State<LetterDetailScreen> {
                   ),
                   const SizedBox(width: 6),
                   Text(
-                    'Précédente',
+                    loc.previousLabel,
                     style: TextStyle(
                       color: hasPrev
                           ? colors.textPrimary
@@ -529,7 +535,7 @@ class _LetterDetailScreenState extends State<LetterDetailScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    'Suivante',
+                    loc.nextLabel,
                     style: TextStyle(
                       color: hasNext
                           ? colors.goldAccent
